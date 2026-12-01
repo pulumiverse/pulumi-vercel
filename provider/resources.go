@@ -79,6 +79,11 @@ func Provider() tfbridge.ProviderInfo {
 					return resource.ID(state["id"].StringValue()), nil
 				},
 			},
+			"vercel_global_config_schema": {
+				ComputeID: func(_ context.Context, state resource.PropertyMap) (resource.ID, error) {
+					return resource.ID(state["id"].StringValue()), nil
+				},
+			},
 			"vercel_team_config": {
 				ComputeID: func(_ context.Context, state resource.PropertyMap) (resource.ID, error) {
 					return resource.ID(state["id"].StringValue()), nil
