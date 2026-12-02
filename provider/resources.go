@@ -122,6 +122,17 @@ func Provider() tfbridge.ProviderInfo {
 		MetadataInfo: tfbridge.NewProviderMetadata(bridgeMetadata),
 	}
 
+	// vercel_global_config_schema is an upstream alias of vercel_edge_config_schema (upstream v5.28.0+). It shares
+	// that schema, including the optional `id` input, so it needs the same ID mapping. Only register it when the
+	// upstream version being built exposes it: an entry for a resource the provider lacks panics in SetAutonaming.
+	if _, ok := p.ResourcesMap().GetOk("vercel_global_config_schema"); ok {
+		prov.Resources["vercel_global_config_schema"] = &tfbridge.ResourceInfo{
+			ComputeID: func(_ context.Context, state resource.PropertyMap) (resource.ID, error) {
+				return resource.ID(state["id"].StringValue()), nil
+			},
+		}
+	}
+
 	// These are new API's that you may opt to use to automatically compute resource tokens,
 	// and apply auto aliasing for full backwards compatibility.
 	// For more information, please reference
