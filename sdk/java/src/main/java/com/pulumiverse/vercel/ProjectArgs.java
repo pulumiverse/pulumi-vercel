@@ -368,6 +368,21 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+     * 
+     */
+    @Import(name="manageTrustedSources")
+    private @Nullable Output<Boolean> manageTrustedSources;
+
+    /**
+     * @return Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+     * 
+     */
+    public Optional<Output<Boolean>> manageTrustedSources() {
+        return Optional.ofNullable(this.manageTrustedSources);
+    }
+
+    /**
      * The desired name for the project.
      * 
      */
@@ -746,6 +761,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         this.installCommand = $.installCommand;
         this.manageDeploymentProtection = $.manageDeploymentProtection;
         this.managePassport = $.managePassport;
+        this.manageTrustedSources = $.manageTrustedSources;
         this.name = $.name;
         this.nodeVersion = $.nodeVersion;
         this.oidcTokenConfig = $.oidcTokenConfig;
@@ -1270,6 +1286,27 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder managePassport(Boolean managePassport) {
             return managePassport(Output.of(managePassport));
+        }
+
+        /**
+         * @param manageTrustedSources Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder manageTrustedSources(@Nullable Output<Boolean> manageTrustedSources) {
+            $.manageTrustedSources = manageTrustedSources;
+            return this;
+        }
+
+        /**
+         * @param manageTrustedSources Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder manageTrustedSources(Boolean manageTrustedSources) {
+            return manageTrustedSources(Output.of(manageTrustedSources));
         }
 
         /**

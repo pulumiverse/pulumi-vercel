@@ -216,15 +216,15 @@ class MicrofrontendGroupMembership(pulumi.CustomResource):
         import pulumi_vercel as vercel
         import pulumiverse_vercel as vercel
 
-        parent_mfe_project = vercel.get_project(name="my parent project")
-        child_mfe_project = vercel.get_project(name="my child project")
+        parent_mfe_project = vercel.get_project(name="my-parent-project")
+        child_mfe_project = vercel.get_project(name="my-child-project")
         example_mfe_group = vercel.MicrofrontendGroup("example_mfe_group",
             name="my mfe",
             default_app={
                 "project_id": parent_mfe_project.id,
             })
         child_mfe_project_mfe_membership = vercel.MicrofrontendGroupMembership("child_mfe_project_mfe_membership",
-            project_id=child_mfe_project_vercel_project["id"],
+            project_id=child_mfe_project.id,
             microfrontend_group_id=example_mfe_group.id)
         ```
 
@@ -276,15 +276,15 @@ class MicrofrontendGroupMembership(pulumi.CustomResource):
         import pulumi_vercel as vercel
         import pulumiverse_vercel as vercel
 
-        parent_mfe_project = vercel.get_project(name="my parent project")
-        child_mfe_project = vercel.get_project(name="my child project")
+        parent_mfe_project = vercel.get_project(name="my-parent-project")
+        child_mfe_project = vercel.get_project(name="my-child-project")
         example_mfe_group = vercel.MicrofrontendGroup("example_mfe_group",
             name="my mfe",
             default_app={
                 "project_id": parent_mfe_project.id,
             })
         child_mfe_project_mfe_membership = vercel.MicrofrontendGroupMembership("child_mfe_project_mfe_membership",
-            project_id=child_mfe_project_vercel_project["id"],
+            project_id=child_mfe_project.id,
             microfrontend_group_id=example_mfe_group.id)
         ```
 

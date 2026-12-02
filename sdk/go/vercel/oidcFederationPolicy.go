@@ -14,9 +14,9 @@ import (
 
 // Provides an OIDC Federation Policy resource.
 //
-// OIDC federation policies allow trusted external workloads to exchange an OIDC token for a short-lived Vercel access token. The client selects the Vercel CLI receiving access, while claims constrain the external workload identity.
+// OIDC federation policies allow trusted external workloads to exchange an OIDC token for a short-lived Vercel access token. The client selects the Vercel application receiving access, while claims constrain the external workload identity.
 //
-// > This API currently supports first-party CLI clients enabled for the team, including the Vercel CLI and Turborepo CLI. The API token used by the provider must have permission to manage OIDC federation policies for the team.
+// > This API currently supports first-party clients enabled for the team: the Vercel CLI, Turborepo CLI, and Vercel Container Registry. The API token used by the provider must have permission to manage OIDC federation policies for the team.
 //
 // ## Example Usage
 //
@@ -66,6 +66,57 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// Allow one GitHub Actions workflow on main to publish images to a VCR project.
+//			_, err = vercel.NewOidcFederationPolicy(ctx, "vcr_github_actions", &vercel.OidcFederationPolicyArgs{
+//				Name:      pulumi.String("Publish acme/widgets images"),
+//				Client:    pulumi.String("vcr"),
+//				IssuerUrl: pulumi.String("https://token.actions.githubusercontent.com"),
+//				Claims: vercel.OidcFederationPolicyClaimArray{
+//					&vercel.OidcFederationPolicyClaimArgs{
+//						Name: pulumi.String("aud"),
+//						Values: vercel.OidcFederationPolicyClaimValueArray{
+//							&vercel.OidcFederationPolicyClaimValueArgs{
+//								Value: pulumi.String("https://github.com/acme"),
+//							},
+//						},
+//					},
+//					&vercel.OidcFederationPolicyClaimArgs{
+//						Name: pulumi.String("repository"),
+//						Values: vercel.OidcFederationPolicyClaimValueArray{
+//							&vercel.OidcFederationPolicyClaimValueArgs{
+//								Value: pulumi.String("acme/widgets"),
+//							},
+//						},
+//					},
+//					&vercel.OidcFederationPolicyClaimArgs{
+//						Name: pulumi.String("ref"),
+//						Values: vercel.OidcFederationPolicyClaimValueArray{
+//							&vercel.OidcFederationPolicyClaimValueArgs{
+//								Value: pulumi.String("refs/heads/main"),
+//							},
+//						},
+//					},
+//					&vercel.OidcFederationPolicyClaimArgs{
+//						Name: pulumi.String("workflow_ref"),
+//						Values: vercel.OidcFederationPolicyClaimValueArray{
+//							&vercel.OidcFederationPolicyClaimValueArgs{
+//								Value: pulumi.String("acme/widgets/.github/workflows/publish-image.yml@refs/heads/main"),
+//							},
+//						},
+//					},
+//				},
+//				Permissions: pulumi.StringArray{
+//					pulumi.String("read-write:vcr"),
+//				},
+//				Resources: &vercel.OidcFederationPolicyResourcesArgs{
+//					ProjectIds: pulumi.StringArray{
+//						pulumi.String("prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}
@@ -92,7 +143,7 @@ type OidcFederationPolicy struct {
 
 	// OIDC claims that must all match for a token to be exchanged.
 	Claims OidcFederationPolicyClaimArrayOutput `pulumi:"claims"`
-	// The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+	// The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
 	Client pulumi.StringOutput `pulumi:"client"`
 	// Vercel CLI command IDs allowed for exchanged tokens. Only supported for the Vercel CLI client. Exactly one of `commands` or `permissions` must be configured.
 	Commands pulumi.StringArrayOutput `pulumi:"commands"`
@@ -100,7 +151,7 @@ type OidcFederationPolicy struct {
 	IssuerUrl pulumi.StringOutput `pulumi:"issuerUrl"`
 	// A human-readable name describing the policy.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
 	Permissions pulumi.StringArrayOutput `pulumi:"permissions"`
 	// Optional project boundary for exchanged tokens. Omitting this block leaves access unbounded within the permissions authorized for the client.
 	Resources OidcFederationPolicyResourcesPtrOutput `pulumi:"resources"`
@@ -149,7 +200,7 @@ func GetOidcFederationPolicy(ctx *pulumi.Context,
 type oidcFederationPolicyState struct {
 	// OIDC claims that must all match for a token to be exchanged.
 	Claims []OidcFederationPolicyClaim `pulumi:"claims"`
-	// The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+	// The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
 	Client *string `pulumi:"client"`
 	// Vercel CLI command IDs allowed for exchanged tokens. Only supported for the Vercel CLI client. Exactly one of `commands` or `permissions` must be configured.
 	Commands []string `pulumi:"commands"`
@@ -157,7 +208,7 @@ type oidcFederationPolicyState struct {
 	IssuerUrl *string `pulumi:"issuerUrl"`
 	// A human-readable name describing the policy.
 	Name *string `pulumi:"name"`
-	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
 	Permissions []string `pulumi:"permissions"`
 	// Optional project boundary for exchanged tokens. Omitting this block leaves access unbounded within the permissions authorized for the client.
 	Resources *OidcFederationPolicyResources `pulumi:"resources"`
@@ -168,7 +219,7 @@ type oidcFederationPolicyState struct {
 type OidcFederationPolicyState struct {
 	// OIDC claims that must all match for a token to be exchanged.
 	Claims OidcFederationPolicyClaimArrayInput
-	// The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+	// The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
 	Client pulumi.StringPtrInput
 	// Vercel CLI command IDs allowed for exchanged tokens. Only supported for the Vercel CLI client. Exactly one of `commands` or `permissions` must be configured.
 	Commands pulumi.StringArrayInput
@@ -176,7 +227,7 @@ type OidcFederationPolicyState struct {
 	IssuerUrl pulumi.StringPtrInput
 	// A human-readable name describing the policy.
 	Name pulumi.StringPtrInput
-	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
 	Permissions pulumi.StringArrayInput
 	// Optional project boundary for exchanged tokens. Omitting this block leaves access unbounded within the permissions authorized for the client.
 	Resources OidcFederationPolicyResourcesPtrInput
@@ -191,7 +242,7 @@ func (OidcFederationPolicyState) ElementType() reflect.Type {
 type oidcFederationPolicyArgs struct {
 	// OIDC claims that must all match for a token to be exchanged.
 	Claims []OidcFederationPolicyClaim `pulumi:"claims"`
-	// The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+	// The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
 	Client string `pulumi:"client"`
 	// Vercel CLI command IDs allowed for exchanged tokens. Only supported for the Vercel CLI client. Exactly one of `commands` or `permissions` must be configured.
 	Commands []string `pulumi:"commands"`
@@ -199,7 +250,7 @@ type oidcFederationPolicyArgs struct {
 	IssuerUrl string `pulumi:"issuerUrl"`
 	// A human-readable name describing the policy.
 	Name *string `pulumi:"name"`
-	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
 	Permissions []string `pulumi:"permissions"`
 	// Optional project boundary for exchanged tokens. Omitting this block leaves access unbounded within the permissions authorized for the client.
 	Resources *OidcFederationPolicyResources `pulumi:"resources"`
@@ -211,7 +262,7 @@ type oidcFederationPolicyArgs struct {
 type OidcFederationPolicyArgs struct {
 	// OIDC claims that must all match for a token to be exchanged.
 	Claims OidcFederationPolicyClaimArrayInput
-	// The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+	// The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
 	Client pulumi.StringInput
 	// Vercel CLI command IDs allowed for exchanged tokens. Only supported for the Vercel CLI client. Exactly one of `commands` or `permissions` must be configured.
 	Commands pulumi.StringArrayInput
@@ -219,7 +270,7 @@ type OidcFederationPolicyArgs struct {
 	IssuerUrl pulumi.StringInput
 	// A human-readable name describing the policy.
 	Name pulumi.StringPtrInput
-	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+	// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
 	Permissions pulumi.StringArrayInput
 	// Optional project boundary for exchanged tokens. Omitting this block leaves access unbounded within the permissions authorized for the client.
 	Resources OidcFederationPolicyResourcesPtrInput
@@ -319,7 +370,7 @@ func (o OidcFederationPolicyOutput) Claims() OidcFederationPolicyClaimArrayOutpu
 	return o.ApplyT(func(v *OidcFederationPolicy) OidcFederationPolicyClaimArrayOutput { return v.Claims }).(OidcFederationPolicyClaimArrayOutput)
 }
 
-// The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+// The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
 func (o OidcFederationPolicyOutput) Client() pulumi.StringOutput {
 	return o.ApplyT(func(v *OidcFederationPolicy) pulumi.StringOutput { return v.Client }).(pulumi.StringOutput)
 }
@@ -339,7 +390,7 @@ func (o OidcFederationPolicyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *OidcFederationPolicy) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+// Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `["*"]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
 func (o OidcFederationPolicyOutput) Permissions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OidcFederationPolicy) pulumi.StringArrayOutput { return v.Permissions }).(pulumi.StringArrayOutput)
 }

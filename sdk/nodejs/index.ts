@@ -285,6 +285,26 @@ export const getFile: typeof import("./getFile").getFile = null as any;
 export const getFileOutput: typeof import("./getFile").getFileOutput = null as any;
 utilities.lazyLoad(exports, ["getFile","getFileOutput"], () => require("./getFile"));
 
+export { GetGlobalConfigArgs, GetGlobalConfigResult, GetGlobalConfigOutputArgs } from "./getGlobalConfig";
+export const getGlobalConfig: typeof import("./getGlobalConfig").getGlobalConfig = null as any;
+export const getGlobalConfigOutput: typeof import("./getGlobalConfig").getGlobalConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getGlobalConfig","getGlobalConfigOutput"], () => require("./getGlobalConfig"));
+
+export { GetGlobalConfigItemArgs, GetGlobalConfigItemResult, GetGlobalConfigItemOutputArgs } from "./getGlobalConfigItem";
+export const getGlobalConfigItem: typeof import("./getGlobalConfigItem").getGlobalConfigItem = null as any;
+export const getGlobalConfigItemOutput: typeof import("./getGlobalConfigItem").getGlobalConfigItemOutput = null as any;
+utilities.lazyLoad(exports, ["getGlobalConfigItem","getGlobalConfigItemOutput"], () => require("./getGlobalConfigItem"));
+
+export { GetGlobalConfigSchemaArgs, GetGlobalConfigSchemaResult, GetGlobalConfigSchemaOutputArgs } from "./getGlobalConfigSchema";
+export const getGlobalConfigSchema: typeof import("./getGlobalConfigSchema").getGlobalConfigSchema = null as any;
+export const getGlobalConfigSchemaOutput: typeof import("./getGlobalConfigSchema").getGlobalConfigSchemaOutput = null as any;
+utilities.lazyLoad(exports, ["getGlobalConfigSchema","getGlobalConfigSchemaOutput"], () => require("./getGlobalConfigSchema"));
+
+export { GetGlobalConfigTokenArgs, GetGlobalConfigTokenResult, GetGlobalConfigTokenOutputArgs } from "./getGlobalConfigToken";
+export const getGlobalConfigToken: typeof import("./getGlobalConfigToken").getGlobalConfigToken = null as any;
+export const getGlobalConfigTokenOutput: typeof import("./getGlobalConfigToken").getGlobalConfigTokenOutput = null as any;
+utilities.lazyLoad(exports, ["getGlobalConfigToken","getGlobalConfigTokenOutput"], () => require("./getGlobalConfigToken"));
+
 export { GetKmsIssuerArgs, GetKmsIssuerResult, GetKmsIssuerOutputArgs } from "./getKmsIssuer";
 export const getKmsIssuer: typeof import("./getKmsIssuer").getKmsIssuer = null as any;
 export const getKmsIssuerOutput: typeof import("./getKmsIssuer").getKmsIssuerOutput = null as any;
@@ -384,6 +404,26 @@ export { GetVcrRepositoryArgs, GetVcrRepositoryResult, GetVcrRepositoryOutputArg
 export const getVcrRepository: typeof import("./getVcrRepository").getVcrRepository = null as any;
 export const getVcrRepositoryOutput: typeof import("./getVcrRepository").getVcrRepositoryOutput = null as any;
 utilities.lazyLoad(exports, ["getVcrRepository","getVcrRepositoryOutput"], () => require("./getVcrRepository"));
+
+export { GlobalConfigArgs, GlobalConfigState } from "./globalConfig";
+export type GlobalConfig = import("./globalConfig").GlobalConfig;
+export const GlobalConfig: typeof import("./globalConfig").GlobalConfig = null as any;
+utilities.lazyLoad(exports, ["GlobalConfig"], () => require("./globalConfig"));
+
+export { GlobalConfigItemArgs, GlobalConfigItemState } from "./globalConfigItem";
+export type GlobalConfigItem = import("./globalConfigItem").GlobalConfigItem;
+export const GlobalConfigItem: typeof import("./globalConfigItem").GlobalConfigItem = null as any;
+utilities.lazyLoad(exports, ["GlobalConfigItem"], () => require("./globalConfigItem"));
+
+export { GlobalConfigSchemaArgs, GlobalConfigSchemaState } from "./globalConfigSchema";
+export type GlobalConfigSchema = import("./globalConfigSchema").GlobalConfigSchema;
+export const GlobalConfigSchema: typeof import("./globalConfigSchema").GlobalConfigSchema = null as any;
+utilities.lazyLoad(exports, ["GlobalConfigSchema"], () => require("./globalConfigSchema"));
+
+export { GlobalConfigTokenArgs, GlobalConfigTokenState } from "./globalConfigToken";
+export type GlobalConfigToken = import("./globalConfigToken").GlobalConfigToken;
+export const GlobalConfigToken: typeof import("./globalConfigToken").GlobalConfigToken = null as any;
+utilities.lazyLoad(exports, ["GlobalConfigToken"], () => require("./globalConfigToken"));
 
 export { IntegrationProjectAccessArgs, IntegrationProjectAccessState } from "./integrationProjectAccess";
 export type IntegrationProjectAccess = import("./integrationProjectAccess").IntegrationProjectAccess;
@@ -525,10 +565,25 @@ export type ProjectRoute = import("./projectRoute").ProjectRoute;
 export const ProjectRoute: typeof import("./projectRoute").ProjectRoute = null as any;
 utilities.lazyLoad(exports, ["ProjectRoute"], () => require("./projectRoute"));
 
+export { ProjectSpeedInsightsArgs, ProjectSpeedInsightsState } from "./projectSpeedInsights";
+export type ProjectSpeedInsights = import("./projectSpeedInsights").ProjectSpeedInsights;
+export const ProjectSpeedInsights: typeof import("./projectSpeedInsights").ProjectSpeedInsights = null as any;
+utilities.lazyLoad(exports, ["ProjectSpeedInsights"], () => require("./projectSpeedInsights"));
+
 export { ProjectTracingArgs, ProjectTracingState } from "./projectTracing";
 export type ProjectTracing = import("./projectTracing").ProjectTracing;
 export const ProjectTracing: typeof import("./projectTracing").ProjectTracing = null as any;
 utilities.lazyLoad(exports, ["ProjectTracing"], () => require("./projectTracing"));
+
+export { ProjectTrustedSourcesArgs, ProjectTrustedSourcesState } from "./projectTrustedSources";
+export type ProjectTrustedSources = import("./projectTrustedSources").ProjectTrustedSources;
+export const ProjectTrustedSources: typeof import("./projectTrustedSources").ProjectTrustedSources = null as any;
+utilities.lazyLoad(exports, ["ProjectTrustedSources"], () => require("./projectTrustedSources"));
+
+export { ProjectWebAnalyticsArgs, ProjectWebAnalyticsState } from "./projectWebAnalytics";
+export type ProjectWebAnalytics = import("./projectWebAnalytics").ProjectWebAnalytics;
+export const ProjectWebAnalytics: typeof import("./projectWebAnalytics").ProjectWebAnalytics = null as any;
+utilities.lazyLoad(exports, ["ProjectWebAnalytics"], () => require("./projectWebAnalytics"));
 
 export * from "./provider";
 import { Provider } from "./provider";
@@ -661,6 +716,14 @@ const _module = {
                 return new FirewallBypass(name, <any>undefined, { urn })
             case "vercel:index/firewallConfig:FirewallConfig":
                 return new FirewallConfig(name, <any>undefined, { urn })
+            case "vercel:index/globalConfig:GlobalConfig":
+                return new GlobalConfig(name, <any>undefined, { urn })
+            case "vercel:index/globalConfigItem:GlobalConfigItem":
+                return new GlobalConfigItem(name, <any>undefined, { urn })
+            case "vercel:index/globalConfigSchema:GlobalConfigSchema":
+                return new GlobalConfigSchema(name, <any>undefined, { urn })
+            case "vercel:index/globalConfigToken:GlobalConfigToken":
+                return new GlobalConfigToken(name, <any>undefined, { urn })
             case "vercel:index/integrationProjectAccess:IntegrationProjectAccess":
                 return new IntegrationProjectAccess(name, <any>undefined, { urn })
             case "vercel:index/kmsIssuer:KmsIssuer":
@@ -717,8 +780,14 @@ const _module = {
                 return new ProjectRollingRelease(name, <any>undefined, { urn })
             case "vercel:index/projectRoute:ProjectRoute":
                 return new ProjectRoute(name, <any>undefined, { urn })
+            case "vercel:index/projectSpeedInsights:ProjectSpeedInsights":
+                return new ProjectSpeedInsights(name, <any>undefined, { urn })
             case "vercel:index/projectTracing:ProjectTracing":
                 return new ProjectTracing(name, <any>undefined, { urn })
+            case "vercel:index/projectTrustedSources:ProjectTrustedSources":
+                return new ProjectTrustedSources(name, <any>undefined, { urn })
+            case "vercel:index/projectWebAnalytics:ProjectWebAnalytics":
+                return new ProjectWebAnalytics(name, <any>undefined, { urn })
             case "vercel:index/shareableLink:ShareableLink":
                 return new ShareableLink(name, <any>undefined, { urn })
             case "vercel:index/sharedEnvironmentVariable:SharedEnvironmentVariable":
@@ -776,6 +845,10 @@ pulumi.runtime.registerResourceModule("vercel", "index/featureFlagSdkKey", _modu
 pulumi.runtime.registerResourceModule("vercel", "index/featureFlagSegment", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/firewallBypass", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/firewallConfig", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/globalConfig", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/globalConfigItem", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/globalConfigSchema", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/globalConfigToken", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/integrationProjectAccess", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/kmsIssuer", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/kmsProjectGrant", _module)
@@ -804,7 +877,10 @@ pulumi.runtime.registerResourceModule("vercel", "index/projectPassport", _module
 pulumi.runtime.registerResourceModule("vercel", "index/projectProtectionBypass", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectRollingRelease", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectRoute", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/projectSpeedInsights", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectTracing", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/projectTrustedSources", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/projectWebAnalytics", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/shareableLink", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/sharedEnvironmentVariable", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/sharedEnvironmentVariableProjectLink", _module)

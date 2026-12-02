@@ -85,6 +85,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &FirewallBypass{}
 	case "vercel:index/firewallConfig:FirewallConfig":
 		r = &FirewallConfig{}
+	case "vercel:index/globalConfig:GlobalConfig":
+		r = &GlobalConfig{}
+	case "vercel:index/globalConfigItem:GlobalConfigItem":
+		r = &GlobalConfigItem{}
+	case "vercel:index/globalConfigSchema:GlobalConfigSchema":
+		r = &GlobalConfigSchema{}
+	case "vercel:index/globalConfigToken:GlobalConfigToken":
+		r = &GlobalConfigToken{}
 	case "vercel:index/integrationProjectAccess:IntegrationProjectAccess":
 		r = &IntegrationProjectAccess{}
 	case "vercel:index/kmsIssuer:KmsIssuer":
@@ -141,8 +149,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ProjectRollingRelease{}
 	case "vercel:index/projectRoute:ProjectRoute":
 		r = &ProjectRoute{}
+	case "vercel:index/projectSpeedInsights:ProjectSpeedInsights":
+		r = &ProjectSpeedInsights{}
 	case "vercel:index/projectTracing:ProjectTracing":
 		r = &ProjectTracing{}
+	case "vercel:index/projectTrustedSources:ProjectTrustedSources":
+		r = &ProjectTrustedSources{}
+	case "vercel:index/projectWebAnalytics:ProjectWebAnalytics":
+		r = &ProjectWebAnalytics{}
 	case "vercel:index/shareableLink:ShareableLink":
 		r = &ShareableLink{}
 	case "vercel:index/sharedEnvironmentVariable:SharedEnvironmentVariable":
@@ -356,6 +370,26 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"vercel",
+		"index/globalConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
+		"index/globalConfigItem",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
+		"index/globalConfigSchema",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
+		"index/globalConfigToken",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
 		"index/integrationProjectAccess",
 		&module{version},
 	)
@@ -496,7 +530,22 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"vercel",
+		"index/projectSpeedInsights",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
 		"index/projectTracing",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
+		"index/projectTrustedSources",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
+		"index/projectWebAnalytics",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

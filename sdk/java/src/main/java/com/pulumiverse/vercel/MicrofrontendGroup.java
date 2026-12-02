@@ -49,11 +49,11 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var parentMfeProject = VercelFunctions.getProject(GetProjectArgs.builder()
- *             .name("my parent project")
+ *             .name("my-parent-project")
  *             .build());
  * 
  *         final var childMfeProject = VercelFunctions.getProject(GetProjectArgs.builder()
- *             .name("my child project")
+ *             .name("my-child-project")
  *             .build());
  * 
  *         var exampleMfeGroup = new MicrofrontendGroup("exampleMfeGroup", MicrofrontendGroupArgs.builder()
@@ -64,7 +64,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var childMfeProjectMfeMembership = new MicrofrontendGroupMembership("childMfeProjectMfeMembership", MicrofrontendGroupMembershipArgs.builder()
- *             .projectId(childMfeProjectVercelProject.id())
+ *             .projectId(childMfeProject.id())
  *             .microfrontendGroupId(exampleMfeGroup.id())
  *             .build());
  * 
