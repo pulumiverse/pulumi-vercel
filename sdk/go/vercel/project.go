@@ -83,7 +83,7 @@ import (
 //			_, err = vercel.NewProject(ctx, "with_trusted_sources", &vercel.ProjectArgs{
 //				Name:      pulumi.String("example-project-with-trusted-sources"),
 //				Framework: pulumi.String("nextjs"),
-//				TrustedSources: &vercel.ProjectTrustedSourcesArgs{
+//				TrustedSources: &vercel.ProjectTrustedSourcesTypeArgs{
 //					Projects: vercel.ProjectTrustedSourcesProjectArray{
 //						&vercel.ProjectTrustedSourcesProjectArgs{
 //							ProjectId: withGit.ID(),
@@ -197,6 +197,8 @@ type Project struct {
 	ManageDeploymentProtection pulumi.BoolOutput `pulumi:"manageDeploymentProtection"`
 	// Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
 	ManagePassport pulumi.BoolOutput `pulumi:"managePassport"`
+	// Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
+	ManageTrustedSources pulumi.BoolOutput `pulumi:"manageTrustedSources"`
 	// The desired name for the project.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The version of Node.js that is used in the Build Step and for Serverless Functions. A new Deployment is required for your changes to take effect.
@@ -244,7 +246,7 @@ type Project struct {
 	// Ensures only visitors from an allowed IP address can access your deployment.
 	TrustedIps ProjectTrustedIpsPtrOutput `pulumi:"trustedIps"`
 	// Allows configured Vercel projects and external sources to reach this project's protected deployments using short-lived OIDC tokens.
-	TrustedSources ProjectTrustedSourcesPtrOutput `pulumi:"trustedSources"`
+	TrustedSources ProjectTrustedSourcesTypePtrOutput `pulumi:"trustedSources"`
 	// Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team.
 	VercelAuthentication ProjectVercelAuthenticationOutput `pulumi:"vercelAuthentication"`
 }
@@ -325,6 +327,8 @@ type projectState struct {
 	ManageDeploymentProtection *bool `pulumi:"manageDeploymentProtection"`
 	// Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
 	ManagePassport *bool `pulumi:"managePassport"`
+	// Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
+	ManageTrustedSources *bool `pulumi:"manageTrustedSources"`
 	// The desired name for the project.
 	Name *string `pulumi:"name"`
 	// The version of Node.js that is used in the Build Step and for Serverless Functions. A new Deployment is required for your changes to take effect.
@@ -372,7 +376,7 @@ type projectState struct {
 	// Ensures only visitors from an allowed IP address can access your deployment.
 	TrustedIps *ProjectTrustedIps `pulumi:"trustedIps"`
 	// Allows configured Vercel projects and external sources to reach this project's protected deployments using short-lived OIDC tokens.
-	TrustedSources *ProjectTrustedSources `pulumi:"trustedSources"`
+	TrustedSources *ProjectTrustedSourcesType `pulumi:"trustedSources"`
 	// Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team.
 	VercelAuthentication *ProjectVercelAuthentication `pulumi:"vercelAuthentication"`
 }
@@ -424,6 +428,8 @@ type ProjectState struct {
 	ManageDeploymentProtection pulumi.BoolPtrInput
 	// Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
 	ManagePassport pulumi.BoolPtrInput
+	// Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
+	ManageTrustedSources pulumi.BoolPtrInput
 	// The desired name for the project.
 	Name pulumi.StringPtrInput
 	// The version of Node.js that is used in the Build Step and for Serverless Functions. A new Deployment is required for your changes to take effect.
@@ -471,7 +477,7 @@ type ProjectState struct {
 	// Ensures only visitors from an allowed IP address can access your deployment.
 	TrustedIps ProjectTrustedIpsPtrInput
 	// Allows configured Vercel projects and external sources to reach this project's protected deployments using short-lived OIDC tokens.
-	TrustedSources ProjectTrustedSourcesPtrInput
+	TrustedSources ProjectTrustedSourcesTypePtrInput
 	// Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team.
 	VercelAuthentication ProjectVercelAuthenticationPtrInput
 }
@@ -527,6 +533,8 @@ type projectArgs struct {
 	ManageDeploymentProtection *bool `pulumi:"manageDeploymentProtection"`
 	// Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
 	ManagePassport *bool `pulumi:"managePassport"`
+	// Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
+	ManageTrustedSources *bool `pulumi:"manageTrustedSources"`
 	// The desired name for the project.
 	Name *string `pulumi:"name"`
 	// The version of Node.js that is used in the Build Step and for Serverless Functions. A new Deployment is required for your changes to take effect.
@@ -574,7 +582,7 @@ type projectArgs struct {
 	// Ensures only visitors from an allowed IP address can access your deployment.
 	TrustedIps *ProjectTrustedIps `pulumi:"trustedIps"`
 	// Allows configured Vercel projects and external sources to reach this project's protected deployments using short-lived OIDC tokens.
-	TrustedSources *ProjectTrustedSources `pulumi:"trustedSources"`
+	TrustedSources *ProjectTrustedSourcesType `pulumi:"trustedSources"`
 	// Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team.
 	VercelAuthentication *ProjectVercelAuthentication `pulumi:"vercelAuthentication"`
 }
@@ -627,6 +635,8 @@ type ProjectArgs struct {
 	ManageDeploymentProtection pulumi.BoolPtrInput
 	// Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
 	ManagePassport pulumi.BoolPtrInput
+	// Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
+	ManageTrustedSources pulumi.BoolPtrInput
 	// The desired name for the project.
 	Name pulumi.StringPtrInput
 	// The version of Node.js that is used in the Build Step and for Serverless Functions. A new Deployment is required for your changes to take effect.
@@ -674,7 +684,7 @@ type ProjectArgs struct {
 	// Ensures only visitors from an allowed IP address can access your deployment.
 	TrustedIps ProjectTrustedIpsPtrInput
 	// Allows configured Vercel projects and external sources to reach this project's protected deployments using short-lived OIDC tokens.
-	TrustedSources ProjectTrustedSourcesPtrInput
+	TrustedSources ProjectTrustedSourcesTypePtrInput
 	// Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team.
 	VercelAuthentication ProjectVercelAuthenticationPtrInput
 }
@@ -878,6 +888,11 @@ func (o ProjectOutput) ManagePassport() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Project) pulumi.BoolOutput { return v.ManagePassport }).(pulumi.BoolOutput)
 }
 
+// Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
+func (o ProjectOutput) ManageTrustedSources() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Project) pulumi.BoolOutput { return v.ManageTrustedSources }).(pulumi.BoolOutput)
+}
+
 // The desired name for the project.
 func (o ProjectOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
@@ -985,8 +1000,8 @@ func (o ProjectOutput) TrustedIps() ProjectTrustedIpsPtrOutput {
 }
 
 // Allows configured Vercel projects and external sources to reach this project's protected deployments using short-lived OIDC tokens.
-func (o ProjectOutput) TrustedSources() ProjectTrustedSourcesPtrOutput {
-	return o.ApplyT(func(v *Project) ProjectTrustedSourcesPtrOutput { return v.TrustedSources }).(ProjectTrustedSourcesPtrOutput)
+func (o ProjectOutput) TrustedSources() ProjectTrustedSourcesTypePtrOutput {
+	return o.ApplyT(func(v *Project) ProjectTrustedSourcesTypePtrOutput { return v.TrustedSources }).(ProjectTrustedSourcesTypePtrOutput)
 }
 
 // Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team.

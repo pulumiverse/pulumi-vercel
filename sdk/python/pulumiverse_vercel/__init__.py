@@ -62,6 +62,10 @@ from .get_feature_flag import *
 from .get_feature_flag_sdk_key import *
 from .get_feature_flag_segment import *
 from .get_file import *
+from .get_global_config import *
+from .get_global_config_item import *
+from .get_global_config_schema import *
+from .get_global_config_token import *
 from .get_kms_issuer import *
 from .get_log_drain import *
 from .get_microfrontend_group import *
@@ -82,6 +86,10 @@ from .get_team_config import *
 from .get_team_member import *
 from .get_trace_drain import *
 from .get_vcr_repository import *
+from .global_config import *
+from .global_config_item import *
+from .global_config_schema import *
+from .global_config_token import *
 from .integration_project_access import *
 from .kms_issuer import *
 from .kms_project_grant import *
@@ -110,7 +118,10 @@ from .project_passport import *
 from .project_protection_bypass import *
 from .project_rolling_release import *
 from .project_route import *
+from .project_speed_insights import *
 from .project_tracing import *
+from .project_trusted_sources import *
+from .project_web_analytics import *
 from .provider import *
 from .shareable_link import *
 from .shared_environment_variable import *
@@ -393,6 +404,38 @@ _utilities.register(
  },
  {
   "pkg": "vercel",
+  "mod": "index/globalConfig",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/globalConfig:GlobalConfig": "GlobalConfig"
+  }
+ },
+ {
+  "pkg": "vercel",
+  "mod": "index/globalConfigItem",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/globalConfigItem:GlobalConfigItem": "GlobalConfigItem"
+  }
+ },
+ {
+  "pkg": "vercel",
+  "mod": "index/globalConfigSchema",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/globalConfigSchema:GlobalConfigSchema": "GlobalConfigSchema"
+  }
+ },
+ {
+  "pkg": "vercel",
+  "mod": "index/globalConfigToken",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/globalConfigToken:GlobalConfigToken": "GlobalConfigToken"
+  }
+ },
+ {
+  "pkg": "vercel",
   "mod": "index/integrationProjectAccess",
   "fqn": "pulumiverse_vercel",
   "classes": {
@@ -617,10 +660,34 @@ _utilities.register(
  },
  {
   "pkg": "vercel",
+  "mod": "index/projectSpeedInsights",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/projectSpeedInsights:ProjectSpeedInsights": "ProjectSpeedInsights"
+  }
+ },
+ {
+  "pkg": "vercel",
   "mod": "index/projectTracing",
   "fqn": "pulumiverse_vercel",
   "classes": {
    "vercel:index/projectTracing:ProjectTracing": "ProjectTracing"
+  }
+ },
+ {
+  "pkg": "vercel",
+  "mod": "index/projectTrustedSources",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/projectTrustedSources:ProjectTrustedSources": "ProjectTrustedSources"
+  }
+ },
+ {
+  "pkg": "vercel",
+  "mod": "index/projectWebAnalytics",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/projectWebAnalytics:ProjectWebAnalytics": "ProjectWebAnalytics"
   }
  },
  {

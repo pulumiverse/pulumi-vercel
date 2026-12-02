@@ -293,6 +293,12 @@ namespace Pulumiverse.Vercel
         public Output<bool> ManagePassport { get; private set; } = null!;
 
         /// <summary>
+        /// Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+        /// </summary>
+        [Output("manageTrustedSources")]
+        public Output<bool> ManageTrustedSources { get; private set; } = null!;
+
+        /// <summary>
         /// The desired name for the project.
         /// </summary>
         [Output("name")]
@@ -611,6 +617,12 @@ namespace Pulumiverse.Vercel
         public Input<bool>? ManagePassport { get; set; }
 
         /// <summary>
+        /// Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+        /// </summary>
+        [Input("manageTrustedSources")]
+        public Input<bool>? ManageTrustedSources { get; set; }
+
+        /// <summary>
         /// The desired name for the project.
         /// </summary>
         [Input("name")]
@@ -888,6 +900,12 @@ namespace Pulumiverse.Vercel
         /// </summary>
         [Input("managePassport")]
         public Input<bool>? ManagePassport { get; set; }
+
+        /// <summary>
+        /// Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+        /// </summary>
+        [Input("manageTrustedSources")]
+        public Input<bool>? ManageTrustedSources { get; set; }
 
         /// <summary>
         /// The desired name for the project.

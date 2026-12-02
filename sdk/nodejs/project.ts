@@ -229,6 +229,10 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly managePassport: pulumi.Output<boolean>;
     /**
+     * Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+     */
+    declare public readonly manageTrustedSources: pulumi.Output<boolean>;
+    /**
      * The desired name for the project.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -358,6 +362,7 @@ export class Project extends pulumi.CustomResource {
             resourceInputs["installCommand"] = state?.installCommand;
             resourceInputs["manageDeploymentProtection"] = state?.manageDeploymentProtection;
             resourceInputs["managePassport"] = state?.managePassport;
+            resourceInputs["manageTrustedSources"] = state?.manageTrustedSources;
             resourceInputs["name"] = state?.name;
             resourceInputs["nodeVersion"] = state?.nodeVersion;
             resourceInputs["oidcTokenConfig"] = state?.oidcTokenConfig;
@@ -404,6 +409,7 @@ export class Project extends pulumi.CustomResource {
             resourceInputs["installCommand"] = args?.installCommand;
             resourceInputs["manageDeploymentProtection"] = args?.manageDeploymentProtection;
             resourceInputs["managePassport"] = args?.managePassport;
+            resourceInputs["manageTrustedSources"] = args?.manageTrustedSources;
             resourceInputs["name"] = args?.name;
             resourceInputs["nodeVersion"] = args?.nodeVersion;
             resourceInputs["oidcTokenConfig"] = args?.oidcTokenConfig;
@@ -526,6 +532,10 @@ export interface ProjectState {
      * Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. vercel.Project still owns the project lifecycle.
      */
     managePassport?: pulumi.Input<boolean>;
+    /**
+     * Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+     */
+    manageTrustedSources?: pulumi.Input<boolean>;
     /**
      * The desired name for the project.
      */
@@ -716,6 +726,10 @@ export interface ProjectArgs {
      * Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. vercel.Project still owns the project lifecycle.
      */
     managePassport?: pulumi.Input<boolean>;
+    /**
+     * Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+     */
+    manageTrustedSources?: pulumi.Input<boolean>;
     /**
      * The desired name for the project.
      */

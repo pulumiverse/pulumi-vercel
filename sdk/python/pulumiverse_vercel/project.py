@@ -43,6 +43,7 @@ class ProjectArgs:
                  install_command: Optional[pulumi.Input[_builtins.str]] = None,
                  manage_deployment_protection: Optional[pulumi.Input[_builtins.bool]] = None,
                  manage_passport: Optional[pulumi.Input[_builtins.bool]] = None,
+                 manage_trusted_sources: Optional[pulumi.Input[_builtins.bool]] = None,
                  name: Optional[pulumi.Input[_builtins.str]] = None,
                  node_version: Optional[pulumi.Input[_builtins.str]] = None,
                  oidc_token_config: Optional[pulumi.Input['ProjectOidcTokenConfigArgs']] = None,
@@ -90,6 +91,7 @@ class ProjectArgs:
         :param pulumi.Input[_builtins.str] install_command: The install command for this project. If omitted, this value will be automatically detected.
         :param pulumi.Input[_builtins.bool] manage_deployment_protection: Whether this resource manages Vercel Authentication, password protection, and Trusted IPs. Defaults to true. Set false and omit those inline attributes when using the standalone vercel*project*deployment_protection resource. All three fields are then omitted from project requests. Passport, bypasses, and the project lifecycle are unaffected.
         :param pulumi.Input[_builtins.bool] manage_passport: Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
+        :param pulumi.Input[_builtins.bool] manage_trusted_sources: Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
         :param pulumi.Input[_builtins.str] name: The desired name for the project.
         :param pulumi.Input[_builtins.str] node_version: The version of Node.js that is used in the Build Step and for Serverless Functions. A new Deployment is required for your changes to take effect.
         :param pulumi.Input['ProjectOidcTokenConfigArgs'] oidc_token_config: Configuration for OpenID Connect (OIDC) tokens.
@@ -160,6 +162,8 @@ class ProjectArgs:
             pulumi.set(__self__, "manage_deployment_protection", manage_deployment_protection)
         if manage_passport is not None:
             pulumi.set(__self__, "manage_passport", manage_passport)
+        if manage_trusted_sources is not None:
+            pulumi.set(__self__, "manage_trusted_sources", manage_trusted_sources)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if node_version is not None:
@@ -478,6 +482,18 @@ class ProjectArgs:
     @manage_passport.setter
     def manage_passport(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "manage_passport", value)
+
+    @_builtins.property
+    @pulumi.getter(name="manageTrustedSources")
+    def manage_trusted_sources(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
+        """
+        return pulumi.get(self, "manage_trusted_sources")
+
+    @manage_trusted_sources.setter
+    def manage_trusted_sources(self, value: Optional[pulumi.Input[_builtins.bool]]):
+        pulumi.set(self, "manage_trusted_sources", value)
 
     @_builtins.property
     @pulumi.getter
@@ -772,6 +788,7 @@ class _ProjectState:
                  install_command: Optional[pulumi.Input[_builtins.str]] = None,
                  manage_deployment_protection: Optional[pulumi.Input[_builtins.bool]] = None,
                  manage_passport: Optional[pulumi.Input[_builtins.bool]] = None,
+                 manage_trusted_sources: Optional[pulumi.Input[_builtins.bool]] = None,
                  name: Optional[pulumi.Input[_builtins.str]] = None,
                  node_version: Optional[pulumi.Input[_builtins.str]] = None,
                  oidc_token_config: Optional[pulumi.Input['ProjectOidcTokenConfigArgs']] = None,
@@ -819,6 +836,7 @@ class _ProjectState:
         :param pulumi.Input[_builtins.str] install_command: The install command for this project. If omitted, this value will be automatically detected.
         :param pulumi.Input[_builtins.bool] manage_deployment_protection: Whether this resource manages Vercel Authentication, password protection, and Trusted IPs. Defaults to true. Set false and omit those inline attributes when using the standalone vercel*project*deployment_protection resource. All three fields are then omitted from project requests. Passport, bypasses, and the project lifecycle are unaffected.
         :param pulumi.Input[_builtins.bool] manage_passport: Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
+        :param pulumi.Input[_builtins.bool] manage_trusted_sources: Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
         :param pulumi.Input[_builtins.str] name: The desired name for the project.
         :param pulumi.Input[_builtins.str] node_version: The version of Node.js that is used in the Build Step and for Serverless Functions. A new Deployment is required for your changes to take effect.
         :param pulumi.Input['ProjectOidcTokenConfigArgs'] oidc_token_config: Configuration for OpenID Connect (OIDC) tokens.
@@ -889,6 +907,8 @@ class _ProjectState:
             pulumi.set(__self__, "manage_deployment_protection", manage_deployment_protection)
         if manage_passport is not None:
             pulumi.set(__self__, "manage_passport", manage_passport)
+        if manage_trusted_sources is not None:
+            pulumi.set(__self__, "manage_trusted_sources", manage_trusted_sources)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if node_version is not None:
@@ -1207,6 +1227,18 @@ class _ProjectState:
     @manage_passport.setter
     def manage_passport(self, value: Optional[pulumi.Input[_builtins.bool]]):
         pulumi.set(self, "manage_passport", value)
+
+    @_builtins.property
+    @pulumi.getter(name="manageTrustedSources")
+    def manage_trusted_sources(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
+        """
+        return pulumi.get(self, "manage_trusted_sources")
+
+    @manage_trusted_sources.setter
+    def manage_trusted_sources(self, value: Optional[pulumi.Input[_builtins.bool]]):
+        pulumi.set(self, "manage_trusted_sources", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1504,6 +1536,7 @@ class Project(pulumi.CustomResource):
                  install_command: Optional[pulumi.Input[_builtins.str]] = None,
                  manage_deployment_protection: Optional[pulumi.Input[_builtins.bool]] = None,
                  manage_passport: Optional[pulumi.Input[_builtins.bool]] = None,
+                 manage_trusted_sources: Optional[pulumi.Input[_builtins.bool]] = None,
                  name: Optional[pulumi.Input[_builtins.str]] = None,
                  node_version: Optional[pulumi.Input[_builtins.str]] = None,
                  oidc_token_config: Optional[pulumi.Input[Union['ProjectOidcTokenConfigArgs', 'ProjectOidcTokenConfigArgsDict']]] = None,
@@ -1653,6 +1686,7 @@ class Project(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] install_command: The install command for this project. If omitted, this value will be automatically detected.
         :param pulumi.Input[_builtins.bool] manage_deployment_protection: Whether this resource manages Vercel Authentication, password protection, and Trusted IPs. Defaults to true. Set false and omit those inline attributes when using the standalone vercel*project*deployment_protection resource. All three fields are then omitted from project requests. Passport, bypasses, and the project lifecycle are unaffected.
         :param pulumi.Input[_builtins.bool] manage_passport: Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
+        :param pulumi.Input[_builtins.bool] manage_trusted_sources: Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
         :param pulumi.Input[_builtins.str] name: The desired name for the project.
         :param pulumi.Input[_builtins.str] node_version: The version of Node.js that is used in the Build Step and for Serverless Functions. A new Deployment is required for your changes to take effect.
         :param pulumi.Input[Union['ProjectOidcTokenConfigArgs', 'ProjectOidcTokenConfigArgsDict']] oidc_token_config: Configuration for OpenID Connect (OIDC) tokens.
@@ -1821,6 +1855,7 @@ class Project(pulumi.CustomResource):
                  install_command: Optional[pulumi.Input[_builtins.str]] = None,
                  manage_deployment_protection: Optional[pulumi.Input[_builtins.bool]] = None,
                  manage_passport: Optional[pulumi.Input[_builtins.bool]] = None,
+                 manage_trusted_sources: Optional[pulumi.Input[_builtins.bool]] = None,
                  name: Optional[pulumi.Input[_builtins.str]] = None,
                  node_version: Optional[pulumi.Input[_builtins.str]] = None,
                  oidc_token_config: Optional[pulumi.Input[Union['ProjectOidcTokenConfigArgs', 'ProjectOidcTokenConfigArgsDict']]] = None,
@@ -1874,6 +1909,7 @@ class Project(pulumi.CustomResource):
             __props__.__dict__["install_command"] = install_command
             __props__.__dict__["manage_deployment_protection"] = manage_deployment_protection
             __props__.__dict__["manage_passport"] = manage_passport
+            __props__.__dict__["manage_trusted_sources"] = manage_trusted_sources
             __props__.__dict__["name"] = name
             __props__.__dict__["node_version"] = node_version
             __props__.__dict__["oidc_token_config"] = oidc_token_config
@@ -1928,6 +1964,7 @@ class Project(pulumi.CustomResource):
             install_command: Optional[pulumi.Input[_builtins.str]] = None,
             manage_deployment_protection: Optional[pulumi.Input[_builtins.bool]] = None,
             manage_passport: Optional[pulumi.Input[_builtins.bool]] = None,
+            manage_trusted_sources: Optional[pulumi.Input[_builtins.bool]] = None,
             name: Optional[pulumi.Input[_builtins.str]] = None,
             node_version: Optional[pulumi.Input[_builtins.str]] = None,
             oidc_token_config: Optional[pulumi.Input[Union['ProjectOidcTokenConfigArgs', 'ProjectOidcTokenConfigArgsDict']]] = None,
@@ -1979,6 +2016,7 @@ class Project(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] install_command: The install command for this project. If omitted, this value will be automatically detected.
         :param pulumi.Input[_builtins.bool] manage_deployment_protection: Whether this resource manages Vercel Authentication, password protection, and Trusted IPs. Defaults to true. Set false and omit those inline attributes when using the standalone vercel*project*deployment_protection resource. All three fields are then omitted from project requests. Passport, bypasses, and the project lifecycle are unaffected.
         :param pulumi.Input[_builtins.bool] manage_passport: Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
+        :param pulumi.Input[_builtins.bool] manage_trusted_sources: Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
         :param pulumi.Input[_builtins.str] name: The desired name for the project.
         :param pulumi.Input[_builtins.str] node_version: The version of Node.js that is used in the Build Step and for Serverless Functions. A new Deployment is required for your changes to take effect.
         :param pulumi.Input[Union['ProjectOidcTokenConfigArgs', 'ProjectOidcTokenConfigArgsDict']] oidc_token_config: Configuration for OpenID Connect (OIDC) tokens.
@@ -2028,6 +2066,7 @@ class Project(pulumi.CustomResource):
         __props__.__dict__["install_command"] = install_command
         __props__.__dict__["manage_deployment_protection"] = manage_deployment_protection
         __props__.__dict__["manage_passport"] = manage_passport
+        __props__.__dict__["manage_trusted_sources"] = manage_trusted_sources
         __props__.__dict__["name"] = name
         __props__.__dict__["node_version"] = node_version
         __props__.__dict__["oidc_token_config"] = oidc_token_config
@@ -2228,6 +2267,14 @@ class Project(pulumi.CustomResource):
         Whether this resource manages Passport. Defaults to true. Set false and omit passport when using the standalone vercel*project*passport resource; project updates then never write Passport. This does not disable Passport. Project still owns the project lifecycle.
         """
         return pulumi.get(self, "manage_passport")
+
+    @_builtins.property
+    @pulumi.getter(name="manageTrustedSources")
+    def manage_trusted_sources(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. Project still owns the project lifecycle.
+        """
+        return pulumi.get(self, "manage_trusted_sources")
 
     @_builtins.property
     @pulumi.getter

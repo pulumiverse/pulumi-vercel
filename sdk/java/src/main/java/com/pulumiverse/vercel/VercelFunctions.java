@@ -57,6 +57,14 @@ import com.pulumiverse.vercel.inputs.GetFeatureFlagSegmentArgs;
 import com.pulumiverse.vercel.inputs.GetFeatureFlagSegmentPlainArgs;
 import com.pulumiverse.vercel.inputs.GetFileArgs;
 import com.pulumiverse.vercel.inputs.GetFilePlainArgs;
+import com.pulumiverse.vercel.inputs.GetGlobalConfigArgs;
+import com.pulumiverse.vercel.inputs.GetGlobalConfigItemArgs;
+import com.pulumiverse.vercel.inputs.GetGlobalConfigItemPlainArgs;
+import com.pulumiverse.vercel.inputs.GetGlobalConfigPlainArgs;
+import com.pulumiverse.vercel.inputs.GetGlobalConfigSchemaArgs;
+import com.pulumiverse.vercel.inputs.GetGlobalConfigSchemaPlainArgs;
+import com.pulumiverse.vercel.inputs.GetGlobalConfigTokenArgs;
+import com.pulumiverse.vercel.inputs.GetGlobalConfigTokenPlainArgs;
 import com.pulumiverse.vercel.inputs.GetKmsIssuerArgs;
 import com.pulumiverse.vercel.inputs.GetKmsIssuerPlainArgs;
 import com.pulumiverse.vercel.inputs.GetLogDrainArgs;
@@ -121,6 +129,10 @@ import com.pulumiverse.vercel.outputs.GetFeatureFlagResult;
 import com.pulumiverse.vercel.outputs.GetFeatureFlagSdkKeyResult;
 import com.pulumiverse.vercel.outputs.GetFeatureFlagSegmentResult;
 import com.pulumiverse.vercel.outputs.GetFileResult;
+import com.pulumiverse.vercel.outputs.GetGlobalConfigItemResult;
+import com.pulumiverse.vercel.outputs.GetGlobalConfigResult;
+import com.pulumiverse.vercel.outputs.GetGlobalConfigSchemaResult;
+import com.pulumiverse.vercel.outputs.GetGlobalConfigTokenResult;
 import com.pulumiverse.vercel.outputs.GetKmsIssuerResult;
 import com.pulumiverse.vercel.outputs.GetLogDrainResult;
 import com.pulumiverse.vercel.outputs.GetMicrofrontendGroupMembershipResult;
@@ -6010,6 +6022,876 @@ public final class VercelFunctions {
      */
     public static CompletableFuture<GetFileResult> getFilePlain(GetFilePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("vercel:index/getFile:getFile", TypeShape.of(GetFileResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfig`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigResult> getGlobalConfig(GetGlobalConfigArgs args) {
+        return getGlobalConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfig`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGlobalConfigResult> getGlobalConfigPlain(GetGlobalConfigPlainArgs args) {
+        return getGlobalConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfig`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigResult> getGlobalConfig(GetGlobalConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getGlobalConfig:getGlobalConfig", TypeShape.of(GetGlobalConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfig`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigResult> getGlobalConfig(GetGlobalConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getGlobalConfig:getGlobalConfig", TypeShape.of(GetGlobalConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfig`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGlobalConfigResult> getGlobalConfigPlain(GetGlobalConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getGlobalConfig:getGlobalConfig", TypeShape.of(GetGlobalConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigItem`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigItemArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // Read a string item
+     *         final var stringItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("foobar")
+     *             .build());
+     * 
+     *         // Read a JSON item
+     *         final var jsonItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("flags")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigItemResult> getGlobalConfigItem(GetGlobalConfigItemArgs args) {
+        return getGlobalConfigItem(args, InvokeOptions.Empty);
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigItem`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigItemArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // Read a string item
+     *         final var stringItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("foobar")
+     *             .build());
+     * 
+     *         // Read a JSON item
+     *         final var jsonItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("flags")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGlobalConfigItemResult> getGlobalConfigItemPlain(GetGlobalConfigItemPlainArgs args) {
+        return getGlobalConfigItemPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigItem`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigItemArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // Read a string item
+     *         final var stringItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("foobar")
+     *             .build());
+     * 
+     *         // Read a JSON item
+     *         final var jsonItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("flags")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigItemResult> getGlobalConfigItem(GetGlobalConfigItemArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getGlobalConfigItem:getGlobalConfigItem", TypeShape.of(GetGlobalConfigItemResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigItem`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigItemArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // Read a string item
+     *         final var stringItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("foobar")
+     *             .build());
+     * 
+     *         // Read a JSON item
+     *         final var jsonItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("flags")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigItemResult> getGlobalConfigItem(GetGlobalConfigItemArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getGlobalConfigItem:getGlobalConfigItem", TypeShape.of(GetGlobalConfigItemResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigItem`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigArgs;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigItemArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getGlobalConfig(GetGlobalConfigArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         // Read a string item
+     *         final var stringItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("foobar")
+     *             .build());
+     * 
+     *         // Read a JSON item
+     *         final var jsonItem = VercelFunctions.getGlobalConfigItem(GetGlobalConfigItemArgs.builder()
+     *             .id(example.id())
+     *             .key("flags")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGlobalConfigItemResult> getGlobalConfigItemPlain(GetGlobalConfigItemPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getGlobalConfigItem:getGlobalConfigItem", TypeShape.of(GetGlobalConfigItemResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigSchema`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigSchemaArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigSchema(GetGlobalConfigSchemaArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigSchemaResult> getGlobalConfigSchema(GetGlobalConfigSchemaArgs args) {
+        return getGlobalConfigSchema(args, InvokeOptions.Empty);
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigSchema`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigSchemaArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigSchema(GetGlobalConfigSchemaArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGlobalConfigSchemaResult> getGlobalConfigSchemaPlain(GetGlobalConfigSchemaPlainArgs args) {
+        return getGlobalConfigSchemaPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigSchema`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigSchemaArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigSchema(GetGlobalConfigSchemaArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigSchemaResult> getGlobalConfigSchema(GetGlobalConfigSchemaArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getGlobalConfigSchema:getGlobalConfigSchema", TypeShape.of(GetGlobalConfigSchemaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigSchema`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigSchemaArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigSchema(GetGlobalConfigSchemaArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigSchemaResult> getGlobalConfigSchema(GetGlobalConfigSchemaArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getGlobalConfigSchema:getGlobalConfigSchema", TypeShape.of(GetGlobalConfigSchemaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigSchema`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigSchemaArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigSchema(GetGlobalConfigSchemaArgs.builder()
+     *             .id("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGlobalConfigSchemaResult> getGlobalConfigSchemaPlain(GetGlobalConfigSchemaPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getGlobalConfigSchema:getGlobalConfigSchema", TypeShape.of(GetGlobalConfigSchemaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigToken`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported. The store ID attribute remains `edgeConfigId`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigTokenArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigToken(GetGlobalConfigTokenArgs.builder()
+     *             .edgeConfigId("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .token("xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigTokenResult> getGlobalConfigToken(GetGlobalConfigTokenArgs args) {
+        return getGlobalConfigToken(args, InvokeOptions.Empty);
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigToken`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported. The store ID attribute remains `edgeConfigId`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigTokenArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigToken(GetGlobalConfigTokenArgs.builder()
+     *             .edgeConfigId("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .token("xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGlobalConfigTokenResult> getGlobalConfigTokenPlain(GetGlobalConfigTokenPlainArgs args) {
+        return getGlobalConfigTokenPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigToken`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported. The store ID attribute remains `edgeConfigId`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigTokenArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigToken(GetGlobalConfigTokenArgs.builder()
+     *             .edgeConfigId("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .token("xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigTokenResult> getGlobalConfigToken(GetGlobalConfigTokenArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getGlobalConfigToken:getGlobalConfigToken", TypeShape.of(GetGlobalConfigTokenResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigToken`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported. The store ID attribute remains `edgeConfigId`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigTokenArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigToken(GetGlobalConfigTokenArgs.builder()
+     *             .edgeConfigId("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .token("xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGlobalConfigTokenResult> getGlobalConfigToken(GetGlobalConfigTokenArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getGlobalConfigToken:getGlobalConfigToken", TypeShape.of(GetGlobalConfigTokenResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Global Config alias for `vercel.EdgeConfigToken`. Both names use the same attributes and behavior; existing Edge Config configurations remain supported. The store ID attribute remains `edgeConfigId`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetGlobalConfigTokenArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = VercelFunctions.getGlobalConfigToken(GetGlobalConfigTokenArgs.builder()
+     *             .edgeConfigId("ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .token("xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGlobalConfigTokenResult> getGlobalConfigTokenPlain(GetGlobalConfigTokenPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getGlobalConfigToken:getGlobalConfigToken", TypeShape.of(GetGlobalConfigTokenResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Provides information about an existing Vercel KMS Issuer.

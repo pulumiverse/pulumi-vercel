@@ -16,10 +16,10 @@ import * as utilities from "./utilities";
  * import * as vercel from "@pulumiverse/vercel";
  *
  * const parentMfeProject = vercel.getProject({
- *     name: "my parent project",
+ *     name: "my-parent-project",
  * });
  * const childMfeProject = vercel.getProject({
- *     name: "my child project",
+ *     name: "my-child-project",
  * });
  * const exampleMfeGroup = new vercel.MicrofrontendGroup("example_mfe_group", {
  *     name: "my mfe",
@@ -28,7 +28,7 @@ import * as utilities from "./utilities";
  *     },
  * });
  * const childMfeProjectMfeMembership = new vercel.MicrofrontendGroupMembership("child_mfe_project_mfe_membership", {
- *     projectId: childMfeProjectVercelProject.id,
+ *     projectId: childMfeProject.then(childMfeProject => childMfeProject.id),
  *     microfrontendGroupId: exampleMfeGroup.id,
  * });
  * ```

@@ -31,13 +31,13 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			parentMfeProject, err := vercel.LookupProject(ctx, &vercel.LookupProjectArgs{
-//				Name: pulumi.StringRef("my parent project"),
+//				Name: pulumi.StringRef("my-parent-project"),
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			_, err = vercel.LookupProject(ctx, &vercel.LookupProjectArgs{
-//				Name: pulumi.StringRef("my child project"),
+//			childMfeProject, err := vercel.LookupProject(ctx, &vercel.LookupProjectArgs{
+//				Name: pulumi.StringRef("my-child-project"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -52,7 +52,7 @@ import (
 //				return err
 //			}
 //			_, err = vercel.NewMicrofrontendGroupMembership(ctx, "child_mfe_project_mfe_membership", &vercel.MicrofrontendGroupMembershipArgs{
-//				ProjectId:            pulumi.Any(childMfeProjectVercelProject.Id),
+//				ProjectId:            pulumi.String(childMfeProject.Id),
 //				MicrofrontendGroupId: exampleMfeGroup.ID(),
 //			})
 //			if err != nil {

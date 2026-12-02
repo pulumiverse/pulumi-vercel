@@ -15252,145 +15252,145 @@ func (o ProjectTrustedIpsAddressArrayOutput) Index(i pulumi.IntInput) ProjectTru
 	}).(ProjectTrustedIpsAddressOutput)
 }
 
-type ProjectTrustedSources struct {
+type ProjectTrustedSourcesType struct {
 	// External sources that can reach this project's protected deployments using short-lived OIDC tokens.
 	ExternalSources []ProjectTrustedSourcesExternalSource `pulumi:"externalSources"`
 	// Vercel projects in the same team that can reach this project's protected deployments.
 	Projects []ProjectTrustedSourcesProject `pulumi:"projects"`
 }
 
-// ProjectTrustedSourcesInput is an input type that accepts ProjectTrustedSourcesArgs and ProjectTrustedSourcesOutput values.
-// You can construct a concrete instance of `ProjectTrustedSourcesInput` via:
+// ProjectTrustedSourcesTypeInput is an input type that accepts ProjectTrustedSourcesTypeArgs and ProjectTrustedSourcesTypeOutput values.
+// You can construct a concrete instance of `ProjectTrustedSourcesTypeInput` via:
 //
-//	ProjectTrustedSourcesArgs{...}
-type ProjectTrustedSourcesInput interface {
+//	ProjectTrustedSourcesTypeArgs{...}
+type ProjectTrustedSourcesTypeInput interface {
 	pulumi.Input
 
-	ToProjectTrustedSourcesOutput() ProjectTrustedSourcesOutput
-	ToProjectTrustedSourcesOutputWithContext(context.Context) ProjectTrustedSourcesOutput
+	ToProjectTrustedSourcesTypeOutput() ProjectTrustedSourcesTypeOutput
+	ToProjectTrustedSourcesTypeOutputWithContext(context.Context) ProjectTrustedSourcesTypeOutput
 }
 
-type ProjectTrustedSourcesArgs struct {
+type ProjectTrustedSourcesTypeArgs struct {
 	// External sources that can reach this project's protected deployments using short-lived OIDC tokens.
 	ExternalSources ProjectTrustedSourcesExternalSourceArrayInput `pulumi:"externalSources"`
 	// Vercel projects in the same team that can reach this project's protected deployments.
 	Projects ProjectTrustedSourcesProjectArrayInput `pulumi:"projects"`
 }
 
-func (ProjectTrustedSourcesArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProjectTrustedSources)(nil)).Elem()
+func (ProjectTrustedSourcesTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProjectTrustedSourcesType)(nil)).Elem()
 }
 
-func (i ProjectTrustedSourcesArgs) ToProjectTrustedSourcesOutput() ProjectTrustedSourcesOutput {
-	return i.ToProjectTrustedSourcesOutputWithContext(context.Background())
+func (i ProjectTrustedSourcesTypeArgs) ToProjectTrustedSourcesTypeOutput() ProjectTrustedSourcesTypeOutput {
+	return i.ToProjectTrustedSourcesTypeOutputWithContext(context.Background())
 }
 
-func (i ProjectTrustedSourcesArgs) ToProjectTrustedSourcesOutputWithContext(ctx context.Context) ProjectTrustedSourcesOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProjectTrustedSourcesOutput)
+func (i ProjectTrustedSourcesTypeArgs) ToProjectTrustedSourcesTypeOutputWithContext(ctx context.Context) ProjectTrustedSourcesTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectTrustedSourcesTypeOutput)
 }
 
-func (i ProjectTrustedSourcesArgs) ToProjectTrustedSourcesPtrOutput() ProjectTrustedSourcesPtrOutput {
-	return i.ToProjectTrustedSourcesPtrOutputWithContext(context.Background())
+func (i ProjectTrustedSourcesTypeArgs) ToProjectTrustedSourcesTypePtrOutput() ProjectTrustedSourcesTypePtrOutput {
+	return i.ToProjectTrustedSourcesTypePtrOutputWithContext(context.Background())
 }
 
-func (i ProjectTrustedSourcesArgs) ToProjectTrustedSourcesPtrOutputWithContext(ctx context.Context) ProjectTrustedSourcesPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProjectTrustedSourcesOutput).ToProjectTrustedSourcesPtrOutputWithContext(ctx)
+func (i ProjectTrustedSourcesTypeArgs) ToProjectTrustedSourcesTypePtrOutputWithContext(ctx context.Context) ProjectTrustedSourcesTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectTrustedSourcesTypeOutput).ToProjectTrustedSourcesTypePtrOutputWithContext(ctx)
 }
 
-// ProjectTrustedSourcesPtrInput is an input type that accepts ProjectTrustedSourcesArgs, ProjectTrustedSourcesPtr and ProjectTrustedSourcesPtrOutput values.
-// You can construct a concrete instance of `ProjectTrustedSourcesPtrInput` via:
+// ProjectTrustedSourcesTypePtrInput is an input type that accepts ProjectTrustedSourcesTypeArgs, ProjectTrustedSourcesTypePtr and ProjectTrustedSourcesTypePtrOutput values.
+// You can construct a concrete instance of `ProjectTrustedSourcesTypePtrInput` via:
 //
-//	        ProjectTrustedSourcesArgs{...}
+//	        ProjectTrustedSourcesTypeArgs{...}
 //
 //	or:
 //
 //	        nil
-type ProjectTrustedSourcesPtrInput interface {
+type ProjectTrustedSourcesTypePtrInput interface {
 	pulumi.Input
 
-	ToProjectTrustedSourcesPtrOutput() ProjectTrustedSourcesPtrOutput
-	ToProjectTrustedSourcesPtrOutputWithContext(context.Context) ProjectTrustedSourcesPtrOutput
+	ToProjectTrustedSourcesTypePtrOutput() ProjectTrustedSourcesTypePtrOutput
+	ToProjectTrustedSourcesTypePtrOutputWithContext(context.Context) ProjectTrustedSourcesTypePtrOutput
 }
 
-type projectTrustedSourcesPtrType ProjectTrustedSourcesArgs
+type projectTrustedSourcesTypePtrType ProjectTrustedSourcesTypeArgs
 
-func ProjectTrustedSourcesPtr(v *ProjectTrustedSourcesArgs) ProjectTrustedSourcesPtrInput {
-	return (*projectTrustedSourcesPtrType)(v)
+func ProjectTrustedSourcesTypePtr(v *ProjectTrustedSourcesTypeArgs) ProjectTrustedSourcesTypePtrInput {
+	return (*projectTrustedSourcesTypePtrType)(v)
 }
 
-func (*projectTrustedSourcesPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ProjectTrustedSources)(nil)).Elem()
+func (*projectTrustedSourcesTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProjectTrustedSourcesType)(nil)).Elem()
 }
 
-func (i *projectTrustedSourcesPtrType) ToProjectTrustedSourcesPtrOutput() ProjectTrustedSourcesPtrOutput {
-	return i.ToProjectTrustedSourcesPtrOutputWithContext(context.Background())
+func (i *projectTrustedSourcesTypePtrType) ToProjectTrustedSourcesTypePtrOutput() ProjectTrustedSourcesTypePtrOutput {
+	return i.ToProjectTrustedSourcesTypePtrOutputWithContext(context.Background())
 }
 
-func (i *projectTrustedSourcesPtrType) ToProjectTrustedSourcesPtrOutputWithContext(ctx context.Context) ProjectTrustedSourcesPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProjectTrustedSourcesPtrOutput)
+func (i *projectTrustedSourcesTypePtrType) ToProjectTrustedSourcesTypePtrOutputWithContext(ctx context.Context) ProjectTrustedSourcesTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectTrustedSourcesTypePtrOutput)
 }
 
-type ProjectTrustedSourcesOutput struct{ *pulumi.OutputState }
+type ProjectTrustedSourcesTypeOutput struct{ *pulumi.OutputState }
 
-func (ProjectTrustedSourcesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProjectTrustedSources)(nil)).Elem()
+func (ProjectTrustedSourcesTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProjectTrustedSourcesType)(nil)).Elem()
 }
 
-func (o ProjectTrustedSourcesOutput) ToProjectTrustedSourcesOutput() ProjectTrustedSourcesOutput {
+func (o ProjectTrustedSourcesTypeOutput) ToProjectTrustedSourcesTypeOutput() ProjectTrustedSourcesTypeOutput {
 	return o
 }
 
-func (o ProjectTrustedSourcesOutput) ToProjectTrustedSourcesOutputWithContext(ctx context.Context) ProjectTrustedSourcesOutput {
+func (o ProjectTrustedSourcesTypeOutput) ToProjectTrustedSourcesTypeOutputWithContext(ctx context.Context) ProjectTrustedSourcesTypeOutput {
 	return o
 }
 
-func (o ProjectTrustedSourcesOutput) ToProjectTrustedSourcesPtrOutput() ProjectTrustedSourcesPtrOutput {
-	return o.ToProjectTrustedSourcesPtrOutputWithContext(context.Background())
+func (o ProjectTrustedSourcesTypeOutput) ToProjectTrustedSourcesTypePtrOutput() ProjectTrustedSourcesTypePtrOutput {
+	return o.ToProjectTrustedSourcesTypePtrOutputWithContext(context.Background())
 }
 
-func (o ProjectTrustedSourcesOutput) ToProjectTrustedSourcesPtrOutputWithContext(ctx context.Context) ProjectTrustedSourcesPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProjectTrustedSources) *ProjectTrustedSources {
+func (o ProjectTrustedSourcesTypeOutput) ToProjectTrustedSourcesTypePtrOutputWithContext(ctx context.Context) ProjectTrustedSourcesTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProjectTrustedSourcesType) *ProjectTrustedSourcesType {
 		return &v
-	}).(ProjectTrustedSourcesPtrOutput)
+	}).(ProjectTrustedSourcesTypePtrOutput)
 }
 
 // External sources that can reach this project's protected deployments using short-lived OIDC tokens.
-func (o ProjectTrustedSourcesOutput) ExternalSources() ProjectTrustedSourcesExternalSourceArrayOutput {
-	return o.ApplyT(func(v ProjectTrustedSources) []ProjectTrustedSourcesExternalSource { return v.ExternalSources }).(ProjectTrustedSourcesExternalSourceArrayOutput)
+func (o ProjectTrustedSourcesTypeOutput) ExternalSources() ProjectTrustedSourcesExternalSourceArrayOutput {
+	return o.ApplyT(func(v ProjectTrustedSourcesType) []ProjectTrustedSourcesExternalSource { return v.ExternalSources }).(ProjectTrustedSourcesExternalSourceArrayOutput)
 }
 
 // Vercel projects in the same team that can reach this project's protected deployments.
-func (o ProjectTrustedSourcesOutput) Projects() ProjectTrustedSourcesProjectArrayOutput {
-	return o.ApplyT(func(v ProjectTrustedSources) []ProjectTrustedSourcesProject { return v.Projects }).(ProjectTrustedSourcesProjectArrayOutput)
+func (o ProjectTrustedSourcesTypeOutput) Projects() ProjectTrustedSourcesProjectArrayOutput {
+	return o.ApplyT(func(v ProjectTrustedSourcesType) []ProjectTrustedSourcesProject { return v.Projects }).(ProjectTrustedSourcesProjectArrayOutput)
 }
 
-type ProjectTrustedSourcesPtrOutput struct{ *pulumi.OutputState }
+type ProjectTrustedSourcesTypePtrOutput struct{ *pulumi.OutputState }
 
-func (ProjectTrustedSourcesPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ProjectTrustedSources)(nil)).Elem()
+func (ProjectTrustedSourcesTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProjectTrustedSourcesType)(nil)).Elem()
 }
 
-func (o ProjectTrustedSourcesPtrOutput) ToProjectTrustedSourcesPtrOutput() ProjectTrustedSourcesPtrOutput {
+func (o ProjectTrustedSourcesTypePtrOutput) ToProjectTrustedSourcesTypePtrOutput() ProjectTrustedSourcesTypePtrOutput {
 	return o
 }
 
-func (o ProjectTrustedSourcesPtrOutput) ToProjectTrustedSourcesPtrOutputWithContext(ctx context.Context) ProjectTrustedSourcesPtrOutput {
+func (o ProjectTrustedSourcesTypePtrOutput) ToProjectTrustedSourcesTypePtrOutputWithContext(ctx context.Context) ProjectTrustedSourcesTypePtrOutput {
 	return o
 }
 
-func (o ProjectTrustedSourcesPtrOutput) Elem() ProjectTrustedSourcesOutput {
-	return o.ApplyT(func(v *ProjectTrustedSources) ProjectTrustedSources {
+func (o ProjectTrustedSourcesTypePtrOutput) Elem() ProjectTrustedSourcesTypeOutput {
+	return o.ApplyT(func(v *ProjectTrustedSourcesType) ProjectTrustedSourcesType {
 		if v != nil {
 			return *v
 		}
-		var ret ProjectTrustedSources
+		var ret ProjectTrustedSourcesType
 		return ret
-	}).(ProjectTrustedSourcesOutput)
+	}).(ProjectTrustedSourcesTypeOutput)
 }
 
 // External sources that can reach this project's protected deployments using short-lived OIDC tokens.
-func (o ProjectTrustedSourcesPtrOutput) ExternalSources() ProjectTrustedSourcesExternalSourceArrayOutput {
-	return o.ApplyT(func(v *ProjectTrustedSources) []ProjectTrustedSourcesExternalSource {
+func (o ProjectTrustedSourcesTypePtrOutput) ExternalSources() ProjectTrustedSourcesExternalSourceArrayOutput {
+	return o.ApplyT(func(v *ProjectTrustedSourcesType) []ProjectTrustedSourcesExternalSource {
 		if v == nil {
 			return nil
 		}
@@ -15399,8 +15399,8 @@ func (o ProjectTrustedSourcesPtrOutput) ExternalSources() ProjectTrustedSourcesE
 }
 
 // Vercel projects in the same team that can reach this project's protected deployments.
-func (o ProjectTrustedSourcesPtrOutput) Projects() ProjectTrustedSourcesProjectArrayOutput {
-	return o.ApplyT(func(v *ProjectTrustedSources) []ProjectTrustedSourcesProject {
+func (o ProjectTrustedSourcesTypePtrOutput) Projects() ProjectTrustedSourcesProjectArrayOutput {
+	return o.ApplyT(func(v *ProjectTrustedSourcesType) []ProjectTrustedSourcesProject {
 		if v == nil {
 			return nil
 		}
@@ -21485,65 +21485,67 @@ func (o GetProjectTrustedIpsAddressArrayOutput) Index(i pulumi.IntInput) GetProj
 	}).(GetProjectTrustedIpsAddressOutput)
 }
 
-type GetProjectTrustedSources struct {
+type GetProjectTrustedSourcesType struct {
 	// External sources that can reach this project's protected deployments using short-lived OIDC tokens.
 	ExternalSources []GetProjectTrustedSourcesExternalSource `pulumi:"externalSources"`
 	// Vercel projects in the same team that can reach this project's protected deployments.
 	Projects []GetProjectTrustedSourcesProject `pulumi:"projects"`
 }
 
-// GetProjectTrustedSourcesInput is an input type that accepts GetProjectTrustedSourcesArgs and GetProjectTrustedSourcesOutput values.
-// You can construct a concrete instance of `GetProjectTrustedSourcesInput` via:
+// GetProjectTrustedSourcesTypeInput is an input type that accepts GetProjectTrustedSourcesTypeArgs and GetProjectTrustedSourcesTypeOutput values.
+// You can construct a concrete instance of `GetProjectTrustedSourcesTypeInput` via:
 //
-//	GetProjectTrustedSourcesArgs{...}
-type GetProjectTrustedSourcesInput interface {
+//	GetProjectTrustedSourcesTypeArgs{...}
+type GetProjectTrustedSourcesTypeInput interface {
 	pulumi.Input
 
-	ToGetProjectTrustedSourcesOutput() GetProjectTrustedSourcesOutput
-	ToGetProjectTrustedSourcesOutputWithContext(context.Context) GetProjectTrustedSourcesOutput
+	ToGetProjectTrustedSourcesTypeOutput() GetProjectTrustedSourcesTypeOutput
+	ToGetProjectTrustedSourcesTypeOutputWithContext(context.Context) GetProjectTrustedSourcesTypeOutput
 }
 
-type GetProjectTrustedSourcesArgs struct {
+type GetProjectTrustedSourcesTypeArgs struct {
 	// External sources that can reach this project's protected deployments using short-lived OIDC tokens.
 	ExternalSources GetProjectTrustedSourcesExternalSourceArrayInput `pulumi:"externalSources"`
 	// Vercel projects in the same team that can reach this project's protected deployments.
 	Projects GetProjectTrustedSourcesProjectArrayInput `pulumi:"projects"`
 }
 
-func (GetProjectTrustedSourcesArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectTrustedSources)(nil)).Elem()
+func (GetProjectTrustedSourcesTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectTrustedSourcesType)(nil)).Elem()
 }
 
-func (i GetProjectTrustedSourcesArgs) ToGetProjectTrustedSourcesOutput() GetProjectTrustedSourcesOutput {
-	return i.ToGetProjectTrustedSourcesOutputWithContext(context.Background())
+func (i GetProjectTrustedSourcesTypeArgs) ToGetProjectTrustedSourcesTypeOutput() GetProjectTrustedSourcesTypeOutput {
+	return i.ToGetProjectTrustedSourcesTypeOutputWithContext(context.Background())
 }
 
-func (i GetProjectTrustedSourcesArgs) ToGetProjectTrustedSourcesOutputWithContext(ctx context.Context) GetProjectTrustedSourcesOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectTrustedSourcesOutput)
+func (i GetProjectTrustedSourcesTypeArgs) ToGetProjectTrustedSourcesTypeOutputWithContext(ctx context.Context) GetProjectTrustedSourcesTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProjectTrustedSourcesTypeOutput)
 }
 
-type GetProjectTrustedSourcesOutput struct{ *pulumi.OutputState }
+type GetProjectTrustedSourcesTypeOutput struct{ *pulumi.OutputState }
 
-func (GetProjectTrustedSourcesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectTrustedSources)(nil)).Elem()
+func (GetProjectTrustedSourcesTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectTrustedSourcesType)(nil)).Elem()
 }
 
-func (o GetProjectTrustedSourcesOutput) ToGetProjectTrustedSourcesOutput() GetProjectTrustedSourcesOutput {
+func (o GetProjectTrustedSourcesTypeOutput) ToGetProjectTrustedSourcesTypeOutput() GetProjectTrustedSourcesTypeOutput {
 	return o
 }
 
-func (o GetProjectTrustedSourcesOutput) ToGetProjectTrustedSourcesOutputWithContext(ctx context.Context) GetProjectTrustedSourcesOutput {
+func (o GetProjectTrustedSourcesTypeOutput) ToGetProjectTrustedSourcesTypeOutputWithContext(ctx context.Context) GetProjectTrustedSourcesTypeOutput {
 	return o
 }
 
 // External sources that can reach this project's protected deployments using short-lived OIDC tokens.
-func (o GetProjectTrustedSourcesOutput) ExternalSources() GetProjectTrustedSourcesExternalSourceArrayOutput {
-	return o.ApplyT(func(v GetProjectTrustedSources) []GetProjectTrustedSourcesExternalSource { return v.ExternalSources }).(GetProjectTrustedSourcesExternalSourceArrayOutput)
+func (o GetProjectTrustedSourcesTypeOutput) ExternalSources() GetProjectTrustedSourcesExternalSourceArrayOutput {
+	return o.ApplyT(func(v GetProjectTrustedSourcesType) []GetProjectTrustedSourcesExternalSource {
+		return v.ExternalSources
+	}).(GetProjectTrustedSourcesExternalSourceArrayOutput)
 }
 
 // Vercel projects in the same team that can reach this project's protected deployments.
-func (o GetProjectTrustedSourcesOutput) Projects() GetProjectTrustedSourcesProjectArrayOutput {
-	return o.ApplyT(func(v GetProjectTrustedSources) []GetProjectTrustedSourcesProject { return v.Projects }).(GetProjectTrustedSourcesProjectArrayOutput)
+func (o GetProjectTrustedSourcesTypeOutput) Projects() GetProjectTrustedSourcesProjectArrayOutput {
+	return o.ApplyT(func(v GetProjectTrustedSourcesType) []GetProjectTrustedSourcesProject { return v.Projects }).(GetProjectTrustedSourcesProjectArrayOutput)
 }
 
 type GetProjectTrustedSourcesExternalSource struct {
@@ -23414,8 +23416,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedIpsPtrInput)(nil)).Elem(), ProjectTrustedIpsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedIpsAddressInput)(nil)).Elem(), ProjectTrustedIpsAddressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedIpsAddressArrayInput)(nil)).Elem(), ProjectTrustedIpsAddressArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedSourcesInput)(nil)).Elem(), ProjectTrustedSourcesArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedSourcesPtrInput)(nil)).Elem(), ProjectTrustedSourcesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedSourcesTypeInput)(nil)).Elem(), ProjectTrustedSourcesTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedSourcesTypePtrInput)(nil)).Elem(), ProjectTrustedSourcesTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedSourcesExternalSourceInput)(nil)).Elem(), ProjectTrustedSourcesExternalSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedSourcesExternalSourceArrayInput)(nil)).Elem(), ProjectTrustedSourcesExternalSourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectTrustedSourcesExternalSourceToInput)(nil)).Elem(), ProjectTrustedSourcesExternalSourceToArgs{})
@@ -23506,7 +23508,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectTrustedIpsInput)(nil)).Elem(), GetProjectTrustedIpsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectTrustedIpsAddressInput)(nil)).Elem(), GetProjectTrustedIpsAddressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectTrustedIpsAddressArrayInput)(nil)).Elem(), GetProjectTrustedIpsAddressArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectTrustedSourcesInput)(nil)).Elem(), GetProjectTrustedSourcesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectTrustedSourcesTypeInput)(nil)).Elem(), GetProjectTrustedSourcesTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectTrustedSourcesExternalSourceInput)(nil)).Elem(), GetProjectTrustedSourcesExternalSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectTrustedSourcesExternalSourceArrayInput)(nil)).Elem(), GetProjectTrustedSourcesExternalSourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectTrustedSourcesExternalSourceToInput)(nil)).Elem(), GetProjectTrustedSourcesExternalSourceToArgs{})
@@ -23726,8 +23728,8 @@ func init() {
 	pulumi.RegisterOutputType(ProjectTrustedIpsPtrOutput{})
 	pulumi.RegisterOutputType(ProjectTrustedIpsAddressOutput{})
 	pulumi.RegisterOutputType(ProjectTrustedIpsAddressArrayOutput{})
-	pulumi.RegisterOutputType(ProjectTrustedSourcesOutput{})
-	pulumi.RegisterOutputType(ProjectTrustedSourcesPtrOutput{})
+	pulumi.RegisterOutputType(ProjectTrustedSourcesTypeOutput{})
+	pulumi.RegisterOutputType(ProjectTrustedSourcesTypePtrOutput{})
 	pulumi.RegisterOutputType(ProjectTrustedSourcesExternalSourceOutput{})
 	pulumi.RegisterOutputType(ProjectTrustedSourcesExternalSourceArrayOutput{})
 	pulumi.RegisterOutputType(ProjectTrustedSourcesExternalSourceToOutput{})
@@ -23818,7 +23820,7 @@ func init() {
 	pulumi.RegisterOutputType(GetProjectTrustedIpsOutput{})
 	pulumi.RegisterOutputType(GetProjectTrustedIpsAddressOutput{})
 	pulumi.RegisterOutputType(GetProjectTrustedIpsAddressArrayOutput{})
-	pulumi.RegisterOutputType(GetProjectTrustedSourcesOutput{})
+	pulumi.RegisterOutputType(GetProjectTrustedSourcesTypeOutput{})
 	pulumi.RegisterOutputType(GetProjectTrustedSourcesExternalSourceOutput{})
 	pulumi.RegisterOutputType(GetProjectTrustedSourcesExternalSourceArrayOutput{})
 	pulumi.RegisterOutputType(GetProjectTrustedSourcesExternalSourceToOutput{})

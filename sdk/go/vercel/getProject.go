@@ -163,7 +163,7 @@ type LookupProjectResult struct {
 	// Ensures only visitors from an allowed IP address can access your deployment.
 	TrustedIps GetProjectTrustedIps `pulumi:"trustedIps"`
 	// Vercel projects and external sources that can reach this project's protected deployments using short-lived OIDC tokens.
-	TrustedSources GetProjectTrustedSources `pulumi:"trustedSources"`
+	TrustedSources GetProjectTrustedSourcesType `pulumi:"trustedSources"`
 	// Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team.
 	VercelAuthentication GetProjectVercelAuthentication `pulumi:"vercelAuthentication"`
 }
@@ -434,8 +434,8 @@ func (o LookupProjectResultOutput) TrustedIps() GetProjectTrustedIpsOutput {
 }
 
 // Vercel projects and external sources that can reach this project's protected deployments using short-lived OIDC tokens.
-func (o LookupProjectResultOutput) TrustedSources() GetProjectTrustedSourcesOutput {
-	return o.ApplyT(func(v LookupProjectResult) GetProjectTrustedSources { return v.TrustedSources }).(GetProjectTrustedSourcesOutput)
+func (o LookupProjectResultOutput) TrustedSources() GetProjectTrustedSourcesTypeOutput {
+	return o.ApplyT(func(v LookupProjectResult) GetProjectTrustedSourcesType { return v.TrustedSources }).(GetProjectTrustedSourcesTypeOutput)
 }
 
 // Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team.

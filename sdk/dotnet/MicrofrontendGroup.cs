@@ -27,12 +27,12 @@ namespace Pulumiverse.Vercel
     /// {
     ///     var parentMfeProject = Vercel.GetProject.Invoke(new()
     ///     {
-    ///         Name = "my parent project",
+    ///         Name = "my-parent-project",
     ///     });
     /// 
     ///     var childMfeProject = Vercel.GetProject.Invoke(new()
     ///     {
-    ///         Name = "my child project",
+    ///         Name = "my-child-project",
     ///     });
     /// 
     ///     var exampleMfeGroup = new Vercel.MicrofrontendGroup("example_mfe_group", new()
@@ -46,7 +46,7 @@ namespace Pulumiverse.Vercel
     /// 
     ///     var childMfeProjectMfeMembership = new Vercel.MicrofrontendGroupMembership("child_mfe_project_mfe_membership", new()
     ///     {
-    ///         ProjectId = childMfeProjectVercelProject.Id,
+    ///         ProjectId = childMfeProject.Apply(getProjectResult =&gt; getProjectResult.Id),
     ///         MicrofrontendGroupId = exampleMfeGroup.Id,
     ///     });
     /// 

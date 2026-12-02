@@ -468,6 +468,20 @@ public class Project extends com.pulumi.resources.CustomResource {
         return this.managePassport;
     }
     /**
+     * Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+     * 
+     */
+    @Export(name="manageTrustedSources", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> manageTrustedSources;
+
+    /**
+     * @return Whether this resource manages Trusted Sources. Defaults to true. Set false and omit trusted*sources when using the standalone vercel*project*trusted*sources resource; project requests then never write Trusted Sources. This does not clear existing Trusted Sources. vercel.Project still owns the project lifecycle.
+     * 
+     */
+    public Output<Boolean> manageTrustedSources() {
+        return this.manageTrustedSources;
+    }
+    /**
      * The desired name for the project.
      * 
      */

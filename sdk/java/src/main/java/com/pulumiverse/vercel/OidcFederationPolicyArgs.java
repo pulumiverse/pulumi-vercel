@@ -35,14 +35,14 @@ public final class OidcFederationPolicyArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+     * The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
      * 
      */
     @Import(name="client", required=true)
     private Output<String> client;
 
     /**
-     * @return The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+     * @return The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
      * 
      */
     public Output<String> client() {
@@ -95,14 +95,14 @@ public final class OidcFederationPolicyArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+     * Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
      * 
      */
     @Import(name="permissions")
     private @Nullable Output<List<String>> permissions;
 
     /**
-     * @return Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+     * @return Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
      * 
      */
     public Optional<Output<List<String>>> permissions() {
@@ -202,7 +202,7 @@ public final class OidcFederationPolicyArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param client The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+         * @param client The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class OidcFederationPolicyArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param client The CLI whose access tokens this policy permits the workload to obtain. Valid values are `turborepo` and `vercel`.
+         * @param client The application receiving access: `vercel` (Vercel CLI), `turborepo` (Turborepo CLI), or `vcr` (Vercel Container Registry).
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class OidcFederationPolicyArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param permissions Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+         * @param permissions Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class OidcFederationPolicyArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param permissions Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+         * @param permissions Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class OidcFederationPolicyArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param permissions Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
+         * @param permissions Permissions granted to exchanged tokens. For Turborepo remote caching, use `read:remote-cache` for read-only access or `read-write:remote-cache` for read and write access. For Vercel Container Registry, use `read:vcr` for read access or `read-write:vcr` for read and write access. The VCR client does not accept wildcard permissions or commands. Use `[&#34;*&#34;]` only when the policy should inherit every permission authorized for the selected client. Exactly one of `permissions` or `commands` must be configured.
          * 
          * @return builder
          * 
