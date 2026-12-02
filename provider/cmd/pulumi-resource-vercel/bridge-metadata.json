@@ -299,6 +299,22 @@
                     }
                 }
             },
+            "vercel_global_config": {
+                "current": "vercel:index/globalConfig:GlobalConfig",
+                "majorVersion": 5
+            },
+            "vercel_global_config_item": {
+                "current": "vercel:index/globalConfigItem:GlobalConfigItem",
+                "majorVersion": 5
+            },
+            "vercel_global_config_schema": {
+                "current": "vercel:index/globalConfigSchema:GlobalConfigSchema",
+                "majorVersion": 5
+            },
+            "vercel_global_config_token": {
+                "current": "vercel:index/globalConfigToken:GlobalConfigToken",
+                "majorVersion": 5
+            },
             "vercel_integration_project_access": {
                 "current": "vercel:index/integrationProjectAccess:IntegrationProjectAccess",
                 "majorVersion": 5
@@ -670,6 +686,10 @@
                     }
                 }
             },
+            "vercel_project_speed_insights": {
+                "current": "vercel:index/projectSpeedInsights:ProjectSpeedInsights",
+                "majorVersion": 5
+            },
             "vercel_project_tracing": {
                 "current": "vercel:index/projectTracing:ProjectTracing",
                 "majorVersion": 5,
@@ -678,6 +698,63 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "vercel_project_trusted_sources": {
+                "current": "vercel:index/projectTrustedSources:ProjectTrustedSources",
+                "majorVersion": 5,
+                "fields": {
+                    "external_sources": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "claims": {
+                                    "elem": {
+                                        "maxItemsOne": false
+                                    }
+                                },
+                                "to": {
+                                    "fields": {
+                                        "slugs": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "projects": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "custom_allow": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "from": {
+                                                "fields": {
+                                                    "slugs": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            },
+                                            "to": {
+                                                "fields": {
+                                                    "slugs": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "vercel_project_web_analytics": {
+                "current": "vercel:index/projectWebAnalytics:ProjectWebAnalytics",
+                "majorVersion": 5
             },
             "vercel_shareable_link": {
                 "current": "vercel:index/shareableLink:ShareableLink",
@@ -911,6 +988,22 @@
             },
             "vercel_file": {
                 "current": "vercel:index/getFile:getFile",
+                "majorVersion": 5
+            },
+            "vercel_global_config": {
+                "current": "vercel:index/getGlobalConfig:getGlobalConfig",
+                "majorVersion": 5
+            },
+            "vercel_global_config_item": {
+                "current": "vercel:index/getGlobalConfigItem:getGlobalConfigItem",
+                "majorVersion": 5
+            },
+            "vercel_global_config_schema": {
+                "current": "vercel:index/getGlobalConfigSchema:getGlobalConfigSchema",
+                "majorVersion": 5
+            },
+            "vercel_global_config_token": {
+                "current": "vercel:index/getGlobalConfigToken:getGlobalConfigToken",
                 "majorVersion": 5
             },
             "vercel_kms_issuer": {
