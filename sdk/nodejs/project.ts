@@ -13,6 +13,8 @@ import * as utilities from "./utilities";
  *
  * For more detailed information, please see the [Vercel documentation](https://vercel.com/docs/concepts/projects/overview).
  *
+ * To bring an existing project or its protection settings under Terraform management, see Adopt existing Vercel projects.
+ *
  * > The inline `environment` field is deprecated and retained for backwards compatibility. Use vercel.ProjectEnvironmentVariables to manage multiple Environment Variables or vercel.ProjectEnvironmentVariable to manage a single Environment Variable instead.
  * At this time you cannot use a Vercel Project resource with in-line `environment` in conjunction with any `vercel.ProjectEnvironmentVariables` or `vercel.ProjectEnvironmentVariable` resources. Doing so will cause a conflict of settings and will overwrite Environment Variables.
  *
@@ -193,7 +195,7 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly functionFailover: pulumi.Output<boolean>;
     /**
-     * Configuration for Git Comments. When omitted, existing settings are preserved.
+     * Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
      */
     declare public readonly gitComments: pulumi.Output<outputs.ProjectGitComments>;
     /**
@@ -497,7 +499,7 @@ export interface ProjectState {
      */
     functionFailover?: pulumi.Input<boolean>;
     /**
-     * Configuration for Git Comments. When omitted, existing settings are preserved.
+     * Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
      */
     gitComments?: pulumi.Input<inputs.ProjectGitComments>;
     /**
@@ -691,7 +693,7 @@ export interface ProjectArgs {
      */
     functionFailover?: pulumi.Input<boolean>;
     /**
-     * Configuration for Git Comments. When omitted, existing settings are preserved.
+     * Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
      */
     gitComments?: pulumi.Input<inputs.ProjectGitComments>;
     /**

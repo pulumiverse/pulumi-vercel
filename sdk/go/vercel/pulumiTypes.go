@@ -15594,7 +15594,7 @@ func (o ProjectTrustedSourcesExternalSourceToOutput) Slugs() pulumi.StringArrayO
 }
 
 type ProjectTrustedSourcesProject struct {
-	// Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+	// Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
 	CustomAllows []ProjectTrustedSourcesProjectCustomAllow `pulumi:"customAllows"`
 	// A label or description for the trusted project.
 	Label *string `pulumi:"label"`
@@ -15614,7 +15614,7 @@ type ProjectTrustedSourcesProjectInput interface {
 }
 
 type ProjectTrustedSourcesProjectArgs struct {
-	// Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+	// Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
 	CustomAllows ProjectTrustedSourcesProjectCustomAllowArrayInput `pulumi:"customAllows"`
 	// A label or description for the trusted project.
 	Label pulumi.StringPtrInput `pulumi:"label"`
@@ -15673,7 +15673,7 @@ func (o ProjectTrustedSourcesProjectOutput) ToProjectTrustedSourcesProjectOutput
 	return o
 }
 
-// Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+// Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
 func (o ProjectTrustedSourcesProjectOutput) CustomAllows() ProjectTrustedSourcesProjectCustomAllowArrayOutput {
 	return o.ApplyT(func(v ProjectTrustedSourcesProject) []ProjectTrustedSourcesProjectCustomAllow { return v.CustomAllows }).(ProjectTrustedSourcesProjectCustomAllowArrayOutput)
 }
