@@ -82,7 +82,7 @@ class ProjectArgs:
         :param pulumi.Input[Sequence[pulumi.Input['ProjectEnvironmentArgs']]] environments: A set of Environment Variables that should be configured for the project. Deprecated: use `ProjectEnvironmentVariables` or `ProjectEnvironmentVariable` instead. Retained for backwards compatibility.
         :param pulumi.Input[_builtins.str] framework: The framework that is being used for this project. If omitted, no framework is selected.
         :param pulumi.Input[_builtins.bool] function_failover: Automatically failover Serverless Functions to the nearest region. You can customize regions through vercel.json. A new Deployment is required for your changes to take effect.
-        :param pulumi.Input['ProjectGitCommentsArgs'] git_comments: Configuration for Git Comments. When omitted, existing settings are preserved.
+        :param pulumi.Input['ProjectGitCommentsArgs'] git_comments: Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `on_pull_request` and `on_commit`.
         :param pulumi.Input[_builtins.bool] git_fork_protection: Ensures that pull requests targeting your Git repository must be authorized by a member of your Team before deploying if your Project has Environment Variables or if the pull request includes a change to vercel.json. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] git_lfs: Enables Git LFS support. Git LFS replaces large files such as audio samples, videos, datasets, and graphics with text pointers inside Git, while storing the file contents on a remote server like GitHub.com or GitHub Enterprise.
         :param pulumi.Input['ProjectGitProviderOptionsArgs'] git_provider_options: Git provider options
@@ -379,7 +379,7 @@ class ProjectArgs:
     @pulumi.getter(name="gitComments")
     def git_comments(self) -> Optional[pulumi.Input['ProjectGitCommentsArgs']]:
         """
-        Configuration for Git Comments. When omitted, existing settings are preserved.
+        Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `on_pull_request` and `on_commit`.
         """
         return pulumi.get(self, "git_comments")
 
@@ -827,7 +827,7 @@ class _ProjectState:
         :param pulumi.Input[Sequence[pulumi.Input['ProjectEnvironmentArgs']]] environments: A set of Environment Variables that should be configured for the project. Deprecated: use `ProjectEnvironmentVariables` or `ProjectEnvironmentVariable` instead. Retained for backwards compatibility.
         :param pulumi.Input[_builtins.str] framework: The framework that is being used for this project. If omitted, no framework is selected.
         :param pulumi.Input[_builtins.bool] function_failover: Automatically failover Serverless Functions to the nearest region. You can customize regions through vercel.json. A new Deployment is required for your changes to take effect.
-        :param pulumi.Input['ProjectGitCommentsArgs'] git_comments: Configuration for Git Comments. When omitted, existing settings are preserved.
+        :param pulumi.Input['ProjectGitCommentsArgs'] git_comments: Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `on_pull_request` and `on_commit`.
         :param pulumi.Input[_builtins.bool] git_fork_protection: Ensures that pull requests targeting your Git repository must be authorized by a member of your Team before deploying if your Project has Environment Variables or if the pull request includes a change to vercel.json. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] git_lfs: Enables Git LFS support. Git LFS replaces large files such as audio samples, videos, datasets, and graphics with text pointers inside Git, while storing the file contents on a remote server like GitHub.com or GitHub Enterprise.
         :param pulumi.Input['ProjectGitProviderOptionsArgs'] git_provider_options: Git provider options
@@ -1124,7 +1124,7 @@ class _ProjectState:
     @pulumi.getter(name="gitComments")
     def git_comments(self) -> Optional[pulumi.Input['ProjectGitCommentsArgs']]:
         """
-        Configuration for Git Comments. When omitted, existing settings are preserved.
+        Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `on_pull_request` and `on_commit`.
         """
         return pulumi.get(self, "git_comments")
 
@@ -1567,6 +1567,8 @@ class Project(pulumi.CustomResource):
 
         For more detailed information, please see the [Vercel documentation](https://vercel.com/docs/concepts/projects/overview).
 
+        To bring an existing project or its protection settings under Terraform management, see Adopt existing Vercel projects.
+
         > The inline `environment` field is deprecated and retained for backwards compatibility. Use ProjectEnvironmentVariables to manage multiple Environment Variables or ProjectEnvironmentVariable to manage a single Environment Variable instead.
         At this time you cannot use a Vercel Project resource with in-line `environment` in conjunction with any `ProjectEnvironmentVariables` or `ProjectEnvironmentVariable` resources. Doing so will cause a conflict of settings and will overwrite Environment Variables.
 
@@ -1677,7 +1679,7 @@ class Project(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['ProjectEnvironmentArgs', 'ProjectEnvironmentArgsDict']]]] environments: A set of Environment Variables that should be configured for the project. Deprecated: use `ProjectEnvironmentVariables` or `ProjectEnvironmentVariable` instead. Retained for backwards compatibility.
         :param pulumi.Input[_builtins.str] framework: The framework that is being used for this project. If omitted, no framework is selected.
         :param pulumi.Input[_builtins.bool] function_failover: Automatically failover Serverless Functions to the nearest region. You can customize regions through vercel.json. A new Deployment is required for your changes to take effect.
-        :param pulumi.Input[Union['ProjectGitCommentsArgs', 'ProjectGitCommentsArgsDict']] git_comments: Configuration for Git Comments. When omitted, existing settings are preserved.
+        :param pulumi.Input[Union['ProjectGitCommentsArgs', 'ProjectGitCommentsArgsDict']] git_comments: Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `on_pull_request` and `on_commit`.
         :param pulumi.Input[_builtins.bool] git_fork_protection: Ensures that pull requests targeting your Git repository must be authorized by a member of your Team before deploying if your Project has Environment Variables or if the pull request includes a change to vercel.json. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] git_lfs: Enables Git LFS support. Git LFS replaces large files such as audio samples, videos, datasets, and graphics with text pointers inside Git, while storing the file contents on a remote server like GitHub.com or GitHub Enterprise.
         :param pulumi.Input[Union['ProjectGitProviderOptionsArgs', 'ProjectGitProviderOptionsArgsDict']] git_provider_options: Git provider options
@@ -1722,6 +1724,8 @@ class Project(pulumi.CustomResource):
         A Project groups deployments and custom domains. To deploy on Vercel, you need to create a Project.
 
         For more detailed information, please see the [Vercel documentation](https://vercel.com/docs/concepts/projects/overview).
+
+        To bring an existing project or its protection settings under Terraform management, see Adopt existing Vercel projects.
 
         > The inline `environment` field is deprecated and retained for backwards compatibility. Use ProjectEnvironmentVariables to manage multiple Environment Variables or ProjectEnvironmentVariable to manage a single Environment Variable instead.
         At this time you cannot use a Vercel Project resource with in-line `environment` in conjunction with any `ProjectEnvironmentVariables` or `ProjectEnvironmentVariable` resources. Doing so will cause a conflict of settings and will overwrite Environment Variables.
@@ -2007,7 +2011,7 @@ class Project(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['ProjectEnvironmentArgs', 'ProjectEnvironmentArgsDict']]]] environments: A set of Environment Variables that should be configured for the project. Deprecated: use `ProjectEnvironmentVariables` or `ProjectEnvironmentVariable` instead. Retained for backwards compatibility.
         :param pulumi.Input[_builtins.str] framework: The framework that is being used for this project. If omitted, no framework is selected.
         :param pulumi.Input[_builtins.bool] function_failover: Automatically failover Serverless Functions to the nearest region. You can customize regions through vercel.json. A new Deployment is required for your changes to take effect.
-        :param pulumi.Input[Union['ProjectGitCommentsArgs', 'ProjectGitCommentsArgsDict']] git_comments: Configuration for Git Comments. When omitted, existing settings are preserved.
+        :param pulumi.Input[Union['ProjectGitCommentsArgs', 'ProjectGitCommentsArgsDict']] git_comments: Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `on_pull_request` and `on_commit`.
         :param pulumi.Input[_builtins.bool] git_fork_protection: Ensures that pull requests targeting your Git repository must be authorized by a member of your Team before deploying if your Project has Environment Variables or if the pull request includes a change to vercel.json. Defaults to `true`.
         :param pulumi.Input[_builtins.bool] git_lfs: Enables Git LFS support. Git LFS replaces large files such as audio samples, videos, datasets, and graphics with text pointers inside Git, while storing the file contents on a remote server like GitHub.com or GitHub Enterprise.
         :param pulumi.Input[Union['ProjectGitProviderOptionsArgs', 'ProjectGitProviderOptionsArgsDict']] git_provider_options: Git provider options
@@ -2200,7 +2204,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="gitComments")
     def git_comments(self) -> pulumi.Output['outputs.ProjectGitComments']:
         """
-        Configuration for Git Comments. When omitted, existing settings are preserved.
+        Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `on_pull_request` and `on_commit`.
         """
         return pulumi.get(self, "git_comments")
 

@@ -17,6 +17,8 @@ import (
 //
 // For more detailed information, please see the [Vercel documentation](https://vercel.com/docs/concepts/projects/overview).
 //
+// To bring an existing project or its protection settings under Terraform management, see Adopt existing Vercel projects.
+//
 // > The inline `environment` field is deprecated and retained for backwards compatibility. Use ProjectEnvironmentVariables to manage multiple Environment Variables or ProjectEnvironmentVariable to manage a single Environment Variable instead.
 // At this time you cannot use a Vercel Project resource with in-line `environment` in conjunction with any `ProjectEnvironmentVariables` or `ProjectEnvironmentVariable` resources. Doing so will cause a conflict of settings and will overwrite Environment Variables.
 //
@@ -179,7 +181,7 @@ type Project struct {
 	Framework pulumi.StringPtrOutput `pulumi:"framework"`
 	// Automatically failover Serverless Functions to the nearest region. You can customize regions through vercel.json. A new Deployment is required for your changes to take effect.
 	FunctionFailover pulumi.BoolOutput `pulumi:"functionFailover"`
-	// Configuration for Git Comments. When omitted, existing settings are preserved.
+	// Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
 	GitComments ProjectGitCommentsOutput `pulumi:"gitComments"`
 	// Ensures that pull requests targeting your Git repository must be authorized by a member of your Team before deploying if your Project has Environment Variables or if the pull request includes a change to vercel.json. Defaults to `true`.
 	GitForkProtection pulumi.BoolOutput `pulumi:"gitForkProtection"`
@@ -309,7 +311,7 @@ type projectState struct {
 	Framework *string `pulumi:"framework"`
 	// Automatically failover Serverless Functions to the nearest region. You can customize regions through vercel.json. A new Deployment is required for your changes to take effect.
 	FunctionFailover *bool `pulumi:"functionFailover"`
-	// Configuration for Git Comments. When omitted, existing settings are preserved.
+	// Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
 	GitComments *ProjectGitComments `pulumi:"gitComments"`
 	// Ensures that pull requests targeting your Git repository must be authorized by a member of your Team before deploying if your Project has Environment Variables or if the pull request includes a change to vercel.json. Defaults to `true`.
 	GitForkProtection *bool `pulumi:"gitForkProtection"`
@@ -410,7 +412,7 @@ type ProjectState struct {
 	Framework pulumi.StringPtrInput
 	// Automatically failover Serverless Functions to the nearest region. You can customize regions through vercel.json. A new Deployment is required for your changes to take effect.
 	FunctionFailover pulumi.BoolPtrInput
-	// Configuration for Git Comments. When omitted, existing settings are preserved.
+	// Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
 	GitComments ProjectGitCommentsPtrInput
 	// Ensures that pull requests targeting your Git repository must be authorized by a member of your Team before deploying if your Project has Environment Variables or if the pull request includes a change to vercel.json. Defaults to `true`.
 	GitForkProtection pulumi.BoolPtrInput
@@ -515,7 +517,7 @@ type projectArgs struct {
 	Framework *string `pulumi:"framework"`
 	// Automatically failover Serverless Functions to the nearest region. You can customize regions through vercel.json. A new Deployment is required for your changes to take effect.
 	FunctionFailover *bool `pulumi:"functionFailover"`
-	// Configuration for Git Comments. When omitted, existing settings are preserved.
+	// Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
 	GitComments *ProjectGitComments `pulumi:"gitComments"`
 	// Ensures that pull requests targeting your Git repository must be authorized by a member of your Team before deploying if your Project has Environment Variables or if the pull request includes a change to vercel.json. Defaults to `true`.
 	GitForkProtection *bool `pulumi:"gitForkProtection"`
@@ -617,7 +619,7 @@ type ProjectArgs struct {
 	Framework pulumi.StringPtrInput
 	// Automatically failover Serverless Functions to the nearest region. You can customize regions through vercel.json. A new Deployment is required for your changes to take effect.
 	FunctionFailover pulumi.BoolPtrInput
-	// Configuration for Git Comments. When omitted, existing settings are preserved.
+	// Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
 	GitComments ProjectGitCommentsPtrInput
 	// Ensures that pull requests targeting your Git repository must be authorized by a member of your Team before deploying if your Project has Environment Variables or if the pull request includes a change to vercel.json. Defaults to `true`.
 	GitForkProtection pulumi.BoolPtrInput
@@ -843,7 +845,7 @@ func (o ProjectOutput) FunctionFailover() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Project) pulumi.BoolOutput { return v.FunctionFailover }).(pulumi.BoolOutput)
 }
 
-// Configuration for Git Comments. When omitted, existing settings are preserved.
+// Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
 func (o ProjectOutput) GitComments() ProjectGitCommentsOutput {
 	return o.ApplyT(func(v *Project) ProjectGitCommentsOutput { return v.GitComments }).(ProjectGitCommentsOutput)
 }

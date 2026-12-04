@@ -35,6 +35,8 @@ import javax.annotation.Nullable;
  * 
  * For more detailed information, please see the [Vercel documentation](https://vercel.com/docs/concepts/projects/overview).
  * 
+ * To bring an existing project or its protection settings under Terraform management, see Adopt existing Vercel projects.
+ * 
  * &gt; The inline `environment` field is deprecated and retained for backwards compatibility. Use vercel.ProjectEnvironmentVariables to manage multiple Environment Variables or vercel.ProjectEnvironmentVariable to manage a single Environment Variable instead.
  * At this time you cannot use a Vercel Project resource with in-line `environment` in conjunction with any `vercel.ProjectEnvironmentVariables` or `vercel.ProjectEnvironmentVariable` resources. Doing so will cause a conflict of settings and will overwrite Environment Variables.
  * 
@@ -342,14 +344,14 @@ public class Project extends com.pulumi.resources.CustomResource {
         return this.functionFailover;
     }
     /**
-     * Configuration for Git Comments. When omitted, existing settings are preserved.
+     * Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
      * 
      */
     @Export(name="gitComments", refs={ProjectGitComments.class}, tree="[0]")
     private Output<ProjectGitComments> gitComments;
 
     /**
-     * @return Configuration for Git Comments. When omitted, existing settings are preserved.
+     * @return Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
      * 
      */
     public Output<ProjectGitComments> gitComments() {

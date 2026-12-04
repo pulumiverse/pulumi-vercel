@@ -91,6 +91,8 @@ import com.pulumiverse.vercel.inputs.GetProjectRollingReleaseArgs;
 import com.pulumiverse.vercel.inputs.GetProjectRollingReleasePlainArgs;
 import com.pulumiverse.vercel.inputs.GetProjectRoutesArgs;
 import com.pulumiverse.vercel.inputs.GetProjectRoutesPlainArgs;
+import com.pulumiverse.vercel.inputs.GetProjectStaticIpsArgs;
+import com.pulumiverse.vercel.inputs.GetProjectStaticIpsPlainArgs;
 import com.pulumiverse.vercel.inputs.GetProjectsArgs;
 import com.pulumiverse.vercel.inputs.GetProjectsPlainArgs;
 import com.pulumiverse.vercel.inputs.GetShareableLinkArgs;
@@ -146,6 +148,7 @@ import com.pulumiverse.vercel.outputs.GetProjectProtectionInventoryResult;
 import com.pulumiverse.vercel.outputs.GetProjectResult;
 import com.pulumiverse.vercel.outputs.GetProjectRollingReleaseResult;
 import com.pulumiverse.vercel.outputs.GetProjectRoutesResult;
+import com.pulumiverse.vercel.outputs.GetProjectStaticIpsResult;
 import com.pulumiverse.vercel.outputs.GetProjectsResult;
 import com.pulumiverse.vercel.outputs.GetShareableLinkResult;
 import com.pulumiverse.vercel.outputs.GetSharedEnvironmentVariableResult;
@@ -9775,6 +9778,226 @@ public final class VercelFunctions {
      */
     public static CompletableFuture<GetProjectRoutesResult> getProjectRoutesPlain(GetProjectRoutesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("vercel:index/getProjectRoutes:getProjectRoutes", TypeShape.of(GetProjectRoutesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Reads a project&#39;s Static IPs settings and egress IP addresses. Use this data source to allowlist IPs for a project whose Static IPs are managed through the dashboard or another Pulumi Stack.
+     * 
+     * The enabled attribute reports whether the project has opted in to Static IPs. Projects with Static IPs disabled are returned with enabled set to false. All linked networks must be readable to return their egress IP addresses.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetProjectStaticIpsArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getProjectStaticIps(GetProjectStaticIpsArgs.builder()
+     *             .projectId("prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .teamId("team_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("staticIps", example.ipAddresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProjectStaticIpsResult> getProjectStaticIps(GetProjectStaticIpsArgs args) {
+        return getProjectStaticIps(args, InvokeOptions.Empty);
+    }
+    /**
+     * Reads a project&#39;s Static IPs settings and egress IP addresses. Use this data source to allowlist IPs for a project whose Static IPs are managed through the dashboard or another Pulumi Stack.
+     * 
+     * The enabled attribute reports whether the project has opted in to Static IPs. Projects with Static IPs disabled are returned with enabled set to false. All linked networks must be readable to return their egress IP addresses.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetProjectStaticIpsArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getProjectStaticIps(GetProjectStaticIpsArgs.builder()
+     *             .projectId("prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .teamId("team_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("staticIps", example.ipAddresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetProjectStaticIpsResult> getProjectStaticIpsPlain(GetProjectStaticIpsPlainArgs args) {
+        return getProjectStaticIpsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Reads a project&#39;s Static IPs settings and egress IP addresses. Use this data source to allowlist IPs for a project whose Static IPs are managed through the dashboard or another Pulumi Stack.
+     * 
+     * The enabled attribute reports whether the project has opted in to Static IPs. Projects with Static IPs disabled are returned with enabled set to false. All linked networks must be readable to return their egress IP addresses.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetProjectStaticIpsArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getProjectStaticIps(GetProjectStaticIpsArgs.builder()
+     *             .projectId("prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .teamId("team_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("staticIps", example.ipAddresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProjectStaticIpsResult> getProjectStaticIps(GetProjectStaticIpsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getProjectStaticIps:getProjectStaticIps", TypeShape.of(GetProjectStaticIpsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Reads a project&#39;s Static IPs settings and egress IP addresses. Use this data source to allowlist IPs for a project whose Static IPs are managed through the dashboard or another Pulumi Stack.
+     * 
+     * The enabled attribute reports whether the project has opted in to Static IPs. Projects with Static IPs disabled are returned with enabled set to false. All linked networks must be readable to return their egress IP addresses.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetProjectStaticIpsArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getProjectStaticIps(GetProjectStaticIpsArgs.builder()
+     *             .projectId("prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .teamId("team_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("staticIps", example.ipAddresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProjectStaticIpsResult> getProjectStaticIps(GetProjectStaticIpsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getProjectStaticIps:getProjectStaticIps", TypeShape.of(GetProjectStaticIpsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Reads a project&#39;s Static IPs settings and egress IP addresses. Use this data source to allowlist IPs for a project whose Static IPs are managed through the dashboard or another Pulumi Stack.
+     * 
+     * The enabled attribute reports whether the project has opted in to Static IPs. Projects with Static IPs disabled are returned with enabled set to false. All linked networks must be readable to return their egress IP addresses.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetProjectStaticIpsArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getProjectStaticIps(GetProjectStaticIpsArgs.builder()
+     *             .projectId("prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .teamId("team_xxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+     *             .build());
+     * 
+     *         ctx.export("staticIps", example.ipAddresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetProjectStaticIpsResult> getProjectStaticIpsPlain(GetProjectStaticIpsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getProjectStaticIps:getProjectStaticIps", TypeShape.of(GetProjectStaticIpsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Lists all projects visible to the authenticated user in the selected team or personal account. Uses the provider&#39;s default team unless teamId is set. All supplied filters must match. Protection filters describe configured settings, not effective access after bypasses or exceptions. Use protection filters for discovery and audits; using them as resource forEach keys can remove resources from configuration after protection changes.
