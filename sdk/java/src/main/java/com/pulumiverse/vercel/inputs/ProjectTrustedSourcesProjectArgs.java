@@ -19,14 +19,14 @@ public final class ProjectTrustedSourcesProjectArgs extends com.pulumi.resources
     public static final ProjectTrustedSourcesProjectArgs Empty = new ProjectTrustedSourcesProjectArgs();
 
     /**
-     * Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+     * Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
      * 
      */
     @Import(name="customAllows")
     private @Nullable Output<List<ProjectTrustedSourcesProjectCustomAllowArgs>> customAllows;
 
     /**
-     * @return Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+     * @return Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
      * 
      */
     public Optional<Output<List<ProjectTrustedSourcesProjectCustomAllowArgs>>> customAllows() {
@@ -90,7 +90,7 @@ public final class ProjectTrustedSourcesProjectArgs extends com.pulumi.resources
         }
 
         /**
-         * @param customAllows Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+         * @param customAllows Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
          * 
          * @return builder
          * 
@@ -101,7 +101,7 @@ public final class ProjectTrustedSourcesProjectArgs extends com.pulumi.resources
         }
 
         /**
-         * @param customAllows Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+         * @param customAllows Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
          * 
          * @return builder
          * 
@@ -111,7 +111,7 @@ public final class ProjectTrustedSourcesProjectArgs extends com.pulumi.resources
         }
 
         /**
-         * @param customAllows Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+         * @param customAllows Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
          * 
          * @return builder
          * 
