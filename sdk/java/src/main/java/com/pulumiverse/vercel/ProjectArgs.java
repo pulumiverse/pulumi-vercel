@@ -233,14 +233,14 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configuration for Git Comments. When omitted, existing settings are preserved.
+     * Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
      * 
      */
     @Import(name="gitComments")
     private @Nullable Output<ProjectGitCommentsArgs> gitComments;
 
     /**
-     * @return Configuration for Git Comments. When omitted, existing settings are preserved.
+     * @return Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
      * 
      */
     public Optional<Output<ProjectGitCommentsArgs>> gitComments() {
@@ -1100,7 +1100,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gitComments Configuration for Git Comments. When omitted, existing settings are preserved.
+         * @param gitComments Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
          * 
          * @return builder
          * 
@@ -1111,7 +1111,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gitComments Configuration for Git Comments. When omitted, existing settings are preserved.
+         * @param gitComments Configuration for Git comments. Omitting this attribute or setting it to `null` leaves existing settings unchanged. A `null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `onPullRequest` and `onCommit`.
          * 
          * @return builder
          * 

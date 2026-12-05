@@ -17,6 +17,8 @@ namespace Pulumiverse.Vercel
     /// 
     /// For more detailed information, please see the [Vercel documentation](https://vercel.com/docs/concepts/projects/overview).
     /// 
+    /// To bring an existing project or its protection settings under Terraform management, see Adopt existing Vercel projects.
+    /// 
     /// &gt; The inline `Environment` field is deprecated and retained for backwards compatibility. Use vercel.ProjectEnvironmentVariables to manage multiple Environment Variables or vercel.ProjectEnvironmentVariable to manage a single Environment Variable instead.
     /// At this time you cannot use a Vercel Project resource with in-line `Environment` in conjunction with any `vercel.ProjectEnvironmentVariables` or `vercel.ProjectEnvironmentVariable` resources. Doing so will cause a conflict of settings and will overwrite Environment Variables.
     /// 
@@ -239,7 +241,7 @@ namespace Pulumiverse.Vercel
         public Output<bool> FunctionFailover { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration for Git Comments. When omitted, existing settings are preserved.
+        /// Configuration for Git comments. Omitting this attribute or setting it to `Null` leaves existing settings unchanged. A `Null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `OnPullRequest` and `OnCommit`.
         /// </summary>
         [Output("gitComments")]
         public Output<Outputs.ProjectGitComments> GitComments { get; private set; } = null!;
@@ -563,7 +565,7 @@ namespace Pulumiverse.Vercel
         public Input<bool>? FunctionFailover { get; set; }
 
         /// <summary>
-        /// Configuration for Git Comments. When omitted, existing settings are preserved.
+        /// Configuration for Git comments. Omitting this attribute or setting it to `Null` leaves existing settings unchanged. A `Null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `OnPullRequest` and `OnCommit`.
         /// </summary>
         [Input("gitComments")]
         public Input<Inputs.ProjectGitCommentsArgs>? GitComments { get; set; }
@@ -848,7 +850,7 @@ namespace Pulumiverse.Vercel
         public Input<bool>? FunctionFailover { get; set; }
 
         /// <summary>
-        /// Configuration for Git Comments. When omitted, existing settings are preserved.
+        /// Configuration for Git comments. Omitting this attribute or setting it to `Null` leaves existing settings unchanged. A `Null` value read from Vercel means no explicit override: by default, pull request comments are enabled and commit comments are disabled. To manage these settings explicitly, set both `OnPullRequest` and `OnCommit`.
         /// </summary>
         [Input("gitComments")]
         public Input<Inputs.ProjectGitCommentsGetArgs>? GitComments { get; set; }

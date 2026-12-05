@@ -79,6 +79,7 @@ from .get_project_members import *
 from .get_project_protection_inventory import *
 from .get_project_rolling_release import *
 from .get_project_routes import *
+from .get_project_static_ips import *
 from .get_projects import *
 from .get_shareable_link import *
 from .get_shared_environment_variable import *
@@ -119,6 +120,7 @@ from .project_protection_bypass import *
 from .project_rolling_release import *
 from .project_route import *
 from .project_speed_insights import *
+from .project_static_ips import *
 from .project_tracing import *
 from .project_trusted_sources import *
 from .project_web_analytics import *
@@ -664,6 +666,14 @@ _utilities.register(
   "fqn": "pulumiverse_vercel",
   "classes": {
    "vercel:index/projectSpeedInsights:ProjectSpeedInsights": "ProjectSpeedInsights"
+  }
+ },
+ {
+  "pkg": "vercel",
+  "mod": "index/projectStaticIps",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/projectStaticIps:ProjectStaticIps": "ProjectStaticIps"
   }
  },
  {
