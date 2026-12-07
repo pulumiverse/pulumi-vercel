@@ -690,6 +690,20 @@
                 "current": "vercel:index/projectSpeedInsights:ProjectSpeedInsights",
                 "majorVersion": 5
             },
+            "vercel_project_static_ips": {
+                "current": "vercel:index/projectStaticIps:ProjectStaticIps",
+                "majorVersion": 5,
+                "fields": {
+                    "ip_addresses": {
+                        "elem": {
+                            "maxItemsOne": false
+                        }
+                    },
+                    "regions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "vercel_project_tracing": {
                 "current": "vercel:index/projectTracing:ProjectTracing",
                 "majorVersion": 5,
@@ -1273,6 +1287,20 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "vercel_project_static_ips": {
+                "current": "vercel:index/getProjectStaticIps:getProjectStaticIps",
+                "majorVersion": 5,
+                "fields": {
+                    "ip_addresses": {
+                        "elem": {
+                            "maxItemsOne": false
+                        }
+                    },
+                    "regions": {
+                        "maxItemsOne": false
                     }
                 }
             },
