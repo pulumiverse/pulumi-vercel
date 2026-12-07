@@ -151,6 +151,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ProjectRoute{}
 	case "vercel:index/projectSpeedInsights:ProjectSpeedInsights":
 		r = &ProjectSpeedInsights{}
+	case "vercel:index/projectStaticIps:ProjectStaticIps":
+		r = &ProjectStaticIps{}
 	case "vercel:index/projectTracing:ProjectTracing":
 		r = &ProjectTracing{}
 	case "vercel:index/projectTrustedSources:ProjectTrustedSources":
@@ -531,6 +533,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"vercel",
 		"index/projectSpeedInsights",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
+		"index/projectStaticIps",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

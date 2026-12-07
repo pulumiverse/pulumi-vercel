@@ -7407,7 +7407,7 @@ class ProjectTrustedSourcesProjectArgsDict(TypedDict):
     """
     custom_allows: NotRequired[pulumi.Input[Sequence[pulumi.Input['ProjectTrustedSourcesProjectCustomAllowArgsDict']]]]
     """
-    Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+    Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
     """
     label: NotRequired[pulumi.Input[_builtins.str]]
     """
@@ -7422,7 +7422,7 @@ class ProjectTrustedSourcesProjectArgs:
                  label: Optional[pulumi.Input[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] project_id: The trusted Vercel project ID.
-        :param pulumi.Input[Sequence[pulumi.Input['ProjectTrustedSourcesProjectCustomAllowArgs']]] custom_allows: Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+        :param pulumi.Input[Sequence[pulumi.Input['ProjectTrustedSourcesProjectCustomAllowArgs']]] custom_allows: Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
         :param pulumi.Input[_builtins.str] label: A label or description for the trusted project.
         """
         pulumi.set(__self__, "project_id", project_id)
@@ -7447,7 +7447,7 @@ class ProjectTrustedSourcesProjectArgs:
     @pulumi.getter(name="customAllows")
     def custom_allows(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ProjectTrustedSourcesProjectCustomAllowArgs']]]]:
         """
-        Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+        Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
         """
         return pulumi.get(self, "custom_allows")
 

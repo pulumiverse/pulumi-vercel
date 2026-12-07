@@ -370,6 +370,11 @@ export const getProjectRoutes: typeof import("./getProjectRoutes").getProjectRou
 export const getProjectRoutesOutput: typeof import("./getProjectRoutes").getProjectRoutesOutput = null as any;
 utilities.lazyLoad(exports, ["getProjectRoutes","getProjectRoutesOutput"], () => require("./getProjectRoutes"));
 
+export { GetProjectStaticIpsArgs, GetProjectStaticIpsResult, GetProjectStaticIpsOutputArgs } from "./getProjectStaticIps";
+export const getProjectStaticIps: typeof import("./getProjectStaticIps").getProjectStaticIps = null as any;
+export const getProjectStaticIpsOutput: typeof import("./getProjectStaticIps").getProjectStaticIpsOutput = null as any;
+utilities.lazyLoad(exports, ["getProjectStaticIps","getProjectStaticIpsOutput"], () => require("./getProjectStaticIps"));
+
 export { GetProjectsArgs, GetProjectsResult, GetProjectsOutputArgs } from "./getProjects";
 export const getProjects: typeof import("./getProjects").getProjects = null as any;
 export const getProjectsOutput: typeof import("./getProjects").getProjectsOutput = null as any;
@@ -569,6 +574,11 @@ export { ProjectSpeedInsightsArgs, ProjectSpeedInsightsState } from "./projectSp
 export type ProjectSpeedInsights = import("./projectSpeedInsights").ProjectSpeedInsights;
 export const ProjectSpeedInsights: typeof import("./projectSpeedInsights").ProjectSpeedInsights = null as any;
 utilities.lazyLoad(exports, ["ProjectSpeedInsights"], () => require("./projectSpeedInsights"));
+
+export { ProjectStaticIpsArgs, ProjectStaticIpsState } from "./projectStaticIps";
+export type ProjectStaticIps = import("./projectStaticIps").ProjectStaticIps;
+export const ProjectStaticIps: typeof import("./projectStaticIps").ProjectStaticIps = null as any;
+utilities.lazyLoad(exports, ["ProjectStaticIps"], () => require("./projectStaticIps"));
 
 export { ProjectTracingArgs, ProjectTracingState } from "./projectTracing";
 export type ProjectTracing = import("./projectTracing").ProjectTracing;
@@ -782,6 +792,8 @@ const _module = {
                 return new ProjectRoute(name, <any>undefined, { urn })
             case "vercel:index/projectSpeedInsights:ProjectSpeedInsights":
                 return new ProjectSpeedInsights(name, <any>undefined, { urn })
+            case "vercel:index/projectStaticIps:ProjectStaticIps":
+                return new ProjectStaticIps(name, <any>undefined, { urn })
             case "vercel:index/projectTracing:ProjectTracing":
                 return new ProjectTracing(name, <any>undefined, { urn })
             case "vercel:index/projectTrustedSources:ProjectTrustedSources":
@@ -878,6 +890,7 @@ pulumi.runtime.registerResourceModule("vercel", "index/projectProtectionBypass",
 pulumi.runtime.registerResourceModule("vercel", "index/projectRollingRelease", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectRoute", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectSpeedInsights", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/projectStaticIps", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectTracing", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectTrustedSources", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectWebAnalytics", _module)
