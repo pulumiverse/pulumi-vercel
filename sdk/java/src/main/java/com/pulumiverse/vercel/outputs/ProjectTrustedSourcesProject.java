@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ProjectTrustedSourcesProject {
     /**
-     * @return Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+     * @return Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
      * 
      */
     private @Nullable List<ProjectTrustedSourcesProjectCustomAllow> customAllows;
@@ -32,7 +32,7 @@ public final class ProjectTrustedSourcesProject {
 
     private ProjectTrustedSourcesProject() {}
     /**
-     * @return Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+     * @return Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
      * 
      */
     public List<ProjectTrustedSourcesProjectCustomAllow> customAllows() {

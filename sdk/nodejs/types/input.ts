@@ -1519,7 +1519,7 @@ export interface ProjectTrustedSourcesExternalSourceTo {
 
 export interface ProjectTrustedSourcesProject {
     /**
-     * Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+     * Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
      */
     customAllows?: pulumi.Input<pulumi.Input<inputs.ProjectTrustedSourcesProjectCustomAllow>[]>;
     /**

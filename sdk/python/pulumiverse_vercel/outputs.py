@@ -5542,7 +5542,7 @@ class ProjectTrustedSourcesProject(dict):
                  label: Optional[_builtins.str] = None):
         """
         :param _builtins.str project_id: The trusted Vercel project ID.
-        :param Sequence['ProjectTrustedSourcesProjectCustomAllowArgs'] custom_allows: Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+        :param Sequence['ProjectTrustedSourcesProjectCustomAllowArgs'] custom_allows: Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
         :param _builtins.str label: A label or description for the trusted project.
         """
         pulumi.set(__self__, "project_id", project_id)
@@ -5563,7 +5563,7 @@ class ProjectTrustedSourcesProject(dict):
     @pulumi.getter(name="customAllows")
     def custom_allows(self) -> Optional[Sequence['outputs.ProjectTrustedSourcesProjectCustomAllow']]:
         """
-        Optional overrides for default same-environment matching. Saved rules replace the API defaults for this trusted project.
+        Optional overrides for default same-environment matching. Omit to use the API defaults. An empty set denies access and is only allowed for the current project.
         """
         return pulumi.get(self, "custom_allows")
 
