@@ -949,6 +949,96 @@ export interface OidcFederationPolicyResources {
     projectIds: pulumi.Input<pulumi.Input<string>[]>;
 }
 
+export interface PerimeterAuthorizedWorkload {
+    /**
+     * Authorize every project in the team. Must be `true` when set. Exactly one of `projectId` or `allProjects` must be set.
+     */
+    allProjects?: pulumi.Input<boolean>;
+    /**
+     * The ID of the project. Exactly one of `projectId` or `allProjects` must be set.
+     */
+    projectId?: pulumi.Input<string>;
+    /**
+     * The workload types that can use the Perimeter. One or more of `build`, `ci`, `daemon`, `function`, `sandbox`, `vcr`.
+     */
+    workloadTypes: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface PerimeterDefaultRoute {
+    /**
+     * A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+     */
+    secureComputeNetworks?: pulumi.Input<pulumi.Input<inputs.PerimeterDefaultRouteSecureComputeNetwork>[]>;
+    /**
+     * The route type. One of `directInternet` or `secureCompute`. Required when the block is set.
+     */
+    type?: pulumi.Input<string>;
+}
+
+export interface PerimeterDefaultRouteSecureComputeNetwork {
+    /**
+     * The ID of the Secure Compute network.
+     */
+    networkId: pulumi.Input<string>;
+    /**
+     * The Vercel region of the network, such as `iad1`.
+     */
+    region: pulumi.Input<string>;
+}
+
+export interface PerimeterPolicy {
+    /**
+     * IPv4 CIDR ranges workloads can reach. All other traffic is blocked.
+     */
+    allowedCidrs?: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.
+     */
+    allowedDomains?: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Block every outbound connection, including DNS. Cannot be combined with any list.
+     */
+    blockAll?: pulumi.Input<boolean>;
+    /**
+     * IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.
+     */
+    deniedCidrs?: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Domains workloads cannot reach.
+     */
+    deniedDomains?: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface PerimeterRoute {
+    /**
+     * IPv4 CIDR ranges to match.
+     */
+    cidrs?: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Domains to match against the TLS SNI or HTTP Host. Supports a leading wildcard such as `*.example.com`.
+     */
+    domains?: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+     */
+    secureComputeNetworks?: pulumi.Input<pulumi.Input<inputs.PerimeterRouteSecureComputeNetwork>[]>;
+    /**
+     * Where matching traffic goes. One of `default`, `directInternet`, or `secureCompute`.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface PerimeterRouteSecureComputeNetwork {
+    /**
+     * The ID of the Secure Compute network.
+     */
+    networkId: pulumi.Input<string>;
+    /**
+     * The Vercel region of the network, such as `iad1`.
+     */
+    region: pulumi.Input<string>;
+}
+
 export interface ProjectDeploymentCheckSource {
     /**
      * The external check name. Required for a `git-provider` source.
@@ -1208,11 +1298,11 @@ export interface ProjectGitRepository {
      */
     productionBranch?: pulumi.Input<string>;
     /**
-     * The name of the git repository. For example: `vercel/next.js`.
+     * The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
      */
     repo: pulumi.Input<string>;
     /**
-     * The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+     * The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
      */
     type: pulumi.Input<string>;
 }

@@ -23,11 +23,11 @@ namespace Pulumiverse.Vercel.Outputs
         /// </summary>
         public readonly string? ProductionBranch;
         /// <summary>
-        /// The name of the git repository. For example: `vercel/next.js`.
+        /// The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
         /// </summary>
         public readonly string Repo;
         /// <summary>
-        /// The git provider of the repository. Must be either `Github`, `Gitlab`, or `Bitbucket`.
+        /// The Git provider of the repository. One of `Github`, `Gitlab`, `Bitbucket`, or `cursor-origin`.
         /// </summary>
         public readonly string Type;
 

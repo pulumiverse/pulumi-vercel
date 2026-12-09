@@ -49,14 +49,14 @@ public final class ProjectGitRepositoryArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The name of the git repository. For example: `vercel/next.js`.
+     * The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
      * 
      */
     @Import(name="repo", required=true)
     private Output<String> repo;
 
     /**
-     * @return The name of the git repository. For example: `vercel/next.js`.
+     * @return The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
      * 
      */
     public Output<String> repo() {
@@ -64,14 +64,14 @@ public final class ProjectGitRepositoryArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+     * The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+     * @return The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
      * 
      */
     public Output<String> type() {
@@ -158,7 +158,7 @@ public final class ProjectGitRepositoryArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param repo The name of the git repository. For example: `vercel/next.js`.
+         * @param repo The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class ProjectGitRepositoryArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param repo The name of the git repository. For example: `vercel/next.js`.
+         * @param repo The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class ProjectGitRepositoryArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+         * @param type The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class ProjectGitRepositoryArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+         * @param type The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
          * 
          * @return builder
          * 

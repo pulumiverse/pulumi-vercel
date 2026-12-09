@@ -102,7 +102,7 @@ type LookupProjectResult struct {
 	GitLfs bool `pulumi:"gitLfs"`
 	// Git provider options.
 	GitProviderOptions GetProjectGitProviderOptions `pulumi:"gitProviderOptions"`
-	// The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+	// The Git repository connected to the project. Pushes to this repository can trigger deployments automatically.
 	GitRepository GetProjectGitRepository `pulumi:"gitRepository"`
 	// The stable ID of the project. Specify exactly one of name or id.
 	Id string `pulumi:"id"`
@@ -295,7 +295,7 @@ func (o LookupProjectResultOutput) GitProviderOptions() GetProjectGitProviderOpt
 	return o.ApplyT(func(v LookupProjectResult) GetProjectGitProviderOptions { return v.GitProviderOptions }).(GetProjectGitProviderOptionsOutput)
 }
 
-// The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+// The Git repository connected to the project. Pushes to this repository can trigger deployments automatically.
 func (o LookupProjectResultOutput) GitRepository() GetProjectGitRepositoryOutput {
 	return o.ApplyT(func(v LookupProjectResult) GetProjectGitRepository { return v.GitRepository }).(GetProjectGitRepositoryOutput)
 }

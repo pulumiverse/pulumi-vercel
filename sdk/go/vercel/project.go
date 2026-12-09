@@ -52,6 +52,18 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// Connect the Cursor Origin workspace to your Vercel team before applying.
+//			_, err = vercel.NewProject(ctx, "with_cursor_origin", &vercel.ProjectArgs{
+//				Name:      pulumi.String("example-project-with-origin"),
+//				Framework: pulumi.String("nextjs"),
+//				GitRepository: &vercel.ProjectGitRepositoryArgs{
+//					Type: pulumi.String("cursor-origin"),
+//					Repo: pulumi.String("my-workspace/my-repository"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			// A project that is not connected to a git repository.
 //			// Deployments will need to be created manually through
 //			// terraform, or via the vercel CLI.
@@ -189,7 +201,7 @@ type Project struct {
 	GitLfs pulumi.BoolOutput `pulumi:"gitLfs"`
 	// Git provider options
 	GitProviderOptions ProjectGitProviderOptionsOutput `pulumi:"gitProviderOptions"`
-	// The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+	// The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.
 	GitRepository ProjectGitRepositoryPtrOutput `pulumi:"gitRepository"`
 	// When a commit is pushed to the Git repository that is connected with your Project, its SHA will determine if a new Build has to be issued. If the SHA was deployed before, no new Build will be issued. You can customize this behavior with a command that exits with code 1 (new Build needed) or code 0.
 	IgnoreCommand pulumi.StringPtrOutput `pulumi:"ignoreCommand"`
@@ -319,7 +331,7 @@ type projectState struct {
 	GitLfs *bool `pulumi:"gitLfs"`
 	// Git provider options
 	GitProviderOptions *ProjectGitProviderOptions `pulumi:"gitProviderOptions"`
-	// The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+	// The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.
 	GitRepository *ProjectGitRepository `pulumi:"gitRepository"`
 	// When a commit is pushed to the Git repository that is connected with your Project, its SHA will determine if a new Build has to be issued. If the SHA was deployed before, no new Build will be issued. You can customize this behavior with a command that exits with code 1 (new Build needed) or code 0.
 	IgnoreCommand *string `pulumi:"ignoreCommand"`
@@ -420,7 +432,7 @@ type ProjectState struct {
 	GitLfs pulumi.BoolPtrInput
 	// Git provider options
 	GitProviderOptions ProjectGitProviderOptionsPtrInput
-	// The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+	// The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.
 	GitRepository ProjectGitRepositoryPtrInput
 	// When a commit is pushed to the Git repository that is connected with your Project, its SHA will determine if a new Build has to be issued. If the SHA was deployed before, no new Build will be issued. You can customize this behavior with a command that exits with code 1 (new Build needed) or code 0.
 	IgnoreCommand pulumi.StringPtrInput
@@ -525,7 +537,7 @@ type projectArgs struct {
 	GitLfs *bool `pulumi:"gitLfs"`
 	// Git provider options
 	GitProviderOptions *ProjectGitProviderOptions `pulumi:"gitProviderOptions"`
-	// The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+	// The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.
 	GitRepository *ProjectGitRepository `pulumi:"gitRepository"`
 	// When a commit is pushed to the Git repository that is connected with your Project, its SHA will determine if a new Build has to be issued. If the SHA was deployed before, no new Build will be issued. You can customize this behavior with a command that exits with code 1 (new Build needed) or code 0.
 	IgnoreCommand *string `pulumi:"ignoreCommand"`
@@ -627,7 +639,7 @@ type ProjectArgs struct {
 	GitLfs pulumi.BoolPtrInput
 	// Git provider options
 	GitProviderOptions ProjectGitProviderOptionsPtrInput
-	// The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+	// The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.
 	GitRepository ProjectGitRepositoryPtrInput
 	// When a commit is pushed to the Git repository that is connected with your Project, its SHA will determine if a new Build has to be issued. If the SHA was deployed before, no new Build will be issued. You can customize this behavior with a command that exits with code 1 (new Build needed) or code 0.
 	IgnoreCommand pulumi.StringPtrInput
@@ -865,7 +877,7 @@ func (o ProjectOutput) GitProviderOptions() ProjectGitProviderOptionsOutput {
 	return o.ApplyT(func(v *Project) ProjectGitProviderOptionsOutput { return v.GitProviderOptions }).(ProjectGitProviderOptionsOutput)
 }
 
-// The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+// The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.
 func (o ProjectOutput) GitRepository() ProjectGitRepositoryPtrOutput {
 	return o.ApplyT(func(v *Project) ProjectGitRepositoryPtrOutput { return v.GitRepository }).(ProjectGitRepositoryPtrOutput)
 }

@@ -69,12 +69,22 @@ import com.pulumiverse.vercel.inputs.GetKmsIssuerArgs;
 import com.pulumiverse.vercel.inputs.GetKmsIssuerPlainArgs;
 import com.pulumiverse.vercel.inputs.GetLogDrainArgs;
 import com.pulumiverse.vercel.inputs.GetLogDrainPlainArgs;
+import com.pulumiverse.vercel.inputs.GetMarketplaceInstallationArgs;
+import com.pulumiverse.vercel.inputs.GetMarketplaceInstallationPlainArgs;
+import com.pulumiverse.vercel.inputs.GetMarketplaceIntegrationArgs;
+import com.pulumiverse.vercel.inputs.GetMarketplaceIntegrationPlainArgs;
+import com.pulumiverse.vercel.inputs.GetMarketplaceProductArgs;
+import com.pulumiverse.vercel.inputs.GetMarketplaceProductPlainArgs;
+import com.pulumiverse.vercel.inputs.GetMarketplaceResourceArgs;
+import com.pulumiverse.vercel.inputs.GetMarketplaceResourcePlainArgs;
 import com.pulumiverse.vercel.inputs.GetMicrofrontendGroupArgs;
 import com.pulumiverse.vercel.inputs.GetMicrofrontendGroupMembershipArgs;
 import com.pulumiverse.vercel.inputs.GetMicrofrontendGroupMembershipPlainArgs;
 import com.pulumiverse.vercel.inputs.GetMicrofrontendGroupPlainArgs;
 import com.pulumiverse.vercel.inputs.GetNetworkArgs;
 import com.pulumiverse.vercel.inputs.GetNetworkPlainArgs;
+import com.pulumiverse.vercel.inputs.GetPerimeterArgs;
+import com.pulumiverse.vercel.inputs.GetPerimeterPlainArgs;
 import com.pulumiverse.vercel.inputs.GetPrebuiltProjectArgs;
 import com.pulumiverse.vercel.inputs.GetPrebuiltProjectPlainArgs;
 import com.pulumiverse.vercel.inputs.GetProjectArgs;
@@ -137,9 +147,14 @@ import com.pulumiverse.vercel.outputs.GetGlobalConfigSchemaResult;
 import com.pulumiverse.vercel.outputs.GetGlobalConfigTokenResult;
 import com.pulumiverse.vercel.outputs.GetKmsIssuerResult;
 import com.pulumiverse.vercel.outputs.GetLogDrainResult;
+import com.pulumiverse.vercel.outputs.GetMarketplaceInstallationResult;
+import com.pulumiverse.vercel.outputs.GetMarketplaceIntegrationResult;
+import com.pulumiverse.vercel.outputs.GetMarketplaceProductResult;
+import com.pulumiverse.vercel.outputs.GetMarketplaceResourceResult;
 import com.pulumiverse.vercel.outputs.GetMicrofrontendGroupMembershipResult;
 import com.pulumiverse.vercel.outputs.GetMicrofrontendGroupResult;
 import com.pulumiverse.vercel.outputs.GetNetworkResult;
+import com.pulumiverse.vercel.outputs.GetPerimeterResult;
 import com.pulumiverse.vercel.outputs.GetPrebuiltProjectResult;
 import com.pulumiverse.vercel.outputs.GetProjectDeploymentRetentionResult;
 import com.pulumiverse.vercel.outputs.GetProjectDirectoryResult;
@@ -7342,6 +7357,1034 @@ public final class VercelFunctions {
         return Deployment.getInstance().invokeAsync("vercel:index/getLogDrain:getLogDrain", TypeShape.of(GetLogDrainResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Looks up a completed installation on your Vercel team. Use this after installing an integration in the Marketplace, including apps that require browser authorization.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceInstallationArgs;
+     * import com.pulumiverse.vercel.IntegrationProjectAccess;
+     * import com.pulumiverse.vercel.IntegrationProjectAccessArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var installed = VercelFunctions.getMarketplaceInstallation(GetMarketplaceInstallationArgs.builder()
+     *             .slug(integrationSlug)
+     *             .build());
+     * 
+     *         // Use this for an app set up with access to selected projects.
+     *         var portal = new IntegrationProjectAccess("portal", IntegrationProjectAccessArgs.builder()
+     *             .integrationId(installed.id())
+     *             .projectId(portalVercelProject.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceInstallationResult> getMarketplaceInstallation() {
+        return getMarketplaceInstallation(GetMarketplaceInstallationArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up a completed installation on your Vercel team. Use this after installing an integration in the Marketplace, including apps that require browser authorization.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceInstallationArgs;
+     * import com.pulumiverse.vercel.IntegrationProjectAccess;
+     * import com.pulumiverse.vercel.IntegrationProjectAccessArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var installed = VercelFunctions.getMarketplaceInstallation(GetMarketplaceInstallationArgs.builder()
+     *             .slug(integrationSlug)
+     *             .build());
+     * 
+     *         // Use this for an app set up with access to selected projects.
+     *         var portal = new IntegrationProjectAccess("portal", IntegrationProjectAccessArgs.builder()
+     *             .integrationId(installed.id())
+     *             .projectId(portalVercelProject.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceInstallationResult> getMarketplaceInstallationPlain() {
+        return getMarketplaceInstallationPlain(GetMarketplaceInstallationPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up a completed installation on your Vercel team. Use this after installing an integration in the Marketplace, including apps that require browser authorization.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceInstallationArgs;
+     * import com.pulumiverse.vercel.IntegrationProjectAccess;
+     * import com.pulumiverse.vercel.IntegrationProjectAccessArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var installed = VercelFunctions.getMarketplaceInstallation(GetMarketplaceInstallationArgs.builder()
+     *             .slug(integrationSlug)
+     *             .build());
+     * 
+     *         // Use this for an app set up with access to selected projects.
+     *         var portal = new IntegrationProjectAccess("portal", IntegrationProjectAccessArgs.builder()
+     *             .integrationId(installed.id())
+     *             .projectId(portalVercelProject.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceInstallationResult> getMarketplaceInstallation(GetMarketplaceInstallationArgs args) {
+        return getMarketplaceInstallation(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up a completed installation on your Vercel team. Use this after installing an integration in the Marketplace, including apps that require browser authorization.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceInstallationArgs;
+     * import com.pulumiverse.vercel.IntegrationProjectAccess;
+     * import com.pulumiverse.vercel.IntegrationProjectAccessArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var installed = VercelFunctions.getMarketplaceInstallation(GetMarketplaceInstallationArgs.builder()
+     *             .slug(integrationSlug)
+     *             .build());
+     * 
+     *         // Use this for an app set up with access to selected projects.
+     *         var portal = new IntegrationProjectAccess("portal", IntegrationProjectAccessArgs.builder()
+     *             .integrationId(installed.id())
+     *             .projectId(portalVercelProject.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceInstallationResult> getMarketplaceInstallationPlain(GetMarketplaceInstallationPlainArgs args) {
+        return getMarketplaceInstallationPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up a completed installation on your Vercel team. Use this after installing an integration in the Marketplace, including apps that require browser authorization.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceInstallationArgs;
+     * import com.pulumiverse.vercel.IntegrationProjectAccess;
+     * import com.pulumiverse.vercel.IntegrationProjectAccessArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var installed = VercelFunctions.getMarketplaceInstallation(GetMarketplaceInstallationArgs.builder()
+     *             .slug(integrationSlug)
+     *             .build());
+     * 
+     *         // Use this for an app set up with access to selected projects.
+     *         var portal = new IntegrationProjectAccess("portal", IntegrationProjectAccessArgs.builder()
+     *             .integrationId(installed.id())
+     *             .projectId(portalVercelProject.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceInstallationResult> getMarketplaceInstallation(GetMarketplaceInstallationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getMarketplaceInstallation:getMarketplaceInstallation", TypeShape.of(GetMarketplaceInstallationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up a completed installation on your Vercel team. Use this after installing an integration in the Marketplace, including apps that require browser authorization.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceInstallationArgs;
+     * import com.pulumiverse.vercel.IntegrationProjectAccess;
+     * import com.pulumiverse.vercel.IntegrationProjectAccessArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var installed = VercelFunctions.getMarketplaceInstallation(GetMarketplaceInstallationArgs.builder()
+     *             .slug(integrationSlug)
+     *             .build());
+     * 
+     *         // Use this for an app set up with access to selected projects.
+     *         var portal = new IntegrationProjectAccess("portal", IntegrationProjectAccessArgs.builder()
+     *             .integrationId(installed.id())
+     *             .projectId(portalVercelProject.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceInstallationResult> getMarketplaceInstallation(GetMarketplaceInstallationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getMarketplaceInstallation:getMarketplaceInstallation", TypeShape.of(GetMarketplaceInstallationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up a completed installation on your Vercel team. Use this after installing an integration in the Marketplace, including apps that require browser authorization.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceInstallationArgs;
+     * import com.pulumiverse.vercel.IntegrationProjectAccess;
+     * import com.pulumiverse.vercel.IntegrationProjectAccessArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var installed = VercelFunctions.getMarketplaceInstallation(GetMarketplaceInstallationArgs.builder()
+     *             .slug(integrationSlug)
+     *             .build());
+     * 
+     *         // Use this for an app set up with access to selected projects.
+     *         var portal = new IntegrationProjectAccess("portal", IntegrationProjectAccessArgs.builder()
+     *             .integrationId(installed.id())
+     *             .projectId(portalVercelProject.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceInstallationResult> getMarketplaceInstallationPlain(GetMarketplaceInstallationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getMarketplaceInstallation:getMarketplaceInstallation", TypeShape.of(GetMarketplaceInstallationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up a Marketplace listing by its slug. This does not install the integration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceIntegrationArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getMarketplaceIntegration(GetMarketplaceIntegrationArgs.builder()
+     *             .slug("neon")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceIntegrationResult> getMarketplaceIntegration(GetMarketplaceIntegrationArgs args) {
+        return getMarketplaceIntegration(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up a Marketplace listing by its slug. This does not install the integration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceIntegrationArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getMarketplaceIntegration(GetMarketplaceIntegrationArgs.builder()
+     *             .slug("neon")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceIntegrationResult> getMarketplaceIntegrationPlain(GetMarketplaceIntegrationPlainArgs args) {
+        return getMarketplaceIntegrationPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up a Marketplace listing by its slug. This does not install the integration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceIntegrationArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getMarketplaceIntegration(GetMarketplaceIntegrationArgs.builder()
+     *             .slug("neon")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceIntegrationResult> getMarketplaceIntegration(GetMarketplaceIntegrationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getMarketplaceIntegration:getMarketplaceIntegration", TypeShape.of(GetMarketplaceIntegrationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up a Marketplace listing by its slug. This does not install the integration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceIntegrationArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getMarketplaceIntegration(GetMarketplaceIntegrationArgs.builder()
+     *             .slug("neon")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceIntegrationResult> getMarketplaceIntegration(GetMarketplaceIntegrationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getMarketplaceIntegration:getMarketplaceIntegration", TypeShape.of(GetMarketplaceIntegrationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up a Marketplace listing by its slug. This does not install the integration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceIntegrationArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = VercelFunctions.getMarketplaceIntegration(GetMarketplaceIntegrationArgs.builder()
+     *             .slug("neon")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceIntegrationResult> getMarketplaceIntegrationPlain(GetMarketplaceIntegrationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getMarketplaceIntegration:getMarketplaceIntegration", TypeShape.of(GetMarketplaceIntegrationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up a product offered by an installed Marketplace integration, including its metadata schema. Provide planMetadataJson to look up billing plans for a specific configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceProductArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceProduct(GetMarketplaceProductArgs.builder()
+     *             .installationId(installed.id())
+     *             .product(productSlug)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceProductResult> getMarketplaceProduct(GetMarketplaceProductArgs args) {
+        return getMarketplaceProduct(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up a product offered by an installed Marketplace integration, including its metadata schema. Provide planMetadataJson to look up billing plans for a specific configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceProductArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceProduct(GetMarketplaceProductArgs.builder()
+     *             .installationId(installed.id())
+     *             .product(productSlug)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceProductResult> getMarketplaceProductPlain(GetMarketplaceProductPlainArgs args) {
+        return getMarketplaceProductPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up a product offered by an installed Marketplace integration, including its metadata schema. Provide planMetadataJson to look up billing plans for a specific configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceProductArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceProduct(GetMarketplaceProductArgs.builder()
+     *             .installationId(installed.id())
+     *             .product(productSlug)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceProductResult> getMarketplaceProduct(GetMarketplaceProductArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getMarketplaceProduct:getMarketplaceProduct", TypeShape.of(GetMarketplaceProductResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up a product offered by an installed Marketplace integration, including its metadata schema. Provide planMetadataJson to look up billing plans for a specific configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceProductArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceProduct(GetMarketplaceProductArgs.builder()
+     *             .installationId(installed.id())
+     *             .product(productSlug)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceProductResult> getMarketplaceProduct(GetMarketplaceProductArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getMarketplaceProduct:getMarketplaceProduct", TypeShape.of(GetMarketplaceProductResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up a product offered by an installed Marketplace integration, including its metadata schema. Provide planMetadataJson to look up billing plans for a specific configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceProductArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceProduct(GetMarketplaceProductArgs.builder()
+     *             .installationId(installed.id())
+     *             .product(productSlug)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceProductResult> getMarketplaceProductPlain(GetMarketplaceProductPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getMarketplaceProduct:getMarketplaceProduct", TypeShape.of(GetMarketplaceProductResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up an existing Marketplace product resource, such as a database, without managing it or reading its credentials. For an installed app, use vercel.MarketplaceInstallation instead.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceResourceArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceResource(GetMarketplaceResourceArgs.builder()
+     *             .installationId(installed.id())
+     *             .name("portal-db")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceResourceResult> getMarketplaceResource() {
+        return getMarketplaceResource(GetMarketplaceResourceArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up an existing Marketplace product resource, such as a database, without managing it or reading its credentials. For an installed app, use vercel.MarketplaceInstallation instead.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceResourceArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceResource(GetMarketplaceResourceArgs.builder()
+     *             .installationId(installed.id())
+     *             .name("portal-db")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceResourceResult> getMarketplaceResourcePlain() {
+        return getMarketplaceResourcePlain(GetMarketplaceResourcePlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up an existing Marketplace product resource, such as a database, without managing it or reading its credentials. For an installed app, use vercel.MarketplaceInstallation instead.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceResourceArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceResource(GetMarketplaceResourceArgs.builder()
+     *             .installationId(installed.id())
+     *             .name("portal-db")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceResourceResult> getMarketplaceResource(GetMarketplaceResourceArgs args) {
+        return getMarketplaceResource(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up an existing Marketplace product resource, such as a database, without managing it or reading its credentials. For an installed app, use vercel.MarketplaceInstallation instead.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceResourceArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceResource(GetMarketplaceResourceArgs.builder()
+     *             .installationId(installed.id())
+     *             .name("portal-db")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceResourceResult> getMarketplaceResourcePlain(GetMarketplaceResourcePlainArgs args) {
+        return getMarketplaceResourcePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up an existing Marketplace product resource, such as a database, without managing it or reading its credentials. For an installed app, use vercel.MarketplaceInstallation instead.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceResourceArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceResource(GetMarketplaceResourceArgs.builder()
+     *             .installationId(installed.id())
+     *             .name("portal-db")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceResourceResult> getMarketplaceResource(GetMarketplaceResourceArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getMarketplaceResource:getMarketplaceResource", TypeShape.of(GetMarketplaceResourceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up an existing Marketplace product resource, such as a database, without managing it or reading its credentials. For an installed app, use vercel.MarketplaceInstallation instead.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceResourceArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceResource(GetMarketplaceResourceArgs.builder()
+     *             .installationId(installed.id())
+     *             .name("portal-db")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetMarketplaceResourceResult> getMarketplaceResource(GetMarketplaceResourceArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getMarketplaceResource:getMarketplaceResource", TypeShape.of(GetMarketplaceResourceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up an existing Marketplace product resource, such as a database, without managing it or reading its credentials. For an installed app, use vercel.MarketplaceInstallation instead.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetMarketplaceResourceArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var database = VercelFunctions.getMarketplaceResource(GetMarketplaceResourceArgs.builder()
+     *             .installationId(installed.id())
+     *             .name("portal-db")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetMarketplaceResourceResult> getMarketplaceResourcePlain(GetMarketplaceResourcePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getMarketplaceResource:getMarketplaceResource", TypeShape.of(GetMarketplaceResourceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Provides information about an existing Microfrontend Group.
      * 
      * A Microfrontend Group is a definition of a microfrontend belonging to a Vercel Team.
@@ -7800,6 +8843,83 @@ public final class VercelFunctions {
      */
     public static CompletableFuture<GetNetworkResult> getNetworkPlain(GetNetworkPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("vercel:index/getNetwork:getNetwork", TypeShape.of(GetNetworkResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about an existing Perimeter, the network policy and outbound route behind Egress Firewall.
+     * 
+     * **Private beta:** Egress Firewall is in private beta and may change in backwards-incompatible ways. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to request access.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetPerimeterResult> getPerimeter() {
+        return getPerimeter(GetPerimeterArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about an existing Perimeter, the network policy and outbound route behind Egress Firewall.
+     * 
+     * **Private beta:** Egress Firewall is in private beta and may change in backwards-incompatible ways. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to request access.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetPerimeterResult> getPerimeterPlain() {
+        return getPerimeterPlain(GetPerimeterPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about an existing Perimeter, the network policy and outbound route behind Egress Firewall.
+     * 
+     * **Private beta:** Egress Firewall is in private beta and may change in backwards-incompatible ways. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to request access.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetPerimeterResult> getPerimeter(GetPerimeterArgs args) {
+        return getPerimeter(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about an existing Perimeter, the network policy and outbound route behind Egress Firewall.
+     * 
+     * **Private beta:** Egress Firewall is in private beta and may change in backwards-incompatible ways. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to request access.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetPerimeterResult> getPerimeterPlain(GetPerimeterPlainArgs args) {
+        return getPerimeterPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about an existing Perimeter, the network policy and outbound route behind Egress Firewall.
+     * 
+     * **Private beta:** Egress Firewall is in private beta and may change in backwards-incompatible ways. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to request access.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetPerimeterResult> getPerimeter(GetPerimeterArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getPerimeter:getPerimeter", TypeShape.of(GetPerimeterResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about an existing Perimeter, the network policy and outbound route behind Egress Firewall.
+     * 
+     * **Private beta:** Egress Firewall is in private beta and may change in backwards-incompatible ways. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to request access.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetPerimeterResult> getPerimeter(GetPerimeterArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getPerimeter:getPerimeter", TypeShape.of(GetPerimeterResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about an existing Perimeter, the network policy and outbound route behind Egress Firewall.
+     * 
+     * **Private beta:** Egress Firewall is in private beta and may change in backwards-incompatible ways. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to request access.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetPerimeterResult> getPerimeterPlain(GetPerimeterPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getPerimeter:getPerimeter", TypeShape.of(GetPerimeterResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Provides the output of a project built via `vercel build` and provides metadata for use with a `vercel.Deployment`

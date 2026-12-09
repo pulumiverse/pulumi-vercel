@@ -110,7 +110,7 @@ public final class GetProjectResult {
      */
     private GetProjectGitProviderOptions gitProviderOptions;
     /**
-     * @return The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+     * @return The Git repository connected to the project. Pushes to this repository can trigger deployments automatically.
      * 
      */
     private GetProjectGitRepository gitRepository;
@@ -387,7 +387,7 @@ public final class GetProjectResult {
         return this.gitProviderOptions;
     }
     /**
-     * @return The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+     * @return The Git repository connected to the project. Pushes to this repository can trigger deployments automatically.
      * 
      */
     public GetProjectGitRepository gitRepository() {

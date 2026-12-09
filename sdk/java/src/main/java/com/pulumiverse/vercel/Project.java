@@ -80,6 +80,16 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .build());
  * 
+ *         // Connect the Cursor Origin workspace to your Vercel team before applying.
+ *         var withCursorOrigin = new Project("withCursorOrigin", ProjectArgs.builder()
+ *             .name("example-project-with-origin")
+ *             .framework("nextjs")
+ *             .gitRepository(ProjectGitRepositoryArgs.builder()
+ *                 .type("cursor-origin")
+ *                 .repo("my-workspace/my-repository")
+ *                 .build())
+ *             .build());
+ * 
  *         // A project that is not connected to a git repository.
  *         // Deployments will need to be created manually through
  *         // terraform, or via the vercel CLI.
@@ -400,14 +410,14 @@ public class Project extends com.pulumi.resources.CustomResource {
         return this.gitProviderOptions;
     }
     /**
-     * The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+     * The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.
      * 
      */
     @Export(name="gitRepository", refs={ProjectGitRepository.class}, tree="[0]")
     private Output</* @Nullable */ ProjectGitRepository> gitRepository;
 
     /**
-     * @return The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+     * @return The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.
      * 
      */
     public Output<Optional<ProjectGitRepository>> gitRepository() {

@@ -315,6 +315,26 @@ export const getLogDrain: typeof import("./getLogDrain").getLogDrain = null as a
 export const getLogDrainOutput: typeof import("./getLogDrain").getLogDrainOutput = null as any;
 utilities.lazyLoad(exports, ["getLogDrain","getLogDrainOutput"], () => require("./getLogDrain"));
 
+export { GetMarketplaceInstallationArgs, GetMarketplaceInstallationResult, GetMarketplaceInstallationOutputArgs } from "./getMarketplaceInstallation";
+export const getMarketplaceInstallation: typeof import("./getMarketplaceInstallation").getMarketplaceInstallation = null as any;
+export const getMarketplaceInstallationOutput: typeof import("./getMarketplaceInstallation").getMarketplaceInstallationOutput = null as any;
+utilities.lazyLoad(exports, ["getMarketplaceInstallation","getMarketplaceInstallationOutput"], () => require("./getMarketplaceInstallation"));
+
+export { GetMarketplaceIntegrationArgs, GetMarketplaceIntegrationResult, GetMarketplaceIntegrationOutputArgs } from "./getMarketplaceIntegration";
+export const getMarketplaceIntegration: typeof import("./getMarketplaceIntegration").getMarketplaceIntegration = null as any;
+export const getMarketplaceIntegrationOutput: typeof import("./getMarketplaceIntegration").getMarketplaceIntegrationOutput = null as any;
+utilities.lazyLoad(exports, ["getMarketplaceIntegration","getMarketplaceIntegrationOutput"], () => require("./getMarketplaceIntegration"));
+
+export { GetMarketplaceProductArgs, GetMarketplaceProductResult, GetMarketplaceProductOutputArgs } from "./getMarketplaceProduct";
+export const getMarketplaceProduct: typeof import("./getMarketplaceProduct").getMarketplaceProduct = null as any;
+export const getMarketplaceProductOutput: typeof import("./getMarketplaceProduct").getMarketplaceProductOutput = null as any;
+utilities.lazyLoad(exports, ["getMarketplaceProduct","getMarketplaceProductOutput"], () => require("./getMarketplaceProduct"));
+
+export { GetMarketplaceResourceArgs, GetMarketplaceResourceResult, GetMarketplaceResourceOutputArgs } from "./getMarketplaceResource";
+export const getMarketplaceResource: typeof import("./getMarketplaceResource").getMarketplaceResource = null as any;
+export const getMarketplaceResourceOutput: typeof import("./getMarketplaceResource").getMarketplaceResourceOutput = null as any;
+utilities.lazyLoad(exports, ["getMarketplaceResource","getMarketplaceResourceOutput"], () => require("./getMarketplaceResource"));
+
 export { GetMicrofrontendGroupArgs, GetMicrofrontendGroupResult, GetMicrofrontendGroupOutputArgs } from "./getMicrofrontendGroup";
 export const getMicrofrontendGroup: typeof import("./getMicrofrontendGroup").getMicrofrontendGroup = null as any;
 export const getMicrofrontendGroupOutput: typeof import("./getMicrofrontendGroup").getMicrofrontendGroupOutput = null as any;
@@ -329,6 +349,11 @@ export { GetNetworkArgs, GetNetworkResult, GetNetworkOutputArgs } from "./getNet
 export const getNetwork: typeof import("./getNetwork").getNetwork = null as any;
 export const getNetworkOutput: typeof import("./getNetwork").getNetworkOutput = null as any;
 utilities.lazyLoad(exports, ["getNetwork","getNetworkOutput"], () => require("./getNetwork"));
+
+export { GetPerimeterArgs, GetPerimeterResult, GetPerimeterOutputArgs } from "./getPerimeter";
+export const getPerimeter: typeof import("./getPerimeter").getPerimeter = null as any;
+export const getPerimeterOutput: typeof import("./getPerimeter").getPerimeterOutput = null as any;
+utilities.lazyLoad(exports, ["getPerimeter","getPerimeterOutput"], () => require("./getPerimeter"));
 
 export { GetPrebuiltProjectArgs, GetPrebuiltProjectResult, GetPrebuiltProjectOutputArgs } from "./getPrebuiltProject";
 export const getPrebuiltProject: typeof import("./getPrebuiltProject").getPrebuiltProject = null as any;
@@ -455,6 +480,16 @@ export type LogDrain = import("./logDrain").LogDrain;
 export const LogDrain: typeof import("./logDrain").LogDrain = null as any;
 utilities.lazyLoad(exports, ["LogDrain"], () => require("./logDrain"));
 
+export { MarketplaceInstallationArgs, MarketplaceInstallationState } from "./marketplaceInstallation";
+export type MarketplaceInstallation = import("./marketplaceInstallation").MarketplaceInstallation;
+export const MarketplaceInstallation: typeof import("./marketplaceInstallation").MarketplaceInstallation = null as any;
+utilities.lazyLoad(exports, ["MarketplaceInstallation"], () => require("./marketplaceInstallation"));
+
+export { MarketplaceResourceConnectionArgs, MarketplaceResourceConnectionState } from "./marketplaceResourceConnection";
+export type MarketplaceResourceConnection = import("./marketplaceResourceConnection").MarketplaceResourceConnection;
+export const MarketplaceResourceConnection: typeof import("./marketplaceResourceConnection").MarketplaceResourceConnection = null as any;
+utilities.lazyLoad(exports, ["MarketplaceResourceConnection"], () => require("./marketplaceResourceConnection"));
+
 export { MicrofrontendGroupArgs, MicrofrontendGroupState } from "./microfrontendGroup";
 export type MicrofrontendGroup = import("./microfrontendGroup").MicrofrontendGroup;
 export const MicrofrontendGroup: typeof import("./microfrontendGroup").MicrofrontendGroup = null as any;
@@ -504,6 +539,11 @@ export { OrganizationTeamArgs, OrganizationTeamState } from "./organizationTeam"
 export type OrganizationTeam = import("./organizationTeam").OrganizationTeam;
 export const OrganizationTeam: typeof import("./organizationTeam").OrganizationTeam = null as any;
 utilities.lazyLoad(exports, ["OrganizationTeam"], () => require("./organizationTeam"));
+
+export { PerimeterArgs, PerimeterState } from "./perimeter";
+export type Perimeter = import("./perimeter").Perimeter;
+export const Perimeter: typeof import("./perimeter").Perimeter = null as any;
+utilities.lazyLoad(exports, ["Perimeter"], () => require("./perimeter"));
 
 export { ProjectArgs, ProjectState } from "./project";
 export type Project = import("./project").Project;
@@ -744,6 +784,10 @@ const _module = {
                 return new KmsSigningKey(name, <any>undefined, { urn })
             case "vercel:index/logDrain:LogDrain":
                 return new LogDrain(name, <any>undefined, { urn })
+            case "vercel:index/marketplaceInstallation:MarketplaceInstallation":
+                return new MarketplaceInstallation(name, <any>undefined, { urn })
+            case "vercel:index/marketplaceResourceConnection:MarketplaceResourceConnection":
+                return new MarketplaceResourceConnection(name, <any>undefined, { urn })
             case "vercel:index/microfrontendGroup:MicrofrontendGroup":
                 return new MicrofrontendGroup(name, <any>undefined, { urn })
             case "vercel:index/microfrontendGroupMembership:MicrofrontendGroupMembership":
@@ -764,6 +808,8 @@ const _module = {
                 return new OidcFederationPolicy(name, <any>undefined, { urn })
             case "vercel:index/organizationTeam:OrganizationTeam":
                 return new OrganizationTeam(name, <any>undefined, { urn })
+            case "vercel:index/perimeter:Perimeter":
+                return new Perimeter(name, <any>undefined, { urn })
             case "vercel:index/project:Project":
                 return new Project(name, <any>undefined, { urn })
             case "vercel:index/projectCrons:ProjectCrons":
@@ -866,6 +912,8 @@ pulumi.runtime.registerResourceModule("vercel", "index/kmsIssuer", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/kmsProjectGrant", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/kmsSigningKey", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/logDrain", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/marketplaceInstallation", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/marketplaceResourceConnection", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/microfrontendGroup", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/microfrontendGroupMembership", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/monitor", _module)
@@ -876,6 +924,7 @@ pulumi.runtime.registerResourceModule("vercel", "index/oauthApp", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/oauthAppClientSecret", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/oidcFederationPolicy", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/organizationTeam", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/perimeter", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/project", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectCrons", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/projectDeploymentCheck", _module)

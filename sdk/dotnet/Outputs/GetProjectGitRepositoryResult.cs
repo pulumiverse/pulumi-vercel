@@ -27,7 +27,7 @@ namespace Pulumiverse.Vercel.Outputs
         /// </summary>
         public readonly string Repo;
         /// <summary>
-        /// The git provider of the repository. Must be either `Github`, `Gitlab`, or `Bitbucket`.
+        /// The Git provider of the repository. One of `Github`, `Gitlab`, `Bitbucket`, or `cursor-origin`.
         /// </summary>
         public readonly string Type;
 
