@@ -28,7 +28,7 @@ public final class GetProjectGitRepository {
      */
     private String repo;
     /**
-     * @return The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+     * @return The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
      * 
      */
     private String type;
@@ -56,7 +56,7 @@ public final class GetProjectGitRepository {
         return this.repo;
     }
     /**
-     * @return The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+     * @return The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
      * 
      */
     public String type() {

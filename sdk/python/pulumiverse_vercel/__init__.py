@@ -68,9 +68,14 @@ from .get_global_config_schema import *
 from .get_global_config_token import *
 from .get_kms_issuer import *
 from .get_log_drain import *
+from .get_marketplace_installation import *
+from .get_marketplace_integration import *
+from .get_marketplace_product import *
+from .get_marketplace_resource import *
 from .get_microfrontend_group import *
 from .get_microfrontend_group_membership import *
 from .get_network import *
+from .get_perimeter import *
 from .get_prebuilt_project import *
 from .get_project import *
 from .get_project_deployment_retention import *
@@ -96,6 +101,8 @@ from .kms_issuer import *
 from .kms_project_grant import *
 from .kms_signing_key import *
 from .log_drain import *
+from .marketplace_installation import *
+from .marketplace_resource_connection import *
 from .microfrontend_group import *
 from .microfrontend_group_membership import *
 from .monitor import *
@@ -106,6 +113,7 @@ from .oauth_app import *
 from .oauth_app_client_secret import *
 from .oidc_federation_policy import *
 from .organization_team import *
+from .perimeter import *
 from .project import *
 from .project_crons import *
 from .project_deployment_check import *
@@ -478,6 +486,22 @@ _utilities.register(
  },
  {
   "pkg": "vercel",
+  "mod": "index/marketplaceInstallation",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/marketplaceInstallation:MarketplaceInstallation": "MarketplaceInstallation"
+  }
+ },
+ {
+  "pkg": "vercel",
+  "mod": "index/marketplaceResourceConnection",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/marketplaceResourceConnection:MarketplaceResourceConnection": "MarketplaceResourceConnection"
+  }
+ },
+ {
+  "pkg": "vercel",
   "mod": "index/microfrontendGroup",
   "fqn": "pulumiverse_vercel",
   "classes": {
@@ -554,6 +578,14 @@ _utilities.register(
   "fqn": "pulumiverse_vercel",
   "classes": {
    "vercel:index/organizationTeam:OrganizationTeam": "OrganizationTeam"
+  }
+ },
+ {
+  "pkg": "vercel",
+  "mod": "index/perimeter",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/perimeter:Perimeter": "Perimeter"
   }
  },
  {

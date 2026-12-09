@@ -147,6 +147,18 @@ __all__ = [
     'OidcFederationPolicyClaimValueArgsDict',
     'OidcFederationPolicyResourcesArgs',
     'OidcFederationPolicyResourcesArgsDict',
+    'PerimeterAuthorizedWorkloadArgs',
+    'PerimeterAuthorizedWorkloadArgsDict',
+    'PerimeterDefaultRouteArgs',
+    'PerimeterDefaultRouteArgsDict',
+    'PerimeterDefaultRouteSecureComputeNetworkArgs',
+    'PerimeterDefaultRouteSecureComputeNetworkArgsDict',
+    'PerimeterPolicyArgs',
+    'PerimeterPolicyArgsDict',
+    'PerimeterRouteArgs',
+    'PerimeterRouteArgsDict',
+    'PerimeterRouteSecureComputeNetworkArgs',
+    'PerimeterRouteSecureComputeNetworkArgsDict',
     'ProjectDeploymentCheckSourceArgs',
     'ProjectDeploymentCheckSourceArgsDict',
     'ProjectDeploymentCheckSourceSelectionArgs',
@@ -4798,6 +4810,414 @@ class OidcFederationPolicyResourcesArgs:
         pulumi.set(self, "project_ids", value)
 
 
+class PerimeterAuthorizedWorkloadArgsDict(TypedDict):
+    workload_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The workload types that can use the Perimeter. One or more of `build`, `ci`, `daemon`, `function`, `sandbox`, `vcr`.
+    """
+    all_projects: NotRequired[pulumi.Input[_builtins.bool]]
+    """
+    Authorize every project in the team. Must be `true` when set. Exactly one of `project_id` or `all_projects` must be set.
+    """
+    project_id: NotRequired[pulumi.Input[_builtins.str]]
+    """
+    The ID of the project. Exactly one of `project_id` or `all_projects` must be set.
+    """
+
+@pulumi.input_type
+class PerimeterAuthorizedWorkloadArgs:
+    def __init__(__self__, *,
+                 workload_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 all_projects: Optional[pulumi.Input[_builtins.bool]] = None,
+                 project_id: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] workload_types: The workload types that can use the Perimeter. One or more of `build`, `ci`, `daemon`, `function`, `sandbox`, `vcr`.
+        :param pulumi.Input[_builtins.bool] all_projects: Authorize every project in the team. Must be `true` when set. Exactly one of `project_id` or `all_projects` must be set.
+        :param pulumi.Input[_builtins.str] project_id: The ID of the project. Exactly one of `project_id` or `all_projects` must be set.
+        """
+        pulumi.set(__self__, "workload_types", workload_types)
+        if all_projects is not None:
+            pulumi.set(__self__, "all_projects", all_projects)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+
+    @_builtins.property
+    @pulumi.getter(name="workloadTypes")
+    def workload_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The workload types that can use the Perimeter. One or more of `build`, `ci`, `daemon`, `function`, `sandbox`, `vcr`.
+        """
+        return pulumi.get(self, "workload_types")
+
+    @workload_types.setter
+    def workload_types(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "workload_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allProjects")
+    def all_projects(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        Authorize every project in the team. Must be `true` when set. Exactly one of `project_id` or `all_projects` must be set.
+        """
+        return pulumi.get(self, "all_projects")
+
+    @all_projects.setter
+    def all_projects(self, value: Optional[pulumi.Input[_builtins.bool]]):
+        pulumi.set(self, "all_projects", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        The ID of the project. Exactly one of `project_id` or `all_projects` must be set.
+        """
+        return pulumi.get(self, "project_id")
+
+    @project_id.setter
+    def project_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "project_id", value)
+
+
+class PerimeterDefaultRouteArgsDict(TypedDict):
+    secure_compute_networks: NotRequired[pulumi.Input[Sequence[pulumi.Input['PerimeterDefaultRouteSecureComputeNetworkArgsDict']]]]
+    """
+    A Secure Compute network to route through, at most one per region. Required when `type` is `secure_compute`.
+    """
+    type: NotRequired[pulumi.Input[_builtins.str]]
+    """
+    The route type. One of `direct_internet` or `secure_compute`. Required when the block is set.
+    """
+
+@pulumi.input_type
+class PerimeterDefaultRouteArgs:
+    def __init__(__self__, *,
+                 secure_compute_networks: Optional[pulumi.Input[Sequence[pulumi.Input['PerimeterDefaultRouteSecureComputeNetworkArgs']]]] = None,
+                 type: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['PerimeterDefaultRouteSecureComputeNetworkArgs']]] secure_compute_networks: A Secure Compute network to route through, at most one per region. Required when `type` is `secure_compute`.
+        :param pulumi.Input[_builtins.str] type: The route type. One of `direct_internet` or `secure_compute`. Required when the block is set.
+        """
+        if secure_compute_networks is not None:
+            pulumi.set(__self__, "secure_compute_networks", secure_compute_networks)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="secureComputeNetworks")
+    def secure_compute_networks(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['PerimeterDefaultRouteSecureComputeNetworkArgs']]]]:
+        """
+        A Secure Compute network to route through, at most one per region. Required when `type` is `secure_compute`.
+        """
+        return pulumi.get(self, "secure_compute_networks")
+
+    @secure_compute_networks.setter
+    def secure_compute_networks(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['PerimeterDefaultRouteSecureComputeNetworkArgs']]]]):
+        pulumi.set(self, "secure_compute_networks", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        The route type. One of `direct_internet` or `secure_compute`. Required when the block is set.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class PerimeterDefaultRouteSecureComputeNetworkArgsDict(TypedDict):
+    network_id: pulumi.Input[_builtins.str]
+    """
+    The ID of the Secure Compute network.
+    """
+    region: pulumi.Input[_builtins.str]
+    """
+    The Vercel region of the network, such as `iad1`.
+    """
+
+@pulumi.input_type
+class PerimeterDefaultRouteSecureComputeNetworkArgs:
+    def __init__(__self__, *,
+                 network_id: pulumi.Input[_builtins.str],
+                 region: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] network_id: The ID of the Secure Compute network.
+        :param pulumi.Input[_builtins.str] region: The Vercel region of the network, such as `iad1`.
+        """
+        pulumi.set(__self__, "network_id", network_id)
+        pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of the Secure Compute network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "network_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Vercel region of the network, such as `iad1`.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+
+class PerimeterPolicyArgsDict(TypedDict):
+    allowed_cidrs: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    """
+    IPv4 CIDR ranges workloads can reach. All other traffic is blocked.
+    """
+    allowed_domains: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    """
+    Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.
+    """
+    block_all: NotRequired[pulumi.Input[_builtins.bool]]
+    """
+    Block every outbound connection, including DNS. Cannot be combined with any list.
+    """
+    denied_cidrs: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    """
+    IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.
+    """
+    denied_domains: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    """
+    Domains workloads cannot reach.
+    """
+
+@pulumi.input_type
+class PerimeterPolicyArgs:
+    def __init__(__self__, *,
+                 allowed_cidrs: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_domains: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 block_all: Optional[pulumi.Input[_builtins.bool]] = None,
+                 denied_cidrs: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 denied_domains: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_cidrs: IPv4 CIDR ranges workloads can reach. All other traffic is blocked.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_domains: Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.
+        :param pulumi.Input[_builtins.bool] block_all: Block every outbound connection, including DNS. Cannot be combined with any list.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] denied_cidrs: IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] denied_domains: Domains workloads cannot reach.
+        """
+        if allowed_cidrs is not None:
+            pulumi.set(__self__, "allowed_cidrs", allowed_cidrs)
+        if allowed_domains is not None:
+            pulumi.set(__self__, "allowed_domains", allowed_domains)
+        if block_all is not None:
+            pulumi.set(__self__, "block_all", block_all)
+        if denied_cidrs is not None:
+            pulumi.set(__self__, "denied_cidrs", denied_cidrs)
+        if denied_domains is not None:
+            pulumi.set(__self__, "denied_domains", denied_domains)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedCidrs")
+    def allowed_cidrs(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        IPv4 CIDR ranges workloads can reach. All other traffic is blocked.
+        """
+        return pulumi.get(self, "allowed_cidrs")
+
+    @allowed_cidrs.setter
+    def allowed_cidrs(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_cidrs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedDomains")
+    def allowed_domains(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.
+        """
+        return pulumi.get(self, "allowed_domains")
+
+    @allowed_domains.setter
+    def allowed_domains(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_domains", value)
+
+    @_builtins.property
+    @pulumi.getter(name="blockAll")
+    def block_all(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        Block every outbound connection, including DNS. Cannot be combined with any list.
+        """
+        return pulumi.get(self, "block_all")
+
+    @block_all.setter
+    def block_all(self, value: Optional[pulumi.Input[_builtins.bool]]):
+        pulumi.set(self, "block_all", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deniedCidrs")
+    def denied_cidrs(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.
+        """
+        return pulumi.get(self, "denied_cidrs")
+
+    @denied_cidrs.setter
+    def denied_cidrs(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "denied_cidrs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deniedDomains")
+    def denied_domains(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Domains workloads cannot reach.
+        """
+        return pulumi.get(self, "denied_domains")
+
+    @denied_domains.setter
+    def denied_domains(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "denied_domains", value)
+
+
+class PerimeterRouteArgsDict(TypedDict):
+    type: pulumi.Input[_builtins.str]
+    """
+    Where matching traffic goes. One of `default`, `direct_internet`, or `secure_compute`.
+    """
+    cidrs: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    """
+    IPv4 CIDR ranges to match.
+    """
+    domains: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    """
+    Domains to match against the TLS SNI or HTTP Host. Supports a leading wildcard such as `*.example.com`.
+    """
+    secure_compute_networks: NotRequired[pulumi.Input[Sequence[pulumi.Input['PerimeterRouteSecureComputeNetworkArgsDict']]]]
+    """
+    A Secure Compute network to route through, at most one per region. Required when `type` is `secure_compute`.
+    """
+
+@pulumi.input_type
+class PerimeterRouteArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[_builtins.str],
+                 cidrs: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 domains: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 secure_compute_networks: Optional[pulumi.Input[Sequence[pulumi.Input['PerimeterRouteSecureComputeNetworkArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: Where matching traffic goes. One of `default`, `direct_internet`, or `secure_compute`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cidrs: IPv4 CIDR ranges to match.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domains: Domains to match against the TLS SNI or HTTP Host. Supports a leading wildcard such as `*.example.com`.
+        :param pulumi.Input[Sequence[pulumi.Input['PerimeterRouteSecureComputeNetworkArgs']]] secure_compute_networks: A Secure Compute network to route through, at most one per region. Required when `type` is `secure_compute`.
+        """
+        pulumi.set(__self__, "type", type)
+        if cidrs is not None:
+            pulumi.set(__self__, "cidrs", cidrs)
+        if domains is not None:
+            pulumi.set(__self__, "domains", domains)
+        if secure_compute_networks is not None:
+            pulumi.set(__self__, "secure_compute_networks", secure_compute_networks)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Where matching traffic goes. One of `default`, `direct_internet`, or `secure_compute`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def cidrs(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        IPv4 CIDR ranges to match.
+        """
+        return pulumi.get(self, "cidrs")
+
+    @cidrs.setter
+    def cidrs(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "cidrs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def domains(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Domains to match against the TLS SNI or HTTP Host. Supports a leading wildcard such as `*.example.com`.
+        """
+        return pulumi.get(self, "domains")
+
+    @domains.setter
+    def domains(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "domains", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secureComputeNetworks")
+    def secure_compute_networks(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['PerimeterRouteSecureComputeNetworkArgs']]]]:
+        """
+        A Secure Compute network to route through, at most one per region. Required when `type` is `secure_compute`.
+        """
+        return pulumi.get(self, "secure_compute_networks")
+
+    @secure_compute_networks.setter
+    def secure_compute_networks(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['PerimeterRouteSecureComputeNetworkArgs']]]]):
+        pulumi.set(self, "secure_compute_networks", value)
+
+
+class PerimeterRouteSecureComputeNetworkArgsDict(TypedDict):
+    network_id: pulumi.Input[_builtins.str]
+    """
+    The ID of the Secure Compute network.
+    """
+    region: pulumi.Input[_builtins.str]
+    """
+    The Vercel region of the network, such as `iad1`.
+    """
+
+@pulumi.input_type
+class PerimeterRouteSecureComputeNetworkArgs:
+    def __init__(__self__, *,
+                 network_id: pulumi.Input[_builtins.str],
+                 region: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] network_id: The ID of the Secure Compute network.
+        :param pulumi.Input[_builtins.str] region: The Vercel region of the network, such as `iad1`.
+        """
+        pulumi.set(__self__, "network_id", network_id)
+        pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of the Secure Compute network.
+        """
+        return pulumi.get(self, "network_id")
+
+    @network_id.setter
+    def network_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "network_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Vercel region of the network, such as `iad1`.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+
 class ProjectDeploymentCheckSourceArgsDict(TypedDict):
     kind: pulumi.Input[_builtins.str]
     """
@@ -5957,11 +6377,11 @@ class ProjectGitProviderOptionsConsolidatedGitCommitStatusArgs:
 class ProjectGitRepositoryArgsDict(TypedDict):
     repo: pulumi.Input[_builtins.str]
     """
-    The name of the git repository. For example: `vercel/next.js`.
+    The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
     """
     type: pulumi.Input[_builtins.str]
     """
-    The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+    The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
     """
     deploy_hooks: NotRequired[pulumi.Input[Sequence[pulumi.Input['ProjectGitRepositoryDeployHookArgsDict']]]]
     """
@@ -5980,8 +6400,8 @@ class ProjectGitRepositoryArgs:
                  deploy_hooks: Optional[pulumi.Input[Sequence[pulumi.Input['ProjectGitRepositoryDeployHookArgs']]]] = None,
                  production_branch: Optional[pulumi.Input[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] repo: The name of the git repository. For example: `vercel/next.js`.
-        :param pulumi.Input[_builtins.str] type: The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+        :param pulumi.Input[_builtins.str] repo: The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
+        :param pulumi.Input[_builtins.str] type: The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
         :param pulumi.Input[Sequence[pulumi.Input['ProjectGitRepositoryDeployHookArgs']]] deploy_hooks: Deploy hooks are unique URLs that allow you to trigger a deployment of a given branch. See https://vercel.com/docs/deployments/deploy-hooks for full information.
         :param pulumi.Input[_builtins.str] production_branch: By default, every commit pushed to the main branch will trigger a Production Deployment instead of the usual Preview Deployment. You can switch to a different branch here.
         """
@@ -5996,7 +6416,7 @@ class ProjectGitRepositoryArgs:
     @pulumi.getter
     def repo(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the git repository. For example: `vercel/next.js`.
+        The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
         """
         return pulumi.get(self, "repo")
 
@@ -6008,7 +6428,7 @@ class ProjectGitRepositoryArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+        The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
         """
         return pulumi.get(self, "type")
 

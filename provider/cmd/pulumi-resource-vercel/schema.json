@@ -1665,6 +1665,149 @@
                 "projectIds"
             ]
         },
+        "vercel:index/PerimeterAuthorizedWorkload:PerimeterAuthorizedWorkload": {
+            "properties": {
+                "allProjects": {
+                    "type": "boolean",
+                    "description": "Authorize every project in the team. Must be \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\"\u003e`true`\u003c/span\u003e when set. Exactly one of \u003cspan pulumi-lang-nodejs=\"`projectId`\" pulumi-lang-dotnet=\"`ProjectId`\" pulumi-lang-go=\"`projectId`\" pulumi-lang-python=\"`project_id`\" pulumi-lang-yaml=\"`projectId`\" pulumi-lang-java=\"`projectId`\"\u003e`project_id`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`allProjects`\" pulumi-lang-dotnet=\"`AllProjects`\" pulumi-lang-go=\"`allProjects`\" pulumi-lang-python=\"`all_projects`\" pulumi-lang-yaml=\"`allProjects`\" pulumi-lang-java=\"`allProjects`\"\u003e`all_projects`\u003c/span\u003e must be set.\n"
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The ID of the project. Exactly one of \u003cspan pulumi-lang-nodejs=\"`projectId`\" pulumi-lang-dotnet=\"`ProjectId`\" pulumi-lang-go=\"`projectId`\" pulumi-lang-python=\"`project_id`\" pulumi-lang-yaml=\"`projectId`\" pulumi-lang-java=\"`projectId`\"\u003e`project_id`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`allProjects`\" pulumi-lang-dotnet=\"`AllProjects`\" pulumi-lang-go=\"`allProjects`\" pulumi-lang-python=\"`all_projects`\" pulumi-lang-yaml=\"`allProjects`\" pulumi-lang-java=\"`allProjects`\"\u003e`all_projects`\u003c/span\u003e must be set.\n"
+                },
+                "workloadTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The workload types that can use the Perimeter. One or more of \u003cspan pulumi-lang-nodejs=\"`build`\" pulumi-lang-dotnet=\"`Build`\" pulumi-lang-go=\"`build`\" pulumi-lang-python=\"`build`\" pulumi-lang-yaml=\"`build`\" pulumi-lang-java=\"`build`\"\u003e`build`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`ci`\" pulumi-lang-dotnet=\"`Ci`\" pulumi-lang-go=\"`ci`\" pulumi-lang-python=\"`ci`\" pulumi-lang-yaml=\"`ci`\" pulumi-lang-java=\"`ci`\"\u003e`ci`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`daemon`\" pulumi-lang-dotnet=\"`Daemon`\" pulumi-lang-go=\"`daemon`\" pulumi-lang-python=\"`daemon`\" pulumi-lang-yaml=\"`daemon`\" pulumi-lang-java=\"`daemon`\"\u003e`daemon`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`function`\" pulumi-lang-dotnet=\"`Function`\" pulumi-lang-go=\"`function`\" pulumi-lang-python=\"`function`\" pulumi-lang-yaml=\"`function`\" pulumi-lang-java=\"`function`\"\u003e`function`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sandbox`\" pulumi-lang-dotnet=\"`Sandbox`\" pulumi-lang-go=\"`sandbox`\" pulumi-lang-python=\"`sandbox`\" pulumi-lang-yaml=\"`sandbox`\" pulumi-lang-java=\"`sandbox`\"\u003e`sandbox`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`vcr`\" pulumi-lang-dotnet=\"`Vcr`\" pulumi-lang-go=\"`vcr`\" pulumi-lang-python=\"`vcr`\" pulumi-lang-yaml=\"`vcr`\" pulumi-lang-java=\"`vcr`\"\u003e`vcr`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "workloadTypes"
+            ]
+        },
+        "vercel:index/PerimeterDefaultRoute:PerimeterDefaultRoute": {
+            "properties": {
+                "secureComputeNetworks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/vercel:index/PerimeterDefaultRouteSecureComputeNetwork:PerimeterDefaultRouteSecureComputeNetwork"
+                    },
+                    "description": "A Secure Compute network to route through, at most one per region. Required when \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`secureCompute`\" pulumi-lang-dotnet=\"`SecureCompute`\" pulumi-lang-go=\"`secureCompute`\" pulumi-lang-python=\"`secure_compute`\" pulumi-lang-yaml=\"`secureCompute`\" pulumi-lang-java=\"`secureCompute`\"\u003e`secure_compute`\u003c/span\u003e.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "The route type. One of \u003cspan pulumi-lang-nodejs=\"`directInternet`\" pulumi-lang-dotnet=\"`DirectInternet`\" pulumi-lang-go=\"`directInternet`\" pulumi-lang-python=\"`direct_internet`\" pulumi-lang-yaml=\"`directInternet`\" pulumi-lang-java=\"`directInternet`\"\u003e`direct_internet`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`secureCompute`\" pulumi-lang-dotnet=\"`SecureCompute`\" pulumi-lang-go=\"`secureCompute`\" pulumi-lang-python=\"`secure_compute`\" pulumi-lang-yaml=\"`secureCompute`\" pulumi-lang-java=\"`secureCompute`\"\u003e`secure_compute`\u003c/span\u003e. Required when the block is set.\n"
+                }
+            },
+            "type": "object"
+        },
+        "vercel:index/PerimeterDefaultRouteSecureComputeNetwork:PerimeterDefaultRouteSecureComputeNetwork": {
+            "properties": {
+                "networkId": {
+                    "type": "string",
+                    "description": "The ID of the Secure Compute network.\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "The Vercel region of the network, such as \u003cspan pulumi-lang-nodejs=\"`iad1`\" pulumi-lang-dotnet=\"`Iad1`\" pulumi-lang-go=\"`iad1`\" pulumi-lang-python=\"`iad1`\" pulumi-lang-yaml=\"`iad1`\" pulumi-lang-java=\"`iad1`\"\u003e`iad1`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "networkId",
+                "region"
+            ]
+        },
+        "vercel:index/PerimeterPolicy:PerimeterPolicy": {
+            "properties": {
+                "allowedCidrs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IPv4 CIDR ranges workloads can reach. All other traffic is blocked.\n"
+                },
+                "allowedDomains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.\n"
+                },
+                "blockAll": {
+                    "type": "boolean",
+                    "description": "Block every outbound connection, including DNS. Cannot be combined with any list.\n"
+                },
+                "deniedCidrs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.\n"
+                },
+                "deniedDomains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Domains workloads cannot reach.\n"
+                }
+            },
+            "type": "object"
+        },
+        "vercel:index/PerimeterRoute:PerimeterRoute": {
+            "properties": {
+                "cidrs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IPv4 CIDR ranges to match.\n"
+                },
+                "domains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Domains to match against the TLS SNI or HTTP Host. Supports a leading wildcard such as `*.example.com`.\n"
+                },
+                "secureComputeNetworks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/vercel:index/PerimeterRouteSecureComputeNetwork:PerimeterRouteSecureComputeNetwork"
+                    },
+                    "description": "A Secure Compute network to route through, at most one per region. Required when \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\"\u003e`type`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`secureCompute`\" pulumi-lang-dotnet=\"`SecureCompute`\" pulumi-lang-go=\"`secureCompute`\" pulumi-lang-python=\"`secure_compute`\" pulumi-lang-yaml=\"`secureCompute`\" pulumi-lang-java=\"`secureCompute`\"\u003e`secure_compute`\u003c/span\u003e.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Where matching traffic goes. One of \u003cspan pulumi-lang-nodejs=\"`default`\" pulumi-lang-dotnet=\"`Default`\" pulumi-lang-go=\"`default`\" pulumi-lang-python=\"`default`\" pulumi-lang-yaml=\"`default`\" pulumi-lang-java=\"`default`\"\u003e`default`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`directInternet`\" pulumi-lang-dotnet=\"`DirectInternet`\" pulumi-lang-go=\"`directInternet`\" pulumi-lang-python=\"`direct_internet`\" pulumi-lang-yaml=\"`directInternet`\" pulumi-lang-java=\"`directInternet`\"\u003e`direct_internet`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`secureCompute`\" pulumi-lang-dotnet=\"`SecureCompute`\" pulumi-lang-go=\"`secureCompute`\" pulumi-lang-python=\"`secure_compute`\" pulumi-lang-yaml=\"`secureCompute`\" pulumi-lang-java=\"`secureCompute`\"\u003e`secure_compute`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "type"
+            ]
+        },
+        "vercel:index/PerimeterRouteSecureComputeNetwork:PerimeterRouteSecureComputeNetwork": {
+            "properties": {
+                "networkId": {
+                    "type": "string",
+                    "description": "The ID of the Secure Compute network.\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "The Vercel region of the network, such as \u003cspan pulumi-lang-nodejs=\"`iad1`\" pulumi-lang-dotnet=\"`Iad1`\" pulumi-lang-go=\"`iad1`\" pulumi-lang-python=\"`iad1`\" pulumi-lang-yaml=\"`iad1`\" pulumi-lang-java=\"`iad1`\"\u003e`iad1`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "networkId",
+                "region"
+            ]
+        },
         "vercel:index/ProjectDeploymentCheckSource:ProjectDeploymentCheckSource": {
             "properties": {
                 "externalCheckName": {
@@ -2097,11 +2240,11 @@
                 },
                 "repo": {
                     "type": "string",
-                    "description": "The name of the git repository. For example: `vercel/next.js`.\n"
+                    "description": "The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.\n"
                 },
                 "type": {
                     "type": "string",
-                    "description": "The git provider of the repository. Must be either \u003cspan pulumi-lang-nodejs=\"`github`\" pulumi-lang-dotnet=\"`Github`\" pulumi-lang-go=\"`github`\" pulumi-lang-python=\"`github`\" pulumi-lang-yaml=\"`github`\" pulumi-lang-java=\"`github`\"\u003e`github`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`gitlab`\" pulumi-lang-dotnet=\"`Gitlab`\" pulumi-lang-go=\"`gitlab`\" pulumi-lang-python=\"`gitlab`\" pulumi-lang-yaml=\"`gitlab`\" pulumi-lang-java=\"`gitlab`\"\u003e`gitlab`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`bitbucket`\" pulumi-lang-dotnet=\"`Bitbucket`\" pulumi-lang-go=\"`bitbucket`\" pulumi-lang-python=\"`bitbucket`\" pulumi-lang-yaml=\"`bitbucket`\" pulumi-lang-java=\"`bitbucket`\"\u003e`bitbucket`\u003c/span\u003e.\n"
+                    "description": "The Git provider of the repository. One of \u003cspan pulumi-lang-nodejs=\"`github`\" pulumi-lang-dotnet=\"`Github`\" pulumi-lang-go=\"`github`\" pulumi-lang-python=\"`github`\" pulumi-lang-yaml=\"`github`\" pulumi-lang-java=\"`github`\"\u003e`github`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`gitlab`\" pulumi-lang-dotnet=\"`Gitlab`\" pulumi-lang-go=\"`gitlab`\" pulumi-lang-python=\"`gitlab`\" pulumi-lang-yaml=\"`gitlab`\" pulumi-lang-java=\"`gitlab`\"\u003e`gitlab`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bitbucket`\" pulumi-lang-dotnet=\"`Bitbucket`\" pulumi-lang-go=\"`bitbucket`\" pulumi-lang-python=\"`bitbucket`\" pulumi-lang-yaml=\"`bitbucket`\" pulumi-lang-java=\"`bitbucket`\"\u003e`bitbucket`\u003c/span\u003e, or `cursor-origin`.\n"
                 }
             },
             "type": "object",
@@ -3449,6 +3592,195 @@
                 }
             }
         },
+        "vercel:index/getPerimeterAuthorizedWorkload:getPerimeterAuthorizedWorkload": {
+            "properties": {
+                "allProjects": {
+                    "type": "boolean",
+                    "description": "Whether every project in the team is authorized.\n"
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The ID of the project. Null when \u003cspan pulumi-lang-nodejs=\"`allProjects`\" pulumi-lang-dotnet=\"`AllProjects`\" pulumi-lang-go=\"`allProjects`\" pulumi-lang-python=\"`all_projects`\" pulumi-lang-yaml=\"`allProjects`\" pulumi-lang-java=\"`allProjects`\"\u003e`all_projects`\u003c/span\u003e is true.\n"
+                },
+                "workloadTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The workload types that can use the Perimeter.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "allProjects",
+                "projectId",
+                "workloadTypes"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "vercel:index/getPerimeterDefaultRoute:getPerimeterDefaultRoute": {
+            "properties": {
+                "secureComputeNetworks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/vercel:index/getPerimeterDefaultRouteSecureComputeNetwork:getPerimeterDefaultRouteSecureComputeNetwork"
+                    },
+                    "description": "The Secure Compute networks traffic routes through.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "The route type. One of \u003cspan pulumi-lang-nodejs=\"`directInternet`\" pulumi-lang-dotnet=\"`DirectInternet`\" pulumi-lang-go=\"`directInternet`\" pulumi-lang-python=\"`direct_internet`\" pulumi-lang-yaml=\"`directInternet`\" pulumi-lang-java=\"`directInternet`\"\u003e`direct_internet`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`secureCompute`\" pulumi-lang-dotnet=\"`SecureCompute`\" pulumi-lang-go=\"`secureCompute`\" pulumi-lang-python=\"`secure_compute`\" pulumi-lang-yaml=\"`secureCompute`\" pulumi-lang-java=\"`secureCompute`\"\u003e`secure_compute`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "secureComputeNetworks",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "vercel:index/getPerimeterDefaultRouteSecureComputeNetwork:getPerimeterDefaultRouteSecureComputeNetwork": {
+            "properties": {
+                "networkId": {
+                    "type": "string",
+                    "description": "The ID of the Secure Compute network.\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "The Vercel region of the network, such as \u003cspan pulumi-lang-nodejs=\"`iad1`\" pulumi-lang-dotnet=\"`Iad1`\" pulumi-lang-go=\"`iad1`\" pulumi-lang-python=\"`iad1`\" pulumi-lang-yaml=\"`iad1`\" pulumi-lang-java=\"`iad1`\"\u003e`iad1`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "networkId",
+                "region"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "vercel:index/getPerimeterPolicy:getPerimeterPolicy": {
+            "properties": {
+                "allowedCidrs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IPv4 CIDR ranges workloads can reach.\n"
+                },
+                "allowedDomains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Domains workloads can reach over TLS.\n"
+                },
+                "blockAll": {
+                    "type": "boolean",
+                    "description": "Whether every outbound connection is blocked.\n"
+                },
+                "deniedCidrs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IPv4 CIDR ranges workloads cannot reach.\n"
+                },
+                "deniedDomains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Domains workloads cannot reach.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "allowedCidrs",
+                "allowedDomains",
+                "blockAll",
+                "deniedCidrs",
+                "deniedDomains"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "vercel:index/getPerimeterRoute:getPerimeterRoute": {
+            "properties": {
+                "cidrs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IPv4 CIDR ranges matched.\n"
+                },
+                "domains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Domains matched against the TLS SNI or HTTP Host.\n"
+                },
+                "secureComputeNetworks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/vercel:index/getPerimeterRouteSecureComputeNetwork:getPerimeterRouteSecureComputeNetwork"
+                    },
+                    "description": "The Secure Compute networks matching traffic routes through.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Where matching traffic goes. One of \u003cspan pulumi-lang-nodejs=\"`default`\" pulumi-lang-dotnet=\"`Default`\" pulumi-lang-go=\"`default`\" pulumi-lang-python=\"`default`\" pulumi-lang-yaml=\"`default`\" pulumi-lang-java=\"`default`\"\u003e`default`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`directInternet`\" pulumi-lang-dotnet=\"`DirectInternet`\" pulumi-lang-go=\"`directInternet`\" pulumi-lang-python=\"`direct_internet`\" pulumi-lang-yaml=\"`directInternet`\" pulumi-lang-java=\"`directInternet`\"\u003e`direct_internet`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`secureCompute`\" pulumi-lang-dotnet=\"`SecureCompute`\" pulumi-lang-go=\"`secureCompute`\" pulumi-lang-python=\"`secure_compute`\" pulumi-lang-yaml=\"`secureCompute`\" pulumi-lang-java=\"`secureCompute`\"\u003e`secure_compute`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "cidrs",
+                "domains",
+                "secureComputeNetworks",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "vercel:index/getPerimeterRouteSecureComputeNetwork:getPerimeterRouteSecureComputeNetwork": {
+            "properties": {
+                "networkId": {
+                    "type": "string",
+                    "description": "The ID of the Secure Compute network.\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "The Vercel region of the network, such as \u003cspan pulumi-lang-nodejs=\"`iad1`\" pulumi-lang-dotnet=\"`Iad1`\" pulumi-lang-go=\"`iad1`\" pulumi-lang-python=\"`iad1`\" pulumi-lang-yaml=\"`iad1`\" pulumi-lang-java=\"`iad1`\"\u003e`iad1`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "networkId",
+                "region"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "vercel:index/getProjectEnvironment:getProjectEnvironment": {
             "properties": {
                 "comment": {
@@ -3613,7 +3945,7 @@
                 },
                 "type": {
                     "type": "string",
-                    "description": "The git provider of the repository. Must be either \u003cspan pulumi-lang-nodejs=\"`github`\" pulumi-lang-dotnet=\"`Github`\" pulumi-lang-go=\"`github`\" pulumi-lang-python=\"`github`\" pulumi-lang-yaml=\"`github`\" pulumi-lang-java=\"`github`\"\u003e`github`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`gitlab`\" pulumi-lang-dotnet=\"`Gitlab`\" pulumi-lang-go=\"`gitlab`\" pulumi-lang-python=\"`gitlab`\" pulumi-lang-yaml=\"`gitlab`\" pulumi-lang-java=\"`gitlab`\"\u003e`gitlab`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`bitbucket`\" pulumi-lang-dotnet=\"`Bitbucket`\" pulumi-lang-go=\"`bitbucket`\" pulumi-lang-python=\"`bitbucket`\" pulumi-lang-yaml=\"`bitbucket`\" pulumi-lang-java=\"`bitbucket`\"\u003e`bitbucket`\u003c/span\u003e.\n"
+                    "description": "The Git provider of the repository. One of \u003cspan pulumi-lang-nodejs=\"`github`\" pulumi-lang-dotnet=\"`Github`\" pulumi-lang-go=\"`github`\" pulumi-lang-python=\"`github`\" pulumi-lang-yaml=\"`github`\" pulumi-lang-java=\"`github`\"\u003e`github`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`gitlab`\" pulumi-lang-dotnet=\"`Gitlab`\" pulumi-lang-go=\"`gitlab`\" pulumi-lang-python=\"`gitlab`\" pulumi-lang-yaml=\"`gitlab`\" pulumi-lang-java=\"`gitlab`\"\u003e`gitlab`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bitbucket`\" pulumi-lang-dotnet=\"`Bitbucket`\" pulumi-lang-go=\"`bitbucket`\" pulumi-lang-python=\"`bitbucket`\" pulumi-lang-yaml=\"`bitbucket`\" pulumi-lang-java=\"`bitbucket`\"\u003e`bitbucket`\u003c/span\u003e, or `cursor-origin`.\n"
                 }
             },
             "type": "object",
@@ -9026,6 +9358,164 @@
                 "type": "object"
             }
         },
+        "vercel:index/marketplaceInstallation:MarketplaceInstallation": {
+            "description": "Installs a Marketplace integration on a Vercel team. Non-interactive installation is currently supported for Neon only, using the same terms flow as the Vercel CLI. For integrations that require a browser, install them in the Marketplace and use the\u003cspan pulumi-lang-nodejs=\" vercel.MarketplaceInstallation \" pulumi-lang-dotnet=\" vercel.MarketplaceInstallation \" pulumi-lang-go=\" MarketplaceInstallation \" pulumi-lang-python=\" MarketplaceInstallation \" pulumi-lang-yaml=\" vercel.MarketplaceInstallation \" pulumi-lang-java=\" vercel.MarketplaceInstallation \"\u003e vercel.MarketplaceInstallation \u003c/span\u003edata source. Use\u003cspan pulumi-lang-nodejs=\" vercel.IntegrationProjectAccess \" pulumi-lang-dotnet=\" vercel.IntegrationProjectAccess \" pulumi-lang-go=\" IntegrationProjectAccess \" pulumi-lang-python=\" IntegrationProjectAccess \" pulumi-lang-yaml=\" vercel.IntegrationProjectAccess \" pulumi-lang-java=\" vercel.IntegrationProjectAccess \"\u003e vercel.IntegrationProjectAccess \u003c/span\u003eto grant access to selected projects.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst neon = vercel.getMarketplaceIntegration({\n    slug: \"neon\",\n});\nconst config = new pulumi.Config();\n// Policy URLs you have reviewed and accepted, keyed by toc, privacy, or eula. See the Marketplace listing's policy_urls.\nconst acceptedNeonPolicyUrls = config.requireObject\u003cRecord\u003cstring, string\u003e\u003e(\"acceptedNeonPolicyUrls\");\nconst neonMarketplaceInstallation = new vercel.MarketplaceInstallation(\"neon\", {\n    integrationId: neon.then(neon =\u003e neon.id),\n    acceptedPolicies: acceptedNeonPolicyUrls,\n});\nconst portal = new vercel.IntegrationProjectAccess(\"portal\", {\n    integrationId: neonMarketplaceInstallation.id,\n    projectId: portalVercelProject.id,\n});\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\nimport pulumiverse_vercel as vercel\n\nneon = vercel.get_marketplace_integration(slug=\"neon\")\nconfig = pulumi.Config()\n# Policy URLs you have reviewed and accepted, keyed by toc, privacy, or eula. See the Marketplace listing's policy_urls.\naccepted_neon_policy_urls = config.require_object(\"acceptedNeonPolicyUrls\")\nneon_marketplace_installation = vercel.MarketplaceInstallation(\"neon\",\n    integration_id=neon.id,\n    accepted_policies=accepted_neon_policy_urls)\nportal = vercel.IntegrationProjectAccess(\"portal\",\n    integration_id=neon_marketplace_installation.id,\n    project_id=portal_vercel_project[\"id\"])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var neon = Vercel.GetMarketplaceIntegration.Invoke(new()\n    {\n        Slug = \"neon\",\n    });\n\n    var config = new Config();\n    // Policy URLs you have reviewed and accepted, keyed by toc, privacy, or eula. See the Marketplace listing's policy_urls.\n    var acceptedNeonPolicyUrls = config.RequireObject\u003cDictionary\u003cstring, string\u003e\u003e(\"acceptedNeonPolicyUrls\");\n    var neonMarketplaceInstallation = new Vercel.MarketplaceInstallation(\"neon\", new()\n    {\n        IntegrationId = neon.Apply(getMarketplaceIntegrationResult =\u003e getMarketplaceIntegrationResult.Id),\n        AcceptedPolicies = acceptedNeonPolicyUrls,\n    });\n\n    var portal = new Vercel.IntegrationProjectAccess(\"portal\", new()\n    {\n        IntegrationId = neonMarketplaceInstallation.Id,\n        ProjectId = portalVercelProject.Id,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tneon, err := vercel.GetMarketplaceIntegration(ctx, \u0026vercel.GetMarketplaceIntegrationArgs{\n\t\t\tSlug: \"neon\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tcfg := config.New(ctx, \"\")\n\t\t// Policy URLs you have reviewed and accepted, keyed by toc, privacy, or eula. See the Marketplace listing's policy_urls.\n\t\tacceptedNeonPolicyUrls := cfg.Require(\"acceptedNeonPolicyUrls\")\n\t\tneonMarketplaceInstallation, err := vercel.NewMarketplaceInstallation(ctx, \"neon\", \u0026vercel.MarketplaceInstallationArgs{\n\t\t\tIntegrationId:    pulumi.String(neon.Id),\n\t\t\tAcceptedPolicies: pulumi.StringMap(acceptedNeonPolicyUrls),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = vercel.NewIntegrationProjectAccess(ctx, \"portal\", \u0026vercel.IntegrationProjectAccessArgs{\n\t\t\tIntegrationId: neonMarketplaceInstallation.ID(),\n\t\t\tProjectId:     pulumi.Any(portalVercelProject.Id),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetMarketplaceIntegrationArgs;\nimport com.pulumiverse.vercel.MarketplaceInstallation;\nimport com.pulumiverse.vercel.MarketplaceInstallationArgs;\nimport com.pulumiverse.vercel.IntegrationProjectAccess;\nimport com.pulumiverse.vercel.IntegrationProjectAccessArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var config = ctx.config();\n        final var neon = VercelFunctions.getMarketplaceIntegration(GetMarketplaceIntegrationArgs.builder()\n            .slug(\"neon\")\n            .build());\n\n        final var acceptedNeonPolicyUrls = config.require(\"acceptedNeonPolicyUrls\");\n        var neonMarketplaceInstallation = new MarketplaceInstallation(\"neonMarketplaceInstallation\", MarketplaceInstallationArgs.builder()\n            .integrationId(neon.id())\n            .acceptedPolicies(acceptedNeonPolicyUrls)\n            .build());\n\n        var portal = new IntegrationProjectAccess(\"portal\", IntegrationProjectAccessArgs.builder()\n            .integrationId(neonMarketplaceInstallation.id())\n            .projectId(portalVercelProject.id())\n            .build());\n\n    }\n}\n```\n```yaml\nconfiguration:\n  acceptedNeonPolicyUrls:\n    type: map(string)\nresources:\n  neonMarketplaceInstallation:\n    type: vercel:MarketplaceInstallation\n    name: neon\n    properties:\n      integrationId: ${neon.id}\n      acceptedPolicies: ${acceptedNeonPolicyUrls}\n  portal:\n    type: vercel:IntegrationProjectAccess\n    properties:\n      integrationId: ${neonMarketplaceInstallation.id}\n      projectId: ${portalVercelProject.id}\nvariables:\n  neon:\n    fn::invoke:\n      function: vercel:getMarketplaceIntegration\n      arguments:\n        slug: neon\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import vercel:index/marketplaceInstallation:MarketplaceInstallation neon team_example/icfg_example\n```\n\n",
+            "properties": {
+                "acceptedPolicies": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe URLs you have reviewed and accepted, keyed by toc, privacy, or eula. Required when creating an installation. Write-only values require Terraform 1.11 or later.",
+                    "secret": true
+                },
+                "integrationId": {
+                    "type": "string",
+                    "description": "The Marketplace listing ID, available from the vercel*marketplace*integration data source.\n"
+                },
+                "slug": {
+                    "type": "string",
+                    "description": "The integration slug."
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The Vercel team ID. Defaults to the team configured on the provider."
+                }
+            },
+            "required": [
+                "integrationId",
+                "slug",
+                "teamId"
+            ],
+            "inputProperties": {
+                "acceptedPolicies": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe URLs you have reviewed and accepted, keyed by toc, privacy, or eula. Required when creating an installation. Write-only values require Terraform 1.11 or later.",
+                    "secret": true
+                },
+                "integrationId": {
+                    "type": "string",
+                    "description": "The Marketplace listing ID, available from the vercel*marketplace*integration data source.\n"
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The Vercel team ID. Defaults to the team configured on the provider."
+                }
+            },
+            "requiredInputs": [
+                "integrationId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering MarketplaceInstallation resources.\n",
+                "properties": {
+                    "acceptedPolicies": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe URLs you have reviewed and accepted, keyed by toc, privacy, or eula. Required when creating an installation. Write-only values require Terraform 1.11 or later.",
+                        "secret": true
+                    },
+                    "integrationId": {
+                        "type": "string",
+                        "description": "The Marketplace listing ID, available from the vercel*marketplace*integration data source.\n"
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "The integration slug."
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The Vercel team ID. Defaults to the team configured on the provider."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "vercel:index/marketplaceResourceConnection:MarketplaceResourceConnection": {
+            "description": "Connects an existing Marketplace product resource to a Vercel project. Vercel manages the generated environment variables. Destroying this connection disconnects the project and removes those variables; it does not delete the Marketplace resource or uninstall the integration.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst database = vercel.getMarketplaceResource({\n    resourceId: marketplaceResourceId,\n});\nconst portal = new vercel.MarketplaceResourceConnection(\"portal\", {\n    resourceId: database.then(database =\u003e database.id),\n    projectId: portalVercelProject.id,\n    environments: [\"production\"],\n});\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\nimport pulumiverse_vercel as vercel\n\ndatabase = vercel.get_marketplace_resource(resource_id=marketplace_resource_id)\nportal = vercel.MarketplaceResourceConnection(\"portal\",\n    resource_id=database.id,\n    project_id=portal_vercel_project[\"id\"],\n    environments=[\"production\"])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var database = Vercel.GetMarketplaceResource.Invoke(new()\n    {\n        ResourceId = marketplaceResourceId,\n    });\n\n    var portal = new Vercel.MarketplaceResourceConnection(\"portal\", new()\n    {\n        ResourceId = database.Apply(getMarketplaceResourceResult =\u003e getMarketplaceResourceResult.Id),\n        ProjectId = portalVercelProject.Id,\n        Environments = new[]\n        {\n            \"production\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tdatabase, err := vercel.GetMarketplaceResource(ctx, \u0026vercel.GetMarketplaceResourceArgs{\n\t\t\tResourceId: pulumi.StringRef(marketplaceResourceId),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = vercel.NewMarketplaceResourceConnection(ctx, \"portal\", \u0026vercel.MarketplaceResourceConnectionArgs{\n\t\t\tResourceId: pulumi.String(database.Id),\n\t\t\tProjectId:  pulumi.Any(portalVercelProject.Id),\n\t\t\tEnvironments: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"production\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetMarketplaceResourceArgs;\nimport com.pulumiverse.vercel.MarketplaceResourceConnection;\nimport com.pulumiverse.vercel.MarketplaceResourceConnectionArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var database = VercelFunctions.getMarketplaceResource(GetMarketplaceResourceArgs.builder()\n            .resourceId(marketplaceResourceId)\n            .build());\n\n        var portal = new MarketplaceResourceConnection(\"portal\", MarketplaceResourceConnectionArgs.builder()\n            .resourceId(database.id())\n            .projectId(portalVercelProject.id())\n            .environments(\"production\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  portal:\n    type: vercel:MarketplaceResourceConnection\n    properties:\n      resourceId: ${database.id}\n      projectId: ${portalVercelProject.id}\n      environments:\n        - production\nvariables:\n  database:\n    fn::invoke:\n      function: vercel:getMarketplaceResource\n      arguments:\n        resourceId: ${marketplaceResourceId}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import vercel:index/marketplaceResourceConnection:MarketplaceResourceConnection portal team_example/store_example/conn_example\n```\n\n",
+            "properties": {
+                "environments": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The project environments to connect: development, preview, or production.\n"
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The Vercel project ID.\n"
+                },
+                "resourceId": {
+                    "type": "string",
+                    "description": "The Marketplace product resource ID.\n"
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The Vercel team that owns the resource and project. Defaults to the provider team.\n"
+                }
+            },
+            "required": [
+                "environments",
+                "projectId",
+                "resourceId",
+                "teamId"
+            ],
+            "inputProperties": {
+                "environments": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The project environments to connect: development, preview, or production.\n"
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The Vercel project ID.\n"
+                },
+                "resourceId": {
+                    "type": "string",
+                    "description": "The Marketplace product resource ID.\n"
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The Vercel team that owns the resource and project. Defaults to the provider team.\n"
+                }
+            },
+            "requiredInputs": [
+                "environments",
+                "projectId",
+                "resourceId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering MarketplaceResourceConnection resources.\n",
+                "properties": {
+                    "environments": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The project environments to connect: development, preview, or production.\n"
+                    },
+                    "projectId": {
+                        "type": "string",
+                        "description": "The Vercel project ID.\n"
+                    },
+                    "resourceId": {
+                        "type": "string",
+                        "description": "The Marketplace product resource ID.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The Vercel team that owns the resource and project. Defaults to the provider team.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "vercel:index/microfrontendGroup:MicrofrontendGroup": {
             "description": "Provides a Microfrontend Group resource.\n\nA Microfrontend Group is a definition of a microfrontend belonging to a Vercel Team.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst parentMfeProject = vercel.getProject({\n    name: \"my-parent-project\",\n});\nconst childMfeProject = vercel.getProject({\n    name: \"my-child-project\",\n});\nconst exampleMfeGroup = new vercel.MicrofrontendGroup(\"example_mfe_group\", {\n    name: \"my mfe\",\n    defaultApp: {\n        projectId: parentMfeProject.then(parentMfeProject =\u003e parentMfeProject.id),\n    },\n});\nconst childMfeProjectMfeMembership = new vercel.MicrofrontendGroupMembership(\"child_mfe_project_mfe_membership\", {\n    projectId: childMfeProject.then(childMfeProject =\u003e childMfeProject.id),\n    microfrontendGroupId: exampleMfeGroup.id,\n});\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\nimport pulumiverse_vercel as vercel\n\nparent_mfe_project = vercel.get_project(name=\"my-parent-project\")\nchild_mfe_project = vercel.get_project(name=\"my-child-project\")\nexample_mfe_group = vercel.MicrofrontendGroup(\"example_mfe_group\",\n    name=\"my mfe\",\n    default_app={\n        \"project_id\": parent_mfe_project.id,\n    })\nchild_mfe_project_mfe_membership = vercel.MicrofrontendGroupMembership(\"child_mfe_project_mfe_membership\",\n    project_id=child_mfe_project.id,\n    microfrontend_group_id=example_mfe_group.id)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var parentMfeProject = Vercel.GetProject.Invoke(new()\n    {\n        Name = \"my-parent-project\",\n    });\n\n    var childMfeProject = Vercel.GetProject.Invoke(new()\n    {\n        Name = \"my-child-project\",\n    });\n\n    var exampleMfeGroup = new Vercel.MicrofrontendGroup(\"example_mfe_group\", new()\n    {\n        Name = \"my mfe\",\n        DefaultApp = new Vercel.Inputs.MicrofrontendGroupDefaultAppArgs\n        {\n            ProjectId = parentMfeProject.Apply(getProjectResult =\u003e getProjectResult.Id),\n        },\n    });\n\n    var childMfeProjectMfeMembership = new Vercel.MicrofrontendGroupMembership(\"child_mfe_project_mfe_membership\", new()\n    {\n        ProjectId = childMfeProject.Apply(getProjectResult =\u003e getProjectResult.Id),\n        MicrofrontendGroupId = exampleMfeGroup.Id,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tparentMfeProject, err := vercel.LookupProject(ctx, \u0026vercel.LookupProjectArgs{\n\t\t\tName: pulumi.StringRef(\"my-parent-project\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tchildMfeProject, err := vercel.LookupProject(ctx, \u0026vercel.LookupProjectArgs{\n\t\t\tName: pulumi.StringRef(\"my-child-project\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\texampleMfeGroup, err := vercel.NewMicrofrontendGroup(ctx, \"example_mfe_group\", \u0026vercel.MicrofrontendGroupArgs{\n\t\t\tName: pulumi.String(\"my mfe\"),\n\t\t\tDefaultApp: \u0026vercel.MicrofrontendGroupDefaultAppArgs{\n\t\t\t\tProjectId: pulumi.String(parentMfeProject.Id),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = vercel.NewMicrofrontendGroupMembership(ctx, \"child_mfe_project_mfe_membership\", \u0026vercel.MicrofrontendGroupMembershipArgs{\n\t\t\tProjectId:            pulumi.String(childMfeProject.Id),\n\t\t\tMicrofrontendGroupId: exampleMfeGroup.ID(),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetProjectArgs;\nimport com.pulumiverse.vercel.MicrofrontendGroup;\nimport com.pulumiverse.vercel.MicrofrontendGroupArgs;\nimport com.pulumi.vercel.inputs.MicrofrontendGroupDefaultAppArgs;\nimport com.pulumiverse.vercel.MicrofrontendGroupMembership;\nimport com.pulumiverse.vercel.MicrofrontendGroupMembershipArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var parentMfeProject = VercelFunctions.getProject(GetProjectArgs.builder()\n            .name(\"my-parent-project\")\n            .build());\n\n        final var childMfeProject = VercelFunctions.getProject(GetProjectArgs.builder()\n            .name(\"my-child-project\")\n            .build());\n\n        var exampleMfeGroup = new MicrofrontendGroup(\"exampleMfeGroup\", MicrofrontendGroupArgs.builder()\n            .name(\"my mfe\")\n            .defaultApp(MicrofrontendGroupDefaultAppArgs.builder()\n                .projectId(parentMfeProject.id())\n                .build())\n            .build());\n\n        var childMfeProjectMfeMembership = new MicrofrontendGroupMembership(\"childMfeProjectMfeMembership\", MicrofrontendGroupMembershipArgs.builder()\n            .projectId(childMfeProject.id())\n            .microfrontendGroupId(exampleMfeGroup.id())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  exampleMfeGroup:\n    type: vercel:MicrofrontendGroup\n    name: example_mfe_group\n    properties:\n      name: my mfe\n      defaultApp:\n        projectId: ${parentMfeProject.id}\n  childMfeProjectMfeMembership:\n    type: vercel:MicrofrontendGroupMembership\n    name: child_mfe_project_mfe_membership\n    properties:\n      projectId: ${childMfeProject.id}\n      microfrontendGroupId: ${exampleMfeGroup.id}\nvariables:\n  parentMfeProject:\n    fn::invoke:\n      function: vercel:getProject\n      arguments:\n        name: my-parent-project\n  childMfeProject:\n    fn::invoke:\n      function: vercel:getProject\n      arguments:\n        name: my-child-project\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nIf importing into a personal account, or with a team configured on the provider, simply use the record id.\n- the microfrontend ID can be taken from the microfrontend settings page\n\n```sh\n$ pulumi import vercel:index/microfrontendGroup:MicrofrontendGroup example mfe_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\nAlternatively, you can import via the\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003eand microfrontend_id.\n-\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003ecan be found in the team \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\"\u003e`settings`\u003c/span\u003e tab in the Vercel UI.\n- the microfrontend ID can be taken from the microfrontend settings page\n\n```sh\n$ pulumi import vercel:index/microfrontendGroup:MicrofrontendGroup example team_xxxxxxxxxxxxxxxxxxxxxxxx/mfe_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\n",
             "properties": {
@@ -10104,8 +10594,136 @@
                 "type": "object"
             }
         },
+        "vercel:index/perimeter:Perimeter": {
+            "description": "Provides a Perimeter resource.\n\nA Perimeter is the network policy and outbound route behind Egress Firewall. It controls which destinations the workloads of authorized projects can connect to, and where allowed traffic leaves Vercel's network.\n\n**Private beta:** Egress Firewall is in private beta and may change in backwards-incompatible ways. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to request access.\n\n\u003e A Perimeter cannot be deleted while it authorizes workloads. Remove every \u003cspan pulumi-lang-nodejs=\"`authorizedWorkload`\" pulumi-lang-dotnet=\"`AuthorizedWorkload`\" pulumi-lang-go=\"`authorizedWorkload`\" pulumi-lang-python=\"`authorized_workload`\" pulumi-lang-yaml=\"`authorizedWorkload`\" pulumi-lang-java=\"`authorizedWorkload`\"\u003e`authorized_workload`\u003c/span\u003e block and apply before destroying the resource.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst api = new vercel.Project(\"api\", {name: \"payments-api\"});\nconst iad = new vercel.Network(\"iad\", {\n    name: \"payments-iad1\",\n    cidr: \"10.0.0.0/20\",\n    region: \"iad1\",\n});\nconst payments = new vercel.Perimeter(\"payments\", {\n    name: \"payments-prod\",\n    policy: {\n        allowedDomains: [\n            \"api.stripe.com\",\n            \"*.stripe.com\",\n        ],\n    },\n    authorizedWorkloads: [{\n        projectId: api.id,\n        workloadTypes: [\n            \"function\",\n            \"sandbox\",\n        ],\n    }],\n    defaultRoute: {\n        type: \"secure_compute\",\n        secureComputeNetworks: [{\n            networkId: iad.id,\n            region: iad.region,\n        }],\n    },\n    routes: [{\n        domains: [\"*.stripe.com\"],\n        type: \"direct_internet\",\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumiverse_vercel as vercel\n\napi = vercel.Project(\"api\", name=\"payments-api\")\niad = vercel.Network(\"iad\",\n    name=\"payments-iad1\",\n    cidr=\"10.0.0.0/20\",\n    region=\"iad1\")\npayments = vercel.Perimeter(\"payments\",\n    name=\"payments-prod\",\n    policy={\n        \"allowed_domains\": [\n            \"api.stripe.com\",\n            \"*.stripe.com\",\n        ],\n    },\n    authorized_workloads=[{\n        \"project_id\": api.id,\n        \"workload_types\": [\n            \"function\",\n            \"sandbox\",\n        ],\n    }],\n    default_route={\n        \"type\": \"secure_compute\",\n        \"secure_compute_networks\": [{\n            \"network_id\": iad.id,\n            \"region\": iad.region,\n        }],\n    },\n    routes=[{\n        \"domains\": [\"*.stripe.com\"],\n        \"type\": \"direct_internet\",\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var api = new Vercel.Project(\"api\", new()\n    {\n        Name = \"payments-api\",\n    });\n\n    var iad = new Vercel.Network(\"iad\", new()\n    {\n        Name = \"payments-iad1\",\n        Cidr = \"10.0.0.0/20\",\n        Region = \"iad1\",\n    });\n\n    var payments = new Vercel.Perimeter(\"payments\", new()\n    {\n        Name = \"payments-prod\",\n        Policy = new Vercel.Inputs.PerimeterPolicyArgs\n        {\n            AllowedDomains = new[]\n            {\n                \"api.stripe.com\",\n                \"*.stripe.com\",\n            },\n        },\n        AuthorizedWorkloads = new[]\n        {\n            new Vercel.Inputs.PerimeterAuthorizedWorkloadArgs\n            {\n                ProjectId = api.Id,\n                WorkloadTypes = new[]\n                {\n                    \"function\",\n                    \"sandbox\",\n                },\n            },\n        },\n        DefaultRoute = new Vercel.Inputs.PerimeterDefaultRouteArgs\n        {\n            Type = \"secure_compute\",\n            SecureComputeNetworks = new[]\n            {\n                new Vercel.Inputs.PerimeterDefaultRouteSecureComputeNetworkArgs\n                {\n                    NetworkId = iad.Id,\n                    Region = iad.Region,\n                },\n            },\n        },\n        Routes = new[]\n        {\n            new Vercel.Inputs.PerimeterRouteArgs\n            {\n                Domains = new[]\n                {\n                    \"*.stripe.com\",\n                },\n                Type = \"direct_internet\",\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tapi, err := vercel.NewProject(ctx, \"api\", \u0026vercel.ProjectArgs{\n\t\t\tName: pulumi.String(\"payments-api\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tiad, err := vercel.NewNetwork(ctx, \"iad\", \u0026vercel.NetworkArgs{\n\t\t\tName:   pulumi.String(\"payments-iad1\"),\n\t\t\tCidr:   pulumi.String(\"10.0.0.0/20\"),\n\t\t\tRegion: pulumi.String(\"iad1\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = vercel.NewPerimeter(ctx, \"payments\", \u0026vercel.PerimeterArgs{\n\t\t\tName: pulumi.String(\"payments-prod\"),\n\t\t\tPolicy: \u0026vercel.PerimeterPolicyArgs{\n\t\t\t\tAllowedDomains: pulumi.StringArray{\n\t\t\t\t\tpulumi.String(\"api.stripe.com\"),\n\t\t\t\t\tpulumi.String(\"*.stripe.com\"),\n\t\t\t\t},\n\t\t\t},\n\t\t\tAuthorizedWorkloads: vercel.PerimeterAuthorizedWorkloadArray{\n\t\t\t\t\u0026vercel.PerimeterAuthorizedWorkloadArgs{\n\t\t\t\t\tProjectId: api.ID(),\n\t\t\t\t\tWorkloadTypes: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"function\"),\n\t\t\t\t\t\tpulumi.String(\"sandbox\"),\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tDefaultRoute: \u0026vercel.PerimeterDefaultRouteArgs{\n\t\t\t\tType: pulumi.String(\"secure_compute\"),\n\t\t\t\tSecureComputeNetworks: vercel.PerimeterDefaultRouteSecureComputeNetworkArray{\n\t\t\t\t\t\u0026vercel.PerimeterDefaultRouteSecureComputeNetworkArgs{\n\t\t\t\t\t\tNetworkId: iad.ID(),\n\t\t\t\t\t\tRegion:    iad.Region,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tRoutes: vercel.PerimeterRouteArray{\n\t\t\t\t\u0026vercel.PerimeterRouteArgs{\n\t\t\t\t\tDomains: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"*.stripe.com\"),\n\t\t\t\t\t},\n\t\t\t\t\tType: pulumi.String(\"direct_internet\"),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumiverse.vercel.Project;\nimport com.pulumiverse.vercel.ProjectArgs;\nimport com.pulumiverse.vercel.Network;\nimport com.pulumiverse.vercel.NetworkArgs;\nimport com.pulumiverse.vercel.Perimeter;\nimport com.pulumiverse.vercel.PerimeterArgs;\nimport com.pulumi.vercel.inputs.PerimeterPolicyArgs;\nimport com.pulumi.vercel.inputs.PerimeterAuthorizedWorkloadArgs;\nimport com.pulumi.vercel.inputs.PerimeterDefaultRouteArgs;\nimport com.pulumi.vercel.inputs.PerimeterRouteArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var api = new Project(\"api\", ProjectArgs.builder()\n            .name(\"payments-api\")\n            .build());\n\n        var iad = new Network(\"iad\", NetworkArgs.builder()\n            .name(\"payments-iad1\")\n            .cidr(\"10.0.0.0/20\")\n            .region(\"iad1\")\n            .build());\n\n        var payments = new Perimeter(\"payments\", PerimeterArgs.builder()\n            .name(\"payments-prod\")\n            .policy(PerimeterPolicyArgs.builder()\n                .allowedDomains(                \n                    \"api.stripe.com\",\n                    \"*.stripe.com\")\n                .build())\n            .authorizedWorkloads(PerimeterAuthorizedWorkloadArgs.builder()\n                .projectId(api.id())\n                .workloadTypes(                \n                    \"function\",\n                    \"sandbox\")\n                .build())\n            .defaultRoute(PerimeterDefaultRouteArgs.builder()\n                .type(\"secure_compute\")\n                .secureComputeNetworks(PerimeterDefaultRouteSecureComputeNetworkArgs.builder()\n                    .networkId(iad.id())\n                    .region(iad.region())\n                    .build())\n                .build())\n            .routes(PerimeterRouteArgs.builder()\n                .domains(\"*.stripe.com\")\n                .type(\"direct_internet\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  api:\n    type: vercel:Project\n    properties:\n      name: payments-api\n  iad:\n    type: vercel:Network\n    properties:\n      name: payments-iad1\n      cidr: 10.0.0.0/20\n      region: iad1\n  payments:\n    type: vercel:Perimeter\n    properties:\n      name: payments-prod\n      policy:\n        allowedDomains:\n          - api.stripe.com\n          - '*.stripe.com'\n      authorizedWorkloads:\n        - projectId: ${api.id}\n          workloadTypes:\n            - function\n            - sandbox\n      defaultRoute:\n        type: secure_compute\n        secureComputeNetworks:\n          - networkId: ${iad.id}\n            region: ${iad.region}\n      routes:\n        - domains:\n            - '*.stripe.com'\n          type: direct_internet\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nA Perimeter can be imported by its ID or name.\n\n```sh\n$ pulumi import vercel:index/perimeter:Perimeter example pmtr_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n$ pulumi import vercel:index/perimeter:Perimeter example payments-prod\n```\n\nAlternatively, prefix the ID or name with the team ID.\n\n```sh\n$ pulumi import vercel:index/perimeter:Perimeter example team_xxxxxxxxxxxxxxxxxxxxxxxx/pmtr_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\n",
+            "properties": {
+                "authorizedWorkloads": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/vercel:index/PerimeterAuthorizedWorkload:PerimeterAuthorizedWorkload"
+                    },
+                    "description": "A project, or all projects, whose workloads of the given types can use the Perimeter. Workloads still need to be attached to the Perimeter separately.\n"
+                },
+                "changeMessage": {
+                    "type": "string",
+                    "description": "A description of the change, recorded on the versions created when the Perimeter is renamed or its configuration is updated. The API does not record a description when the Perimeter is created. It is not read back from the API.\n"
+                },
+                "defaultRoute": {
+                    "$ref": "#/types/vercel:index/PerimeterDefaultRoute:PerimeterDefaultRoute",
+                    "description": "Where allowed traffic leaves Vercel's network when no \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e matches. Omit the block to route directly to the internet.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the Perimeter. Unique within the team. Names use lowercase letters, numbers, and hyphens, and start and end with a letter or number.\n"
+                },
+                "policy": {
+                    "$ref": "#/types/vercel:index/PerimeterPolicy:PerimeterPolicy",
+                    "description": "Which destinations workloads can reach. Omit the block, or leave it empty, to allow all public destinations. A policy allows either domains or CIDR ranges, not both. Denied CIDR ranges apply with either.\n"
+                },
+                "routes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/vercel:index/PerimeterRoute:PerimeterRoute"
+                    },
+                    "description": "Routes traffic matching any of its domains or CIDR ranges differently from \u003cspan pulumi-lang-nodejs=\"`defaultRoute`\" pulumi-lang-dotnet=\"`DefaultRoute`\" pulumi-lang-go=\"`defaultRoute`\" pulumi-lang-python=\"`default_route`\" pulumi-lang-yaml=\"`defaultRoute`\" pulumi-lang-java=\"`defaultRoute`\"\u003e`default_route`\u003c/span\u003e. At most one \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e block is supported; it can match both domains and CIDR ranges. At most one of \u003cspan pulumi-lang-nodejs=\"`defaultRoute`\" pulumi-lang-dotnet=\"`DefaultRoute`\" pulumi-lang-go=\"`defaultRoute`\" pulumi-lang-python=\"`default_route`\" pulumi-lang-yaml=\"`defaultRoute`\" pulumi-lang-java=\"`defaultRoute`\"\u003e`default_route`\u003c/span\u003e or a \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e may target Secure Compute.\n"
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The ID of the team that owns the Perimeter. Required when configuring a team resource if a default team has not been set in the provider.\n"
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "The current version of the Perimeter. Every configuration change creates a new version.\n"
+                }
+            },
+            "required": [
+                "name",
+                "teamId",
+                "version"
+            ],
+            "inputProperties": {
+                "authorizedWorkloads": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/vercel:index/PerimeterAuthorizedWorkload:PerimeterAuthorizedWorkload"
+                    },
+                    "description": "A project, or all projects, whose workloads of the given types can use the Perimeter. Workloads still need to be attached to the Perimeter separately.\n"
+                },
+                "changeMessage": {
+                    "type": "string",
+                    "description": "A description of the change, recorded on the versions created when the Perimeter is renamed or its configuration is updated. The API does not record a description when the Perimeter is created. It is not read back from the API.\n"
+                },
+                "defaultRoute": {
+                    "$ref": "#/types/vercel:index/PerimeterDefaultRoute:PerimeterDefaultRoute",
+                    "description": "Where allowed traffic leaves Vercel's network when no \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e matches. Omit the block to route directly to the internet.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the Perimeter. Unique within the team. Names use lowercase letters, numbers, and hyphens, and start and end with a letter or number.\n"
+                },
+                "policy": {
+                    "$ref": "#/types/vercel:index/PerimeterPolicy:PerimeterPolicy",
+                    "description": "Which destinations workloads can reach. Omit the block, or leave it empty, to allow all public destinations. A policy allows either domains or CIDR ranges, not both. Denied CIDR ranges apply with either.\n"
+                },
+                "routes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/vercel:index/PerimeterRoute:PerimeterRoute"
+                    },
+                    "description": "Routes traffic matching any of its domains or CIDR ranges differently from \u003cspan pulumi-lang-nodejs=\"`defaultRoute`\" pulumi-lang-dotnet=\"`DefaultRoute`\" pulumi-lang-go=\"`defaultRoute`\" pulumi-lang-python=\"`default_route`\" pulumi-lang-yaml=\"`defaultRoute`\" pulumi-lang-java=\"`defaultRoute`\"\u003e`default_route`\u003c/span\u003e. At most one \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e block is supported; it can match both domains and CIDR ranges. At most one of \u003cspan pulumi-lang-nodejs=\"`defaultRoute`\" pulumi-lang-dotnet=\"`DefaultRoute`\" pulumi-lang-go=\"`defaultRoute`\" pulumi-lang-python=\"`default_route`\" pulumi-lang-yaml=\"`defaultRoute`\" pulumi-lang-java=\"`defaultRoute`\"\u003e`default_route`\u003c/span\u003e or a \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e may target Secure Compute.\n"
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The ID of the team that owns the Perimeter. Required when configuring a team resource if a default team has not been set in the provider.\n"
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Perimeter resources.\n",
+                "properties": {
+                    "authorizedWorkloads": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/vercel:index/PerimeterAuthorizedWorkload:PerimeterAuthorizedWorkload"
+                        },
+                        "description": "A project, or all projects, whose workloads of the given types can use the Perimeter. Workloads still need to be attached to the Perimeter separately.\n"
+                    },
+                    "changeMessage": {
+                        "type": "string",
+                        "description": "A description of the change, recorded on the versions created when the Perimeter is renamed or its configuration is updated. The API does not record a description when the Perimeter is created. It is not read back from the API.\n"
+                    },
+                    "defaultRoute": {
+                        "$ref": "#/types/vercel:index/PerimeterDefaultRoute:PerimeterDefaultRoute",
+                        "description": "Where allowed traffic leaves Vercel's network when no \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e matches. Omit the block to route directly to the internet.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The name of the Perimeter. Unique within the team. Names use lowercase letters, numbers, and hyphens, and start and end with a letter or number.\n"
+                    },
+                    "policy": {
+                        "$ref": "#/types/vercel:index/PerimeterPolicy:PerimeterPolicy",
+                        "description": "Which destinations workloads can reach. Omit the block, or leave it empty, to allow all public destinations. A policy allows either domains or CIDR ranges, not both. Denied CIDR ranges apply with either.\n"
+                    },
+                    "routes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/vercel:index/PerimeterRoute:PerimeterRoute"
+                        },
+                        "description": "Routes traffic matching any of its domains or CIDR ranges differently from \u003cspan pulumi-lang-nodejs=\"`defaultRoute`\" pulumi-lang-dotnet=\"`DefaultRoute`\" pulumi-lang-go=\"`defaultRoute`\" pulumi-lang-python=\"`default_route`\" pulumi-lang-yaml=\"`defaultRoute`\" pulumi-lang-java=\"`defaultRoute`\"\u003e`default_route`\u003c/span\u003e. At most one \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e block is supported; it can match both domains and CIDR ranges. At most one of \u003cspan pulumi-lang-nodejs=\"`defaultRoute`\" pulumi-lang-dotnet=\"`DefaultRoute`\" pulumi-lang-go=\"`defaultRoute`\" pulumi-lang-python=\"`default_route`\" pulumi-lang-yaml=\"`defaultRoute`\" pulumi-lang-java=\"`defaultRoute`\"\u003e`default_route`\u003c/span\u003e or a \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e may target Secure Compute.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The ID of the team that owns the Perimeter. Required when configuring a team resource if a default team has not been set in the provider.\n"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "description": "The current version of the Perimeter. Every configuration change creates a new version.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "vercel:index/project:Project": {
-            "description": "Provides a Project resource.\n\nA Project groups deployments and custom domains. To deploy on Vercel, you need to create a Project.\n\nFor more detailed information, please see the [Vercel documentation](https://vercel.com/docs/concepts/projects/overview).\n\nTo bring an existing project or its protection settings under Terraform management, see Adopt existing Vercel projects.\n\n\u003e The inline \u003cspan pulumi-lang-nodejs=\"`environment`\" pulumi-lang-dotnet=\"`Environment`\" pulumi-lang-go=\"`environment`\" pulumi-lang-python=\"`environment`\" pulumi-lang-yaml=\"`environment`\" pulumi-lang-java=\"`environment`\"\u003e`environment`\u003c/span\u003e field is deprecated and retained for backwards compatibility. Use\u003cspan pulumi-lang-nodejs=\" vercel.ProjectEnvironmentVariables \" pulumi-lang-dotnet=\" vercel.ProjectEnvironmentVariables \" pulumi-lang-go=\" ProjectEnvironmentVariables \" pulumi-lang-python=\" ProjectEnvironmentVariables \" pulumi-lang-yaml=\" vercel.ProjectEnvironmentVariables \" pulumi-lang-java=\" vercel.ProjectEnvironmentVariables \"\u003e vercel.ProjectEnvironmentVariables \u003c/span\u003eto manage multiple Environment Variables or\u003cspan pulumi-lang-nodejs=\" vercel.ProjectEnvironmentVariable \" pulumi-lang-dotnet=\" vercel.ProjectEnvironmentVariable \" pulumi-lang-go=\" ProjectEnvironmentVariable \" pulumi-lang-python=\" ProjectEnvironmentVariable \" pulumi-lang-yaml=\" vercel.ProjectEnvironmentVariable \" pulumi-lang-java=\" vercel.ProjectEnvironmentVariable \"\u003e vercel.ProjectEnvironmentVariable \u003c/span\u003eto manage a single Environment Variable instead.\nAt this time you cannot use a Vercel Project resource with in-line \u003cspan pulumi-lang-nodejs=\"`environment`\" pulumi-lang-dotnet=\"`Environment`\" pulumi-lang-go=\"`environment`\" pulumi-lang-python=\"`environment`\" pulumi-lang-yaml=\"`environment`\" pulumi-lang-java=\"`environment`\"\u003e`environment`\u003c/span\u003e in conjunction with any \u003cspan pulumi-lang-nodejs=\"`vercel.ProjectEnvironmentVariables`\" pulumi-lang-dotnet=\"`vercel.ProjectEnvironmentVariables`\" pulumi-lang-go=\"`ProjectEnvironmentVariables`\" pulumi-lang-python=\"`ProjectEnvironmentVariables`\" pulumi-lang-yaml=\"`vercel.ProjectEnvironmentVariables`\" pulumi-lang-java=\"`vercel.ProjectEnvironmentVariables`\"\u003e`vercel.ProjectEnvironmentVariables`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`vercel.ProjectEnvironmentVariable`\" pulumi-lang-dotnet=\"`vercel.ProjectEnvironmentVariable`\" pulumi-lang-go=\"`ProjectEnvironmentVariable`\" pulumi-lang-python=\"`ProjectEnvironmentVariable`\" pulumi-lang-yaml=\"`vercel.ProjectEnvironmentVariable`\" pulumi-lang-java=\"`vercel.ProjectEnvironmentVariable`\"\u003e`vercel.ProjectEnvironmentVariable`\u003c/span\u003e resources. Doing so will cause a conflict of settings and will overwrite Environment Variables.\n\n\u003e **Note:** Starting in provider version `4.8.0`, environment variables require an explicit \u003cspan pulumi-lang-nodejs=\"`sensitive`\" pulumi-lang-dotnet=\"`Sensitive`\" pulumi-lang-go=\"`sensitive`\" pulumi-lang-python=\"`sensitive`\" pulumi-lang-yaml=\"`sensitive`\" pulumi-lang-java=\"`sensitive`\"\u003e`sensitive`\u003c/span\u003e value. Secrets (`sensitive = true`) are supported in all target environments, including Development. Team environment variable policies are enforced by the Vercel API at apply time.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\n// A project that is connected to a git repository.\n// Deployments will be created automatically\n// on every branch push and merges onto the Production Branch.\nconst withGit = new vercel.Project(\"with_git\", {\n    name: \"example-project-with-git\",\n    framework: \"nextjs\",\n    gitRepository: {\n        type: \"github\",\n        repo: \"vercel/some-repo\",\n    },\n});\n// A project that is not connected to a git repository.\n// Deployments will need to be created manually through\n// terraform, or via the vercel CLI.\nconst example = new vercel.Project(\"example\", {\n    name: \"example-project\",\n    framework: \"nextjs\",\n    protectedSourcemaps: true,\n    buildMachineType: \"basic\",\n});\nconst githubActionsTrustedSource = {\n    issuer: \"https://token.actions.githubusercontent.com\",\n    label: \"GitHub Actions\",\n    to: {\n        slugs: [\"preview\"],\n    },\n    claims: {\n        aud: [\"example-audience\"],\n        sub: [\"repo:vercel/some-repo:ref:refs/heads/main\"],\n    },\n};\n// A project that allows trusted sources to bypass Deployment Protection.\nconst withTrustedSources = new vercel.Project(\"with_trusted_sources\", {\n    name: \"example-project-with-trusted-sources\",\n    framework: \"nextjs\",\n    trustedSources: {\n        projects: [{\n            projectId: withGit.id,\n            label: \"Source project\",\n            customAllow: [{\n                from: {\n                    slugs: [\"production\"],\n                },\n                to: {\n                    slugs: [\n                        \"preview\",\n                        \"production\",\n                    ],\n                },\n            }],\n        }],\n        externalSources: [githubActionsTrustedSource],\n    },\n});\n```\n```python\nimport pulumi\nimport pulumiverse_vercel as vercel\n\n# A project that is connected to a git repository.\n# Deployments will be created automatically\n# on every branch push and merges onto the Production Branch.\nwith_git = vercel.Project(\"with_git\",\n    name=\"example-project-with-git\",\n    framework=\"nextjs\",\n    git_repository={\n        \"type\": \"github\",\n        \"repo\": \"vercel/some-repo\",\n    })\n# A project that is not connected to a git repository.\n# Deployments will need to be created manually through\n# terraform, or via the vercel CLI.\nexample = vercel.Project(\"example\",\n    name=\"example-project\",\n    framework=\"nextjs\",\n    protected_sourcemaps=True,\n    build_machine_type=\"basic\")\ngithub_actions_trusted_source = {\n    \"issuer\": \"https://token.actions.githubusercontent.com\",\n    \"label\": \"GitHub Actions\",\n    \"to\": {\n        \"slugs\": [\"preview\"],\n    },\n    \"claims\": {\n        \"aud\": [\"example-audience\"],\n        \"sub\": [\"repo:vercel/some-repo:ref:refs/heads/main\"],\n    },\n}\n# A project that allows trusted sources to bypass Deployment Protection.\nwith_trusted_sources = vercel.Project(\"with_trusted_sources\",\n    name=\"example-project-with-trusted-sources\",\n    framework=\"nextjs\",\n    trusted_sources={\n        \"projects\": [{\n            \"project_id\": with_git.id,\n            \"label\": \"Source project\",\n            \"custom_allow\": [{\n                \"from\": {\n                    \"slugs\": [\"production\"],\n                },\n                \"to\": {\n                    \"slugs\": [\n                        \"preview\",\n                        \"production\",\n                    ],\n                },\n            }],\n        }],\n        \"external_sources\": [github_actions_trusted_source],\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // A project that is connected to a git repository.\n    // Deployments will be created automatically\n    // on every branch push and merges onto the Production Branch.\n    var withGit = new Vercel.Project(\"with_git\", new()\n    {\n        Name = \"example-project-with-git\",\n        Framework = \"nextjs\",\n        GitRepository = new Vercel.Inputs.ProjectGitRepositoryArgs\n        {\n            Type = \"github\",\n            Repo = \"vercel/some-repo\",\n        },\n    });\n\n    // A project that is not connected to a git repository.\n    // Deployments will need to be created manually through\n    // terraform, or via the vercel CLI.\n    var example = new Vercel.Project(\"example\", new()\n    {\n        Name = \"example-project\",\n        Framework = \"nextjs\",\n        ProtectedSourcemaps = true,\n        BuildMachineType = \"basic\",\n    });\n\n    var githubActionsTrustedSource = \n    {\n        { \"issuer\", \"https://token.actions.githubusercontent.com\" },\n        { \"label\", \"GitHub Actions\" },\n        { \"to\", \n        {\n            { \"slugs\", new[]\n            {\n                \"preview\",\n            } },\n        } },\n        { \"claims\", \n        {\n            { \"aud\", new[]\n            {\n                \"example-audience\",\n            } },\n            { \"sub\", new[]\n            {\n                \"repo:vercel/some-repo:ref:refs/heads/main\",\n            } },\n        } },\n    };\n\n    // A project that allows trusted sources to bypass Deployment Protection.\n    var withTrustedSources = new Vercel.Project(\"with_trusted_sources\", new()\n    {\n        Name = \"example-project-with-trusted-sources\",\n        Framework = \"nextjs\",\n        TrustedSources = new Vercel.Inputs.ProjectTrustedSourcesArgs\n        {\n            Projects = new[]\n            {\n                new Vercel.Inputs.ProjectTrustedSourcesProjectArgs\n                {\n                    ProjectId = withGit.Id,\n                    Label = \"Source project\",\n                    CustomAllow = new[]\n                    {\n                        \n                        {\n                            { \"from\", \n                            {\n                                { \"slugs\", new[]\n                                {\n                                    \"production\",\n                                } },\n                            } },\n                            { \"to\", \n                            {\n                                { \"slugs\", new[]\n                                {\n                                    \"preview\",\n                                    \"production\",\n                                } },\n                            } },\n                        },\n                    },\n                },\n            },\n            ExternalSources = new[]\n            {\n                githubActionsTrustedSource,\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// A project that is connected to a git repository.\n\t\t// Deployments will be created automatically\n\t\t// on every branch push and merges onto the Production Branch.\n\t\twithGit, err := vercel.NewProject(ctx, \"with_git\", \u0026vercel.ProjectArgs{\n\t\t\tName:      pulumi.String(\"example-project-with-git\"),\n\t\t\tFramework: pulumi.String(\"nextjs\"),\n\t\t\tGitRepository: \u0026vercel.ProjectGitRepositoryArgs{\n\t\t\t\tType: pulumi.String(\"github\"),\n\t\t\t\tRepo: pulumi.String(\"vercel/some-repo\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// A project that is not connected to a git repository.\n\t\t// Deployments will need to be created manually through\n\t\t// terraform, or via the vercel CLI.\n\t\t_, err = vercel.NewProject(ctx, \"example\", \u0026vercel.ProjectArgs{\n\t\t\tName:                pulumi.String(\"example-project\"),\n\t\t\tFramework:           pulumi.String(\"nextjs\"),\n\t\t\tProtectedSourcemaps: pulumi.Bool(true),\n\t\t\tBuildMachineType:    pulumi.String(\"basic\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tgithubActionsTrustedSource := map[string]interface{}{\n\t\t\t\"issuer\": \"https://token.actions.githubusercontent.com\",\n\t\t\t\"label\":  \"GitHub Actions\",\n\t\t\t\"to\": map[string]interface{}{\n\t\t\t\t\"slugs\": []string{\n\t\t\t\t\t\"preview\",\n\t\t\t\t},\n\t\t\t},\n\t\t\t\"claims\": map[string]interface{}{\n\t\t\t\t\"aud\": []string{\n\t\t\t\t\t\"example-audience\",\n\t\t\t\t},\n\t\t\t\t\"sub\": []string{\n\t\t\t\t\t\"repo:vercel/some-repo:ref:refs/heads/main\",\n\t\t\t\t},\n\t\t\t},\n\t\t}\n\t\t// A project that allows trusted sources to bypass Deployment Protection.\n\t\t_, err = vercel.NewProject(ctx, \"with_trusted_sources\", \u0026vercel.ProjectArgs{\n\t\t\tName:      pulumi.String(\"example-project-with-trusted-sources\"),\n\t\t\tFramework: pulumi.String(\"nextjs\"),\n\t\t\tTrustedSources: \u0026vercel.ProjectTrustedSourcesTypeArgs{\n\t\t\t\tProjects: vercel.ProjectTrustedSourcesProjectArray{\n\t\t\t\t\t\u0026vercel.ProjectTrustedSourcesProjectArgs{\n\t\t\t\t\t\tProjectId: withGit.ID(),\n\t\t\t\t\t\tLabel:     pulumi.String(\"Source project\"),\n\t\t\t\t\t\tCustomAllow: []map[string]interface{}{\n\t\t\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\t\t\"from\": map[string]interface{}{\n\t\t\t\t\t\t\t\t\t\"slugs\": []string{\n\t\t\t\t\t\t\t\t\t\t\"production\",\n\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t\"to\": map[string]interface{}{\n\t\t\t\t\t\t\t\t\t\"slugs\": []string{\n\t\t\t\t\t\t\t\t\t\t\"preview\",\n\t\t\t\t\t\t\t\t\t\t\"production\",\n\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tExternalSources: vercel.ProjectTrustedSourcesExternalSourceArray{\n\t\t\t\t\tpulumi.Map(githubActionsTrustedSource),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumiverse.vercel.Project;\nimport com.pulumiverse.vercel.ProjectArgs;\nimport com.pulumi.vercel.inputs.ProjectGitRepositoryArgs;\nimport com.pulumi.vercel.inputs.ProjectTrustedSourcesArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // A project that is connected to a git repository.\n        // Deployments will be created automatically\n        // on every branch push and merges onto the Production Branch.\n        var withGit = new Project(\"withGit\", ProjectArgs.builder()\n            .name(\"example-project-with-git\")\n            .framework(\"nextjs\")\n            .gitRepository(ProjectGitRepositoryArgs.builder()\n                .type(\"github\")\n                .repo(\"vercel/some-repo\")\n                .build())\n            .build());\n\n        // A project that is not connected to a git repository.\n        // Deployments will need to be created manually through\n        // terraform, or via the vercel CLI.\n        var example = new Project(\"example\", ProjectArgs.builder()\n            .name(\"example-project\")\n            .framework(\"nextjs\")\n            .protectedSourcemaps(true)\n            .buildMachineType(\"basic\")\n            .build());\n\n        final var githubActionsTrustedSource = Map.ofEntries(\n            Map.entry(\"issuer\", \"https://token.actions.githubusercontent.com\"),\n            Map.entry(\"label\", \"GitHub Actions\"),\n            Map.entry(\"to\", Map.of(\"slugs\", \"preview\")),\n            Map.entry(\"claims\", Map.ofEntries(\n                Map.entry(\"aud\", \"example-audience\"),\n                Map.entry(\"sub\", \"repo:vercel/some-repo:ref:refs/heads/main\")\n            ))\n        );\n\n        // A project that allows trusted sources to bypass Deployment Protection.\n        var withTrustedSources = new Project(\"withTrustedSources\", ProjectArgs.builder()\n            .name(\"example-project-with-trusted-sources\")\n            .framework(\"nextjs\")\n            .trustedSources(ProjectTrustedSourcesArgs.builder()\n                .projects(ProjectTrustedSourcesProjectArgs.builder()\n                    .projectId(withGit.id())\n                    .label(\"Source project\")\n                    .customAllow(List.of(Map.ofEntries(\n                        Map.entry(\"from\", Map.of(\"slugs\", List.of(\"production\"))),\n                        Map.entry(\"to\", Map.of(\"slugs\", List.of(                        \n                            \"preview\",\n                            \"production\")))\n                    )))\n                    .build())\n                .externalSources(githubActionsTrustedSource)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # A project that is connected to a git repository.\n  # Deployments will be created automatically\n  # on every branch push and merges onto the Production Branch.\n  withGit:\n    type: vercel:Project\n    name: with_git\n    properties:\n      name: example-project-with-git\n      framework: nextjs\n      gitRepository:\n        type: github\n        repo: vercel/some-repo\n  # A project that is not connected to a git repository.\n  # Deployments will need to be created manually through\n  # terraform, or via the vercel CLI.\n  example:\n    type: vercel:Project\n    properties:\n      name: example-project\n      framework: nextjs\n      protectedSourcemaps: true # Paid teams must be eligible for Basic build machine routing.\n      buildMachineType: basic\n  # A project that allows trusted sources to bypass Deployment Protection.\n  withTrustedSources:\n    type: vercel:Project\n    name: with_trusted_sources\n    properties:\n      name: example-project-with-trusted-sources\n      framework: nextjs\n      trustedSources:\n        projects:\n          - projectId: ${withGit.id}\n            label: Source project\n            customAllow:\n              - from:\n                  slugs:\n                    - production\n                to:\n                  slugs:\n                    - preview\n                    - production\n        externalSources:\n          - ${githubActionsTrustedSource}\nvariables:\n  githubActionsTrustedSource:\n    issuer: https://token.actions.githubusercontent.com\n    label: GitHub Actions\n    to:\n      slugs:\n        - preview\n    claims:\n      aud:\n        - example-audience\n      sub:\n        - repo:vercel/some-repo:ref:refs/heads/main\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n### Identity Schema\n\n#### Required\n\n- \u003cspan pulumi-lang-nodejs=\"`projectId`\" pulumi-lang-dotnet=\"`ProjectId`\" pulumi-lang-go=\"`projectId`\" pulumi-lang-python=\"`project_id`\" pulumi-lang-yaml=\"`projectId`\" pulumi-lang-java=\"`projectId`\"\u003e`project_id`\u003c/span\u003e (String) The stable project ID.\n\n#### Optional\n\n- \u003cspan pulumi-lang-nodejs=\"`teamId`\" pulumi-lang-dotnet=\"`TeamId`\" pulumi-lang-go=\"`teamId`\" pulumi-lang-python=\"`team_id`\" pulumi-lang-yaml=\"`teamId`\" pulumi-lang-java=\"`teamId`\"\u003e`team_id`\u003c/span\u003e (String) The owning team ID. Omit to use the provider's default team or personal account.\n\nThe `pulumi import` command can be used, for example:\n\nIf importing into a personal account, or with a team configured on\nthe provider, simply use the project ID.\n-\u003cspan pulumi-lang-nodejs=\" projectId \" pulumi-lang-dotnet=\" ProjectId \" pulumi-lang-go=\" projectId \" pulumi-lang-python=\" project_id \" pulumi-lang-yaml=\" projectId \" pulumi-lang-java=\" projectId \"\u003e project_id \u003c/span\u003ecan be found in the project \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\"\u003e`settings`\u003c/span\u003e tab in the Vercel UI.\n\n```sh\n$ pulumi import vercel:index/project:Project example prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\nAlternatively, you can import via the\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003eand project_id.\n-\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003ecan be found in the team \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\"\u003e`settings`\u003c/span\u003e tab in the Vercel UI.\n-\u003cspan pulumi-lang-nodejs=\" projectId \" pulumi-lang-dotnet=\" ProjectId \" pulumi-lang-go=\" projectId \" pulumi-lang-python=\" project_id \" pulumi-lang-yaml=\" projectId \" pulumi-lang-java=\" projectId \"\u003e project_id \u003c/span\u003ecan be found in the project \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\"\u003e`settings`\u003c/span\u003e tab in the Vercel UI.\n\n```sh\n$ pulumi import vercel:index/project:Project example team_xxxxxxxxxxxxxxxxxxxxxxxx/prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\n",
+            "description": "Provides a Project resource.\n\nA Project groups deployments and custom domains. To deploy on Vercel, you need to create a Project.\n\nFor more detailed information, please see the [Vercel documentation](https://vercel.com/docs/concepts/projects/overview).\n\nTo bring an existing project or its protection settings under Terraform management, see Adopt existing Vercel projects.\n\n\u003e The inline \u003cspan pulumi-lang-nodejs=\"`environment`\" pulumi-lang-dotnet=\"`Environment`\" pulumi-lang-go=\"`environment`\" pulumi-lang-python=\"`environment`\" pulumi-lang-yaml=\"`environment`\" pulumi-lang-java=\"`environment`\"\u003e`environment`\u003c/span\u003e field is deprecated and retained for backwards compatibility. Use\u003cspan pulumi-lang-nodejs=\" vercel.ProjectEnvironmentVariables \" pulumi-lang-dotnet=\" vercel.ProjectEnvironmentVariables \" pulumi-lang-go=\" ProjectEnvironmentVariables \" pulumi-lang-python=\" ProjectEnvironmentVariables \" pulumi-lang-yaml=\" vercel.ProjectEnvironmentVariables \" pulumi-lang-java=\" vercel.ProjectEnvironmentVariables \"\u003e vercel.ProjectEnvironmentVariables \u003c/span\u003eto manage multiple Environment Variables or\u003cspan pulumi-lang-nodejs=\" vercel.ProjectEnvironmentVariable \" pulumi-lang-dotnet=\" vercel.ProjectEnvironmentVariable \" pulumi-lang-go=\" ProjectEnvironmentVariable \" pulumi-lang-python=\" ProjectEnvironmentVariable \" pulumi-lang-yaml=\" vercel.ProjectEnvironmentVariable \" pulumi-lang-java=\" vercel.ProjectEnvironmentVariable \"\u003e vercel.ProjectEnvironmentVariable \u003c/span\u003eto manage a single Environment Variable instead.\nAt this time you cannot use a Vercel Project resource with in-line \u003cspan pulumi-lang-nodejs=\"`environment`\" pulumi-lang-dotnet=\"`Environment`\" pulumi-lang-go=\"`environment`\" pulumi-lang-python=\"`environment`\" pulumi-lang-yaml=\"`environment`\" pulumi-lang-java=\"`environment`\"\u003e`environment`\u003c/span\u003e in conjunction with any \u003cspan pulumi-lang-nodejs=\"`vercel.ProjectEnvironmentVariables`\" pulumi-lang-dotnet=\"`vercel.ProjectEnvironmentVariables`\" pulumi-lang-go=\"`ProjectEnvironmentVariables`\" pulumi-lang-python=\"`ProjectEnvironmentVariables`\" pulumi-lang-yaml=\"`vercel.ProjectEnvironmentVariables`\" pulumi-lang-java=\"`vercel.ProjectEnvironmentVariables`\"\u003e`vercel.ProjectEnvironmentVariables`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`vercel.ProjectEnvironmentVariable`\" pulumi-lang-dotnet=\"`vercel.ProjectEnvironmentVariable`\" pulumi-lang-go=\"`ProjectEnvironmentVariable`\" pulumi-lang-python=\"`ProjectEnvironmentVariable`\" pulumi-lang-yaml=\"`vercel.ProjectEnvironmentVariable`\" pulumi-lang-java=\"`vercel.ProjectEnvironmentVariable`\"\u003e`vercel.ProjectEnvironmentVariable`\u003c/span\u003e resources. Doing so will cause a conflict of settings and will overwrite Environment Variables.\n\n\u003e **Note:** Starting in provider version `4.8.0`, environment variables require an explicit \u003cspan pulumi-lang-nodejs=\"`sensitive`\" pulumi-lang-dotnet=\"`Sensitive`\" pulumi-lang-go=\"`sensitive`\" pulumi-lang-python=\"`sensitive`\" pulumi-lang-yaml=\"`sensitive`\" pulumi-lang-java=\"`sensitive`\"\u003e`sensitive`\u003c/span\u003e value. Secrets (`sensitive = true`) are supported in all target environments, including Development. Team environment variable policies are enforced by the Vercel API at apply time.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\n// A project that is connected to a git repository.\n// Deployments will be created automatically\n// on every branch push and merges onto the Production Branch.\nconst withGit = new vercel.Project(\"with_git\", {\n    name: \"example-project-with-git\",\n    framework: \"nextjs\",\n    gitRepository: {\n        type: \"github\",\n        repo: \"vercel/some-repo\",\n    },\n});\n// Connect the Cursor Origin workspace to your Vercel team before applying.\nconst withCursorOrigin = new vercel.Project(\"with_cursor_origin\", {\n    name: \"example-project-with-origin\",\n    framework: \"nextjs\",\n    gitRepository: {\n        type: \"cursor-origin\",\n        repo: \"my-workspace/my-repository\",\n    },\n});\n// A project that is not connected to a git repository.\n// Deployments will need to be created manually through\n// terraform, or via the vercel CLI.\nconst example = new vercel.Project(\"example\", {\n    name: \"example-project\",\n    framework: \"nextjs\",\n    protectedSourcemaps: true,\n    buildMachineType: \"basic\",\n});\nconst githubActionsTrustedSource = {\n    issuer: \"https://token.actions.githubusercontent.com\",\n    label: \"GitHub Actions\",\n    to: {\n        slugs: [\"preview\"],\n    },\n    claims: {\n        aud: [\"example-audience\"],\n        sub: [\"repo:vercel/some-repo:ref:refs/heads/main\"],\n    },\n};\n// A project that allows trusted sources to bypass Deployment Protection.\nconst withTrustedSources = new vercel.Project(\"with_trusted_sources\", {\n    name: \"example-project-with-trusted-sources\",\n    framework: \"nextjs\",\n    trustedSources: {\n        projects: [{\n            projectId: withGit.id,\n            label: \"Source project\",\n            customAllow: [{\n                from: {\n                    slugs: [\"production\"],\n                },\n                to: {\n                    slugs: [\n                        \"preview\",\n                        \"production\",\n                    ],\n                },\n            }],\n        }],\n        externalSources: [githubActionsTrustedSource],\n    },\n});\n```\n```python\nimport pulumi\nimport pulumiverse_vercel as vercel\n\n# A project that is connected to a git repository.\n# Deployments will be created automatically\n# on every branch push and merges onto the Production Branch.\nwith_git = vercel.Project(\"with_git\",\n    name=\"example-project-with-git\",\n    framework=\"nextjs\",\n    git_repository={\n        \"type\": \"github\",\n        \"repo\": \"vercel/some-repo\",\n    })\n# Connect the Cursor Origin workspace to your Vercel team before applying.\nwith_cursor_origin = vercel.Project(\"with_cursor_origin\",\n    name=\"example-project-with-origin\",\n    framework=\"nextjs\",\n    git_repository={\n        \"type\": \"cursor-origin\",\n        \"repo\": \"my-workspace/my-repository\",\n    })\n# A project that is not connected to a git repository.\n# Deployments will need to be created manually through\n# terraform, or via the vercel CLI.\nexample = vercel.Project(\"example\",\n    name=\"example-project\",\n    framework=\"nextjs\",\n    protected_sourcemaps=True,\n    build_machine_type=\"basic\")\ngithub_actions_trusted_source = {\n    \"issuer\": \"https://token.actions.githubusercontent.com\",\n    \"label\": \"GitHub Actions\",\n    \"to\": {\n        \"slugs\": [\"preview\"],\n    },\n    \"claims\": {\n        \"aud\": [\"example-audience\"],\n        \"sub\": [\"repo:vercel/some-repo:ref:refs/heads/main\"],\n    },\n}\n# A project that allows trusted sources to bypass Deployment Protection.\nwith_trusted_sources = vercel.Project(\"with_trusted_sources\",\n    name=\"example-project-with-trusted-sources\",\n    framework=\"nextjs\",\n    trusted_sources={\n        \"projects\": [{\n            \"project_id\": with_git.id,\n            \"label\": \"Source project\",\n            \"custom_allow\": [{\n                \"from\": {\n                    \"slugs\": [\"production\"],\n                },\n                \"to\": {\n                    \"slugs\": [\n                        \"preview\",\n                        \"production\",\n                    ],\n                },\n            }],\n        }],\n        \"external_sources\": [github_actions_trusted_source],\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // A project that is connected to a git repository.\n    // Deployments will be created automatically\n    // on every branch push and merges onto the Production Branch.\n    var withGit = new Vercel.Project(\"with_git\", new()\n    {\n        Name = \"example-project-with-git\",\n        Framework = \"nextjs\",\n        GitRepository = new Vercel.Inputs.ProjectGitRepositoryArgs\n        {\n            Type = \"github\",\n            Repo = \"vercel/some-repo\",\n        },\n    });\n\n    // Connect the Cursor Origin workspace to your Vercel team before applying.\n    var withCursorOrigin = new Vercel.Project(\"with_cursor_origin\", new()\n    {\n        Name = \"example-project-with-origin\",\n        Framework = \"nextjs\",\n        GitRepository = new Vercel.Inputs.ProjectGitRepositoryArgs\n        {\n            Type = \"cursor-origin\",\n            Repo = \"my-workspace/my-repository\",\n        },\n    });\n\n    // A project that is not connected to a git repository.\n    // Deployments will need to be created manually through\n    // terraform, or via the vercel CLI.\n    var example = new Vercel.Project(\"example\", new()\n    {\n        Name = \"example-project\",\n        Framework = \"nextjs\",\n        ProtectedSourcemaps = true,\n        BuildMachineType = \"basic\",\n    });\n\n    var githubActionsTrustedSource = \n    {\n        { \"issuer\", \"https://token.actions.githubusercontent.com\" },\n        { \"label\", \"GitHub Actions\" },\n        { \"to\", \n        {\n            { \"slugs\", new[]\n            {\n                \"preview\",\n            } },\n        } },\n        { \"claims\", \n        {\n            { \"aud\", new[]\n            {\n                \"example-audience\",\n            } },\n            { \"sub\", new[]\n            {\n                \"repo:vercel/some-repo:ref:refs/heads/main\",\n            } },\n        } },\n    };\n\n    // A project that allows trusted sources to bypass Deployment Protection.\n    var withTrustedSources = new Vercel.Project(\"with_trusted_sources\", new()\n    {\n        Name = \"example-project-with-trusted-sources\",\n        Framework = \"nextjs\",\n        TrustedSources = new Vercel.Inputs.ProjectTrustedSourcesArgs\n        {\n            Projects = new[]\n            {\n                new Vercel.Inputs.ProjectTrustedSourcesProjectArgs\n                {\n                    ProjectId = withGit.Id,\n                    Label = \"Source project\",\n                    CustomAllow = new[]\n                    {\n                        \n                        {\n                            { \"from\", \n                            {\n                                { \"slugs\", new[]\n                                {\n                                    \"production\",\n                                } },\n                            } },\n                            { \"to\", \n                            {\n                                { \"slugs\", new[]\n                                {\n                                    \"preview\",\n                                    \"production\",\n                                } },\n                            } },\n                        },\n                    },\n                },\n            },\n            ExternalSources = new[]\n            {\n                githubActionsTrustedSource,\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// A project that is connected to a git repository.\n\t\t// Deployments will be created automatically\n\t\t// on every branch push and merges onto the Production Branch.\n\t\twithGit, err := vercel.NewProject(ctx, \"with_git\", \u0026vercel.ProjectArgs{\n\t\t\tName:      pulumi.String(\"example-project-with-git\"),\n\t\t\tFramework: pulumi.String(\"nextjs\"),\n\t\t\tGitRepository: \u0026vercel.ProjectGitRepositoryArgs{\n\t\t\t\tType: pulumi.String(\"github\"),\n\t\t\t\tRepo: pulumi.String(\"vercel/some-repo\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Connect the Cursor Origin workspace to your Vercel team before applying.\n\t\t_, err = vercel.NewProject(ctx, \"with_cursor_origin\", \u0026vercel.ProjectArgs{\n\t\t\tName:      pulumi.String(\"example-project-with-origin\"),\n\t\t\tFramework: pulumi.String(\"nextjs\"),\n\t\t\tGitRepository: \u0026vercel.ProjectGitRepositoryArgs{\n\t\t\t\tType: pulumi.String(\"cursor-origin\"),\n\t\t\t\tRepo: pulumi.String(\"my-workspace/my-repository\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// A project that is not connected to a git repository.\n\t\t// Deployments will need to be created manually through\n\t\t// terraform, or via the vercel CLI.\n\t\t_, err = vercel.NewProject(ctx, \"example\", \u0026vercel.ProjectArgs{\n\t\t\tName:                pulumi.String(\"example-project\"),\n\t\t\tFramework:           pulumi.String(\"nextjs\"),\n\t\t\tProtectedSourcemaps: pulumi.Bool(true),\n\t\t\tBuildMachineType:    pulumi.String(\"basic\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tgithubActionsTrustedSource := map[string]interface{}{\n\t\t\t\"issuer\": \"https://token.actions.githubusercontent.com\",\n\t\t\t\"label\":  \"GitHub Actions\",\n\t\t\t\"to\": map[string]interface{}{\n\t\t\t\t\"slugs\": []string{\n\t\t\t\t\t\"preview\",\n\t\t\t\t},\n\t\t\t},\n\t\t\t\"claims\": map[string]interface{}{\n\t\t\t\t\"aud\": []string{\n\t\t\t\t\t\"example-audience\",\n\t\t\t\t},\n\t\t\t\t\"sub\": []string{\n\t\t\t\t\t\"repo:vercel/some-repo:ref:refs/heads/main\",\n\t\t\t\t},\n\t\t\t},\n\t\t}\n\t\t// A project that allows trusted sources to bypass Deployment Protection.\n\t\t_, err = vercel.NewProject(ctx, \"with_trusted_sources\", \u0026vercel.ProjectArgs{\n\t\t\tName:      pulumi.String(\"example-project-with-trusted-sources\"),\n\t\t\tFramework: pulumi.String(\"nextjs\"),\n\t\t\tTrustedSources: \u0026vercel.ProjectTrustedSourcesTypeArgs{\n\t\t\t\tProjects: vercel.ProjectTrustedSourcesProjectArray{\n\t\t\t\t\t\u0026vercel.ProjectTrustedSourcesProjectArgs{\n\t\t\t\t\t\tProjectId: withGit.ID(),\n\t\t\t\t\t\tLabel:     pulumi.String(\"Source project\"),\n\t\t\t\t\t\tCustomAllow: []map[string]interface{}{\n\t\t\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\t\t\"from\": map[string]interface{}{\n\t\t\t\t\t\t\t\t\t\"slugs\": []string{\n\t\t\t\t\t\t\t\t\t\t\"production\",\n\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t\"to\": map[string]interface{}{\n\t\t\t\t\t\t\t\t\t\"slugs\": []string{\n\t\t\t\t\t\t\t\t\t\t\"preview\",\n\t\t\t\t\t\t\t\t\t\t\"production\",\n\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tExternalSources: vercel.ProjectTrustedSourcesExternalSourceArray{\n\t\t\t\t\tpulumi.Map(githubActionsTrustedSource),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumiverse.vercel.Project;\nimport com.pulumiverse.vercel.ProjectArgs;\nimport com.pulumi.vercel.inputs.ProjectGitRepositoryArgs;\nimport com.pulumi.vercel.inputs.ProjectTrustedSourcesArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // A project that is connected to a git repository.\n        // Deployments will be created automatically\n        // on every branch push and merges onto the Production Branch.\n        var withGit = new Project(\"withGit\", ProjectArgs.builder()\n            .name(\"example-project-with-git\")\n            .framework(\"nextjs\")\n            .gitRepository(ProjectGitRepositoryArgs.builder()\n                .type(\"github\")\n                .repo(\"vercel/some-repo\")\n                .build())\n            .build());\n\n        // Connect the Cursor Origin workspace to your Vercel team before applying.\n        var withCursorOrigin = new Project(\"withCursorOrigin\", ProjectArgs.builder()\n            .name(\"example-project-with-origin\")\n            .framework(\"nextjs\")\n            .gitRepository(ProjectGitRepositoryArgs.builder()\n                .type(\"cursor-origin\")\n                .repo(\"my-workspace/my-repository\")\n                .build())\n            .build());\n\n        // A project that is not connected to a git repository.\n        // Deployments will need to be created manually through\n        // terraform, or via the vercel CLI.\n        var example = new Project(\"example\", ProjectArgs.builder()\n            .name(\"example-project\")\n            .framework(\"nextjs\")\n            .protectedSourcemaps(true)\n            .buildMachineType(\"basic\")\n            .build());\n\n        final var githubActionsTrustedSource = Map.ofEntries(\n            Map.entry(\"issuer\", \"https://token.actions.githubusercontent.com\"),\n            Map.entry(\"label\", \"GitHub Actions\"),\n            Map.entry(\"to\", Map.of(\"slugs\", \"preview\")),\n            Map.entry(\"claims\", Map.ofEntries(\n                Map.entry(\"aud\", \"example-audience\"),\n                Map.entry(\"sub\", \"repo:vercel/some-repo:ref:refs/heads/main\")\n            ))\n        );\n\n        // A project that allows trusted sources to bypass Deployment Protection.\n        var withTrustedSources = new Project(\"withTrustedSources\", ProjectArgs.builder()\n            .name(\"example-project-with-trusted-sources\")\n            .framework(\"nextjs\")\n            .trustedSources(ProjectTrustedSourcesArgs.builder()\n                .projects(ProjectTrustedSourcesProjectArgs.builder()\n                    .projectId(withGit.id())\n                    .label(\"Source project\")\n                    .customAllow(List.of(Map.ofEntries(\n                        Map.entry(\"from\", Map.of(\"slugs\", List.of(\"production\"))),\n                        Map.entry(\"to\", Map.of(\"slugs\", List.of(                        \n                            \"preview\",\n                            \"production\")))\n                    )))\n                    .build())\n                .externalSources(githubActionsTrustedSource)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # A project that is connected to a git repository.\n  # Deployments will be created automatically\n  # on every branch push and merges onto the Production Branch.\n  withGit:\n    type: vercel:Project\n    name: with_git\n    properties:\n      name: example-project-with-git\n      framework: nextjs\n      gitRepository:\n        type: github\n        repo: vercel/some-repo\n  # Connect the Cursor Origin workspace to your Vercel team before applying.\n  withCursorOrigin:\n    type: vercel:Project\n    name: with_cursor_origin\n    properties:\n      name: example-project-with-origin\n      framework: nextjs\n      gitRepository:\n        type: cursor-origin\n        repo: my-workspace/my-repository\n  # A project that is not connected to a git repository.\n  # Deployments will need to be created manually through\n  # terraform, or via the vercel CLI.\n  example:\n    type: vercel:Project\n    properties:\n      name: example-project\n      framework: nextjs\n      protectedSourcemaps: true # Paid teams must be eligible for Basic build machine routing.\n      buildMachineType: basic\n  # A project that allows trusted sources to bypass Deployment Protection.\n  withTrustedSources:\n    type: vercel:Project\n    name: with_trusted_sources\n    properties:\n      name: example-project-with-trusted-sources\n      framework: nextjs\n      trustedSources:\n        projects:\n          - projectId: ${withGit.id}\n            label: Source project\n            customAllow:\n              - from:\n                  slugs:\n                    - production\n                to:\n                  slugs:\n                    - preview\n                    - production\n        externalSources:\n          - ${githubActionsTrustedSource}\nvariables:\n  githubActionsTrustedSource:\n    issuer: https://token.actions.githubusercontent.com\n    label: GitHub Actions\n    to:\n      slugs:\n        - preview\n    claims:\n      aud:\n        - example-audience\n      sub:\n        - repo:vercel/some-repo:ref:refs/heads/main\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n### Identity Schema\n\n#### Required\n\n- \u003cspan pulumi-lang-nodejs=\"`projectId`\" pulumi-lang-dotnet=\"`ProjectId`\" pulumi-lang-go=\"`projectId`\" pulumi-lang-python=\"`project_id`\" pulumi-lang-yaml=\"`projectId`\" pulumi-lang-java=\"`projectId`\"\u003e`project_id`\u003c/span\u003e (String) The stable project ID.\n\n#### Optional\n\n- \u003cspan pulumi-lang-nodejs=\"`teamId`\" pulumi-lang-dotnet=\"`TeamId`\" pulumi-lang-go=\"`teamId`\" pulumi-lang-python=\"`team_id`\" pulumi-lang-yaml=\"`teamId`\" pulumi-lang-java=\"`teamId`\"\u003e`team_id`\u003c/span\u003e (String) The owning team ID. Omit to use the provider's default team or personal account.\n\nThe `pulumi import` command can be used, for example:\n\nIf importing into a personal account, or with a team configured on\nthe provider, simply use the project ID.\n-\u003cspan pulumi-lang-nodejs=\" projectId \" pulumi-lang-dotnet=\" ProjectId \" pulumi-lang-go=\" projectId \" pulumi-lang-python=\" project_id \" pulumi-lang-yaml=\" projectId \" pulumi-lang-java=\" projectId \"\u003e project_id \u003c/span\u003ecan be found in the project \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\"\u003e`settings`\u003c/span\u003e tab in the Vercel UI.\n\n```sh\n$ pulumi import vercel:index/project:Project example prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\nAlternatively, you can import via the\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003eand project_id.\n-\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003ecan be found in the team \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\"\u003e`settings`\u003c/span\u003e tab in the Vercel UI.\n-\u003cspan pulumi-lang-nodejs=\" projectId \" pulumi-lang-dotnet=\" ProjectId \" pulumi-lang-go=\" projectId \" pulumi-lang-python=\" project_id \" pulumi-lang-yaml=\" projectId \" pulumi-lang-java=\" projectId \"\u003e project_id \u003c/span\u003ecan be found in the project \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\"\u003e`settings`\u003c/span\u003e tab in the Vercel UI.\n\n```sh\n$ pulumi import vercel:index/project:Project example team_xxxxxxxxxxxxxxxxxxxxxxxx/prj_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\n",
             "properties": {
                 "autoAssignCustomDomains": {
                     "type": "boolean",
@@ -10181,7 +10799,7 @@
                 },
                 "gitRepository": {
                     "$ref": "#/types/vercel:index/ProjectGitRepository:ProjectGitRepository",
-                    "description": "The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.\n"
+                    "description": "The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.\n"
                 },
                 "ignoreCommand": {
                     "type": "string",
@@ -10401,7 +11019,7 @@
                 },
                 "gitRepository": {
                     "$ref": "#/types/vercel:index/ProjectGitRepository:ProjectGitRepository",
-                    "description": "The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.\n"
+                    "description": "The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.\n"
                 },
                 "ignoreCommand": {
                     "type": "string",
@@ -10592,7 +11210,7 @@
                     },
                     "gitRepository": {
                         "$ref": "#/types/vercel:index/ProjectGitRepository:ProjectGitRepository",
-                        "description": "The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.\n"
+                        "description": "The Git repository connected to the project. Pushes trigger deployments automatically. Install the corresponding [GitHub](https://vercel.com/docs/concepts/git/vercel-for-github), [GitLab](https://vercel.com/docs/concepts/git/vercel-for-gitlab), or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) integration first. For [Cursor Origin](https://vercel.com/changelog/deploy-cursor-origin-repositories-with-vercel-in-public-beta-1IMeRfumXNxrZcHnz7aRRX), connect the Origin workspace to the Vercel team first and use a Vercel token with permission to link repositories as a user. Existing Origin links stay connected when this attribute was previously absent from state and is still omitted. To manage an existing link, declare it here or import the project with a matching block.\n"
                     },
                     "ignoreCommand": {
                         "type": "string",
@@ -15486,6 +16104,285 @@
                 "type": "object"
             }
         },
+        "vercel:index/getMarketplaceInstallation:getMarketplaceInstallation": {
+            "description": "Looks up a completed installation on your Vercel team. Use this after installing an integration in the Marketplace, including apps that require browser authorization.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst installed = vercel.getMarketplaceInstallation({\n    slug: integrationSlug,\n});\n// Use this for an app set up with access to selected projects.\nconst portal = new vercel.IntegrationProjectAccess(\"portal\", {\n    integrationId: installed.then(installed =\u003e installed.id),\n    projectId: portalVercelProject.id,\n});\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\nimport pulumiverse_vercel as vercel\n\ninstalled = vercel.get_marketplace_installation(slug=integration_slug)\n# Use this for an app set up with access to selected projects.\nportal = vercel.IntegrationProjectAccess(\"portal\",\n    integration_id=installed.id,\n    project_id=portal_vercel_project[\"id\"])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var installed = Vercel.GetMarketplaceInstallation.Invoke(new()\n    {\n        Slug = integrationSlug,\n    });\n\n    // Use this for an app set up with access to selected projects.\n    var portal = new Vercel.IntegrationProjectAccess(\"portal\", new()\n    {\n        IntegrationId = installed.Apply(getMarketplaceInstallationResult =\u003e getMarketplaceInstallationResult.Id),\n        ProjectId = portalVercelProject.Id,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tinstalled, err := vercel.LookupMarketplaceInstallation(ctx, \u0026vercel.LookupMarketplaceInstallationArgs{\n\t\t\tSlug: pulumi.StringRef(integrationSlug),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Use this for an app set up with access to selected projects.\n\t\t_, err = vercel.NewIntegrationProjectAccess(ctx, \"portal\", \u0026vercel.IntegrationProjectAccessArgs{\n\t\t\tIntegrationId: pulumi.String(installed.Id),\n\t\t\tProjectId:     pulumi.Any(portalVercelProject.Id),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetMarketplaceInstallationArgs;\nimport com.pulumiverse.vercel.IntegrationProjectAccess;\nimport com.pulumiverse.vercel.IntegrationProjectAccessArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var installed = VercelFunctions.getMarketplaceInstallation(GetMarketplaceInstallationArgs.builder()\n            .slug(integrationSlug)\n            .build());\n\n        // Use this for an app set up with access to selected projects.\n        var portal = new IntegrationProjectAccess(\"portal\", IntegrationProjectAccessArgs.builder()\n            .integrationId(installed.id())\n            .projectId(portalVercelProject.id())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # Use this for an app set up with access to selected projects.\n  portal:\n    type: vercel:IntegrationProjectAccess\n    properties:\n      integrationId: ${installed.id}\n      projectId: ${portalVercelProject.id}\nvariables:\n  installed:\n    fn::invoke:\n      function: vercel:getMarketplaceInstallation\n      arguments:\n        slug: ${integrationSlug}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getMarketplaceInstallation.\n",
+                "properties": {
+                    "installationId": {
+                        "type": "string",
+                        "description": "The installation ID, starting with icfg_. Specify this or slug.\n"
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "The integration slug. If more than one installation matches, specify\u003cspan pulumi-lang-nodejs=\" installationId \" pulumi-lang-dotnet=\" InstallationId \" pulumi-lang-go=\" installationId \" pulumi-lang-python=\" installation_id \" pulumi-lang-yaml=\" installationId \" pulumi-lang-java=\" installationId \"\u003e installation_id \u003c/span\u003einstead.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The Vercel team ID. Defaults to the team configured on the provider.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getMarketplaceInstallation.\n",
+                "properties": {
+                    "id": {
+                        "description": "The installation ID. Use this with vercel*integration*project_access.\n",
+                        "type": "string"
+                    },
+                    "installationId": {
+                        "description": "The installation ID, starting with icfg_. Specify this or slug.\n",
+                        "type": "string"
+                    },
+                    "installationType": {
+                        "description": "Either marketplace or external.\n",
+                        "type": "string"
+                    },
+                    "integrationId": {
+                        "description": "The Marketplace listing ID.\n",
+                        "type": "string"
+                    },
+                    "projectSelection": {
+                        "description": "Whether the installation has access to all or selected projects.\n",
+                        "type": "string"
+                    },
+                    "slug": {
+                        "description": "The integration slug. If more than one installation matches, specify\u003cspan pulumi-lang-nodejs=\" installationId \" pulumi-lang-dotnet=\" InstallationId \" pulumi-lang-go=\" installationId \" pulumi-lang-python=\" installation_id \" pulumi-lang-yaml=\" installationId \" pulumi-lang-java=\" installationId \"\u003e installation_id \u003c/span\u003einstead.\n",
+                        "type": "string"
+                    },
+                    "teamId": {
+                        "description": "The Vercel team ID. Defaults to the team configured on the provider.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "installationType",
+                    "integrationId",
+                    "projectSelection",
+                    "teamId"
+                ],
+                "type": "object"
+            }
+        },
+        "vercel:index/getMarketplaceIntegration:getMarketplaceIntegration": {
+            "description": "Looks up a Marketplace listing by its slug. This does not install the integration.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst example = vercel.getMarketplaceIntegration({\n    slug: \"neon\",\n});\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\n\nexample = vercel.get_marketplace_integration(slug=\"neon\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Vercel.GetMarketplaceIntegration.Invoke(new()\n    {\n        Slug = \"neon\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := vercel.GetMarketplaceIntegration(ctx, \u0026vercel.GetMarketplaceIntegrationArgs{\n\t\t\tSlug: \"neon\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetMarketplaceIntegrationArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = VercelFunctions.getMarketplaceIntegration(GetMarketplaceIntegrationArgs.builder()\n            .slug(\"neon\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: vercel:getMarketplaceIntegration\n      arguments:\n        slug: neon\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getMarketplaceIntegration.\n",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "description": "The slug shown in the Marketplace listing URL.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The Vercel team ID. Defaults to the team configured on the provider.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "slug"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getMarketplaceIntegration.\n",
+                "properties": {
+                    "external": {
+                        "description": "Whether the listing supports an external account installation.\n",
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "description": "The integration ID.\n",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "The display name.\n",
+                        "type": "string"
+                    },
+                    "native": {
+                        "description": "Whether the listing offers native Marketplace products.\n",
+                        "type": "boolean"
+                    },
+                    "policyUrLs": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "The Marketplace addendum and any partner policy links to review before installation.\n",
+                        "type": "object"
+                    },
+                    "slug": {
+                        "description": "The slug shown in the Marketplace listing URL.\n",
+                        "type": "string"
+                    },
+                    "teamId": {
+                        "description": "The Vercel team ID. Defaults to the team configured on the provider.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "external",
+                    "id",
+                    "name",
+                    "native",
+                    "policyUrLs",
+                    "slug",
+                    "teamId"
+                ],
+                "type": "object"
+            }
+        },
+        "vercel:index/getMarketplaceProduct:getMarketplaceProduct": {
+            "description": "Looks up a product offered by an installed Marketplace integration, including its metadata schema. Provide\u003cspan pulumi-lang-nodejs=\" planMetadataJson \" pulumi-lang-dotnet=\" PlanMetadataJson \" pulumi-lang-go=\" planMetadataJson \" pulumi-lang-python=\" plan_metadata_json \" pulumi-lang-yaml=\" planMetadataJson \" pulumi-lang-java=\" planMetadataJson \"\u003e plan_metadata_json \u003c/span\u003eto look up billing plans for a specific configuration.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst database = vercel.getMarketplaceProduct({\n    installationId: installed.id,\n    product: productSlug,\n});\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\n\ndatabase = vercel.get_marketplace_product(installation_id=installed[\"id\"],\n    product=product_slug)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var database = Vercel.GetMarketplaceProduct.Invoke(new()\n    {\n        InstallationId = installed.Id,\n        Product = productSlug,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := vercel.GetMarketplaceProduct(ctx, \u0026vercel.GetMarketplaceProductArgs{\n\t\t\tInstallationId: installed.Id,\n\t\t\tProduct:        productSlug,\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetMarketplaceProductArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var database = VercelFunctions.getMarketplaceProduct(GetMarketplaceProductArgs.builder()\n            .installationId(installed.id())\n            .product(productSlug)\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  database:\n    fn::invoke:\n      function: vercel:getMarketplaceProduct\n      arguments:\n        installationId: ${installed.id}\n        product: ${productSlug}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getMarketplaceProduct.\n",
+                "properties": {
+                    "installationId": {
+                        "type": "string",
+                        "description": "The ID of the team installation.\n"
+                    },
+                    "planMetadataJson": {
+                        "type": "string",
+                        "description": "The JSON object to send when looking up plans. Pass jsonencode({}) to request plans without metadata.\n"
+                    },
+                    "product": {
+                        "type": "string",
+                        "description": "The product slug or ID.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The Vercel team ID. Defaults to the team configured on the provider.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "installationId",
+                    "product"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getMarketplaceProduct.\n",
+                "properties": {
+                    "billingPlans": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Available billing plans as a map of plan IDs to names. Empty unless plan*metadata*json is set.\n",
+                        "type": "object"
+                    },
+                    "id": {
+                        "description": "The product ID.\n",
+                        "type": "string"
+                    },
+                    "installationId": {
+                        "description": "The ID of the team installation.\n",
+                        "type": "string"
+                    },
+                    "metadataSchemaJson": {
+                        "description": "The product metadata schema as JSON.\n",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "The product name.\n",
+                        "type": "string"
+                    },
+                    "planMetadataJson": {
+                        "description": "The JSON object to send when looking up plans. Pass jsonencode({}) to request plans without metadata.\n",
+                        "type": "string"
+                    },
+                    "product": {
+                        "description": "The product slug or ID.\n",
+                        "type": "string"
+                    },
+                    "slug": {
+                        "description": "The product slug.\n",
+                        "type": "string"
+                    },
+                    "teamId": {
+                        "description": "The Vercel team ID. Defaults to the team configured on the provider.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "billingPlans",
+                    "id",
+                    "installationId",
+                    "metadataSchemaJson",
+                    "name",
+                    "product",
+                    "slug",
+                    "teamId"
+                ],
+                "type": "object"
+            }
+        },
+        "vercel:index/getMarketplaceResource:getMarketplaceResource": {
+            "description": "Looks up an existing Marketplace product resource, such as a database, without managing it or reading its credentials. For an installed app, use\u003cspan pulumi-lang-nodejs=\" vercel.MarketplaceInstallation \" pulumi-lang-dotnet=\" vercel.MarketplaceInstallation \" pulumi-lang-go=\" MarketplaceInstallation \" pulumi-lang-python=\" MarketplaceInstallation \" pulumi-lang-yaml=\" vercel.MarketplaceInstallation \" pulumi-lang-java=\" vercel.MarketplaceInstallation \"\u003e vercel.MarketplaceInstallation \u003c/span\u003einstead.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst database = vercel.getMarketplaceResource({\n    installationId: installed.id,\n    name: \"portal-db\",\n});\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\n\ndatabase = vercel.get_marketplace_resource(installation_id=installed[\"id\"],\n    name=\"portal-db\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var database = Vercel.GetMarketplaceResource.Invoke(new()\n    {\n        InstallationId = installed.Id,\n        Name = \"portal-db\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := vercel.GetMarketplaceResource(ctx, \u0026vercel.GetMarketplaceResourceArgs{\n\t\t\tInstallationId: pulumi.StringRef(installed.Id),\n\t\t\tName:           pulumi.StringRef(\"portal-db\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetMarketplaceResourceArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var database = VercelFunctions.getMarketplaceResource(GetMarketplaceResourceArgs.builder()\n            .installationId(installed.id())\n            .name(\"portal-db\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  database:\n    fn::invoke:\n      function: vercel:getMarketplaceResource\n      arguments:\n        installationId: ${installed.id}\n        name: portal-db\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getMarketplaceResource.\n",
+                "properties": {
+                    "installationId": {
+                        "type": "string",
+                        "description": "The team installation that owns the resource. Required when looking up by name.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The resource name. Set with\u003cspan pulumi-lang-nodejs=\" installationId \" pulumi-lang-dotnet=\" InstallationId \" pulumi-lang-go=\" installationId \" pulumi-lang-python=\" installation_id \" pulumi-lang-yaml=\" installationId \" pulumi-lang-java=\" installationId \"\u003e installation_id \u003c/span\u003eto look up by name, or read it from the resource found by ID.\n"
+                    },
+                    "resourceId": {
+                        "type": "string",
+                        "description": "The ID of the existing product resource. Specify this or name.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The Vercel team ID. Defaults to the team configured on the provider.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getMarketplaceResource.\n",
+                "properties": {
+                    "id": {
+                        "description": "The resource ID. Use it to connect the resource to a project.\n",
+                        "type": "string"
+                    },
+                    "installationId": {
+                        "description": "The team installation that owns the resource. Required when looking up by name.\n",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "The resource name. Set with\u003cspan pulumi-lang-nodejs=\" installationId \" pulumi-lang-dotnet=\" InstallationId \" pulumi-lang-go=\" installationId \" pulumi-lang-python=\" installation_id \" pulumi-lang-yaml=\" installationId \" pulumi-lang-java=\" installationId \"\u003e installation_id \u003c/span\u003eto look up by name, or read it from the resource found by ID.\n",
+                        "type": "string"
+                    },
+                    "productId": {
+                        "description": "The Marketplace product ID.\n",
+                        "type": "string"
+                    },
+                    "productSlug": {
+                        "description": "The Marketplace product slug.\n",
+                        "type": "string"
+                    },
+                    "resourceId": {
+                        "description": "The ID of the existing product resource. Specify this or name.\n",
+                        "type": "string"
+                    },
+                    "teamId": {
+                        "description": "The Vercel team ID. Defaults to the team configured on the provider.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "installationId",
+                    "name",
+                    "productId",
+                    "productSlug",
+                    "teamId"
+                ],
+                "type": "object"
+            }
+        },
         "vercel:index/getMicrofrontendGroup:getMicrofrontendGroup": {
             "description": "Provides information about an existing Microfrontend Group.\n\nA Microfrontend Group is a definition of a microfrontend belonging to a Vercel Team.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst example = vercel.getMicrofrontendGroup({\n    id: \"mfe_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n});\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\n\nexample = vercel.get_microfrontend_group(id=\"mfe_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Vercel.GetMicrofrontendGroup.Invoke(new()\n    {\n        Id = \"mfe_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := vercel.LookupMicrofrontendGroup(ctx, \u0026vercel.LookupMicrofrontendGroupArgs{\n\t\t\tId: \"mfe_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetMicrofrontendGroupArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = VercelFunctions.getMicrofrontendGroup(GetMicrofrontendGroupArgs.builder()\n            .id(\"mfe_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: vercel:getMicrofrontendGroup\n      arguments:\n        id: mfe_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
@@ -15690,6 +16587,81 @@
                 "type": "object"
             }
         },
+        "vercel:index/getPerimeter:getPerimeter": {
+            "description": "Provides information about an existing Perimeter, the network policy and outbound route behind Egress Firewall.\n\n**Private beta:** Egress Firewall is in private beta and may change in backwards-incompatible ways. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to request access.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as std from \"@pulumi/std\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst payments = vercel.getPerimeter({\n    name: \"payments-prod\",\n});\nexport const perimeterId = payments.then(payments =\u003e payments.id);\nexport const functionProjects = payments.then(payments =\u003e .filter(workload =\u003e std.index.contains({\n    input: workload.workloadTypes,\n    element: \"function\",\n}).result).map(workload =\u003e (workload.projectId)));\n```\n```python\nimport pulumi\nimport pulumi_std as std\nimport pulumi_vercel as vercel\n\npayments = vercel.get_perimeter(name=\"payments-prod\")\npulumi.export(\"perimeterId\", payments.id)\npulumi.export(\"functionProjects\", [workload.project_id for workload in payments.authorized_workloads if std.index.contains(input=workload.workload_types,\n    element=\"function\")[\"result\"]])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Std = Pulumi.Std;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var payments = Vercel.GetPerimeter.Invoke(new()\n    {\n        Name = \"payments-prod\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"perimeterId\"] = payments.Apply(getPerimeterResult =\u003e getPerimeterResult.Id),\n        [\"functionProjects\"] = .Where(workload =\u003e Std.Index.Contains.Invoke(new()\n        {\n            Input = workload.WorkloadTypes,\n            Element = \"function\",\n        }).Result).Select(workload =\u003e \n        {\n            return workload.ProjectId;\n        }).ToList(),\n    };\n});\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getPerimeter.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The ID of the Perimeter. Specify exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\"\u003e`id`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\"\u003e`name`\u003c/span\u003e.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The current name of the Perimeter. Specify exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\"\u003e`id`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\"\u003e`name`\u003c/span\u003e.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The ID of the team that owns the Perimeter. Required when configuring a team data source if a default team has not been set in the provider.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getPerimeter.\n",
+                "properties": {
+                    "authorizedWorkloads": {
+                        "description": "The projects whose workloads of the given types can use the Perimeter.\n",
+                        "items": {
+                            "$ref": "#/types/vercel:index/getPerimeterAuthorizedWorkload:getPerimeterAuthorizedWorkload"
+                        },
+                        "type": "array"
+                    },
+                    "defaultRoute": {
+                        "$ref": "#/types/vercel:index/getPerimeterDefaultRoute:getPerimeterDefaultRoute",
+                        "description": "Where allowed traffic leaves Vercel's network when no \u003cspan pulumi-lang-nodejs=\"`route`\" pulumi-lang-dotnet=\"`Route`\" pulumi-lang-go=\"`route`\" pulumi-lang-python=\"`route`\" pulumi-lang-yaml=\"`route`\" pulumi-lang-java=\"`route`\"\u003e`route`\u003c/span\u003e matches.\n"
+                    },
+                    "id": {
+                        "description": "The ID of the Perimeter. Specify exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\"\u003e`id`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\"\u003e`name`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "The current name of the Perimeter. Specify exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\"\u003e`id`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\"\u003e`name`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "policy": {
+                        "$ref": "#/types/vercel:index/getPerimeterPolicy:getPerimeterPolicy",
+                        "description": "Which destinations workloads can reach. All lists empty and \u003cspan pulumi-lang-nodejs=\"`blockAll`\" pulumi-lang-dotnet=\"`BlockAll`\" pulumi-lang-go=\"`blockAll`\" pulumi-lang-python=\"`block_all`\" pulumi-lang-yaml=\"`blockAll`\" pulumi-lang-java=\"`blockAll`\"\u003e`block_all`\u003c/span\u003e false means all public destinations are allowed.\n"
+                    },
+                    "routes": {
+                        "description": "Routes for traffic matching specific domains or CIDR ranges. Routes have no order: CIDR rules are evaluated before domain rules, and within each kind the most specific match wins.\n",
+                        "items": {
+                            "$ref": "#/types/vercel:index/getPerimeterRoute:getPerimeterRoute"
+                        },
+                        "type": "array"
+                    },
+                    "teamId": {
+                        "description": "The ID of the team that owns the Perimeter. Required when configuring a team data source if a default team has not been set in the provider.\n",
+                        "type": "string"
+                    },
+                    "version": {
+                        "description": "The current version of the Perimeter.\n",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "authorizedWorkloads",
+                    "defaultRoute",
+                    "id",
+                    "name",
+                    "policy",
+                    "routes",
+                    "teamId",
+                    "version"
+                ],
+                "type": "object"
+            }
+        },
         "vercel:index/getPrebuiltProject:getPrebuiltProject": {
             "description": "Provides the output of a project built via `vercel build` and provides metadata for use with a \u003cspan pulumi-lang-nodejs=\"`vercel.Deployment`\" pulumi-lang-dotnet=\"`vercel.Deployment`\" pulumi-lang-go=\"`Deployment`\" pulumi-lang-python=\"`Deployment`\" pulumi-lang-yaml=\"`vercel.Deployment`\" pulumi-lang-java=\"`vercel.Deployment`\"\u003e`vercel.Deployment`\u003c/span\u003e\n\nThe [build command](https://vercel.com/docs/cli#commands/build) can be used to build a project locally or in your own CI environment.\nBuild artifacts are placed into the `.vercel/output` directory according to the [Build Output API](https://vercel.com/docs/build-output-api/v3).\n\nThis allows a Vercel Deployment to be created without sharing the Project's source code with Vercel.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\n// In this example, we are assuming that a nextjs UI exists in a `ui` directory \n// and has been prebuilt via `vercel build`. \n// We assume any terraform code exists in a separate `terraform` directory.\n// E.g.\n// ```\n// ui/\n//    .vercel/\n//        output/ \n//            ...\n//    src/\n//        index.js\n//    package.json\n//    ...\n// terraform/\n//    main.tf\n//    ...\n// ```\nconst example = vercel.getProject({\n    name: \"my-awesome-project\",\n});\nconst exampleGetPrebuiltProject = vercel.getPrebuiltProject({\n    path: \"../ui\",\n});\nconst exampleDeployment = new vercel.Deployment(\"example\", {\n    projectId: example.then(example =\u003e example.id),\n    files: exampleGetPrebuiltProject.then(exampleGetPrebuiltProject =\u003e exampleGetPrebuiltProject.output),\n    pathPrefix: exampleGetPrebuiltProject.then(exampleGetPrebuiltProject =\u003e exampleGetPrebuiltProject.path),\n});\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\nimport pulumiverse_vercel as vercel\n\n# In this example, we are assuming that a nextjs UI exists in a `ui` directory \n# and has been prebuilt via `vercel build`. \n# We assume any terraform code exists in a separate `terraform` directory.\n# E.g.\n# ```\n# ui/\n#    .vercel/\n#        output/ \n#            ...\n#    src/\n#        index.js\n#    package.json\n#    ...\n# terraform/\n#    main.tf\n#    ...\n# ```\nexample = vercel.get_project(name=\"my-awesome-project\")\nexample_get_prebuilt_project = vercel.get_prebuilt_project(path=\"../ui\")\nexample_deployment = vercel.Deployment(\"example\",\n    project_id=example.id,\n    files=example_get_prebuilt_project.output,\n    path_prefix=example_get_prebuilt_project.path)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // In this example, we are assuming that a nextjs UI exists in a `ui` directory \n    // and has been prebuilt via `vercel build`. \n    // We assume any terraform code exists in a separate `terraform` directory.\n    // E.g.\n    // ```\n    // ui/\n    //    .vercel/\n    //        output/ \n    //            ...\n    //    src/\n    //        index.js\n    //    package.json\n    //    ...\n    // terraform/\n    //    main.tf\n    //    ...\n    // ```\n    var example = Vercel.GetProject.Invoke(new()\n    {\n        Name = \"my-awesome-project\",\n    });\n\n    var exampleGetPrebuiltProject = Vercel.GetPrebuiltProject.Invoke(new()\n    {\n        Path = \"../ui\",\n    });\n\n    var exampleDeployment = new Vercel.Deployment(\"example\", new()\n    {\n        ProjectId = example.Apply(getProjectResult =\u003e getProjectResult.Id),\n        Files = exampleGetPrebuiltProject.Apply(getPrebuiltProjectResult =\u003e getPrebuiltProjectResult.Output),\n        PathPrefix = exampleGetPrebuiltProject.Apply(getPrebuiltProjectResult =\u003e getPrebuiltProjectResult.Path),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// In this example, we are assuming that a nextjs UI exists in a `ui` directory\n\t\t// and has been prebuilt via `vercel build`.\n\t\t// We assume any terraform code exists in a separate `terraform` directory.\n\t\t// E.g.\n\t\t// ```\n\t\t// ui/\n\t\t//    .vercel/\n\t\t//        output/\n\t\t//            ...\n\t\t//    src/\n\t\t//        index.js\n\t\t//    package.json\n\t\t//    ...\n\t\t// terraform/\n\t\t//    main.tf\n\t\t//    ...\n\t\t// ```\n\t\texample, err := vercel.LookupProject(ctx, \u0026vercel.LookupProjectArgs{\n\t\t\tName: pulumi.StringRef(\"my-awesome-project\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\texampleGetPrebuiltProject, err := vercel.GetPrebuiltProject(ctx, \u0026vercel.GetPrebuiltProjectArgs{\n\t\t\tPath: \"../ui\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = vercel.NewDeployment(ctx, \"example\", \u0026vercel.DeploymentArgs{\n\t\t\tProjectId:  pulumi.String(example.Id),\n\t\t\tFiles:      pulumi.StringMap(exampleGetPrebuiltProject.Output),\n\t\t\tPathPrefix: pulumi.String(exampleGetPrebuiltProject.Path),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetProjectArgs;\nimport com.pulumi.vercel.inputs.GetPrebuiltProjectArgs;\nimport com.pulumiverse.vercel.Deployment;\nimport com.pulumiverse.vercel.DeploymentArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // In this example, we are assuming that a nextjs UI exists in a `ui` directory \n        // and has been prebuilt via `vercel build`. \n        // We assume any terraform code exists in a separate `terraform` directory.\n        // E.g.\n        // ```\n        // ui/\n        //    .vercel/\n        //        output/ \n        //            ...\n        //    src/\n        //        index.js\n        //    package.json\n        //    ...\n        // terraform/\n        //    main.tf\n        //    ...\n        // ```\n        final var example = VercelFunctions.getProject(GetProjectArgs.builder()\n            .name(\"my-awesome-project\")\n            .build());\n\n        final var exampleGetPrebuiltProject = VercelFunctions.getPrebuiltProject(GetPrebuiltProjectArgs.builder()\n            .path(\"../ui\")\n            .build());\n\n        var exampleDeployment = new Deployment(\"exampleDeployment\", DeploymentArgs.builder()\n            .projectId(example.id())\n            .files(exampleGetPrebuiltProject.output())\n            .pathPrefix(exampleGetPrebuiltProject.path())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  exampleDeployment:\n    type: vercel:Deployment\n    name: example\n    properties:\n      projectId: ${example.id}\n      files: ${exampleGetPrebuiltProject.output}\n      pathPrefix: ${exampleGetPrebuiltProject.path}\nvariables:\n  # In this example, we are assuming that a nextjs UI exists in a `ui` directory \n  # and has been prebuilt via `vercel build`. \n  # We assume any terraform code exists in a separate `terraform` directory.\n  # E.g.\n  # ```\n  # ui/\n  #    .vercel/\n  #        output/ \n  #            ...\n  #    src/\n  #        index.js\n  #    package.json\n  #    ...\n  # terraform/\n  #    main.tf\n  #    ...\n  # ```\n  example:\n    fn::invoke:\n      function: vercel:getProject\n      arguments:\n        name: my-awesome-project\n  exampleGetPrebuiltProject:\n    fn::invoke:\n      function: vercel:getPrebuiltProject\n      arguments:\n        path: ../ui\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
@@ -15836,7 +16808,7 @@
                     },
                     "gitRepository": {
                         "$ref": "#/types/vercel:index/getProjectGitRepository:getProjectGitRepository",
-                        "description": "The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.\n"
+                        "description": "The Git repository connected to the project. Pushes to this repository can trigger deployments automatically.\n"
                     },
                     "id": {
                         "description": "The stable ID of the project. Specify exactly one of name or id.\n",

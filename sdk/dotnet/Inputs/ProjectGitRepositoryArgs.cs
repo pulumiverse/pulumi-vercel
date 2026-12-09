@@ -32,13 +32,13 @@ namespace Pulumiverse.Vercel.Inputs
         public Input<string>? ProductionBranch { get; set; }
 
         /// <summary>
-        /// The name of the git repository. For example: `vercel/next.js`.
+        /// The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
         /// </summary>
         [Input("repo", required: true)]
         public Input<string> Repo { get; set; } = null!;
 
         /// <summary>
-        /// The git provider of the repository. Must be either `Github`, `Gitlab`, or `Bitbucket`.
+        /// The Git provider of the repository. One of `Github`, `Gitlab`, `Bitbucket`, or `cursor-origin`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

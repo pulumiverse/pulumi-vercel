@@ -1145,6 +1145,96 @@ export interface GetMicrofrontendGroupDefaultApp {
     projectId: string;
 }
 
+export interface GetPerimeterAuthorizedWorkload {
+    /**
+     * Whether every project in the team is authorized.
+     */
+    allProjects: boolean;
+    /**
+     * The ID of the project. Null when `allProjects` is true.
+     */
+    projectId: string;
+    /**
+     * The workload types that can use the Perimeter.
+     */
+    workloadTypes: string[];
+}
+
+export interface GetPerimeterDefaultRoute {
+    /**
+     * The Secure Compute networks traffic routes through.
+     */
+    secureComputeNetworks: outputs.GetPerimeterDefaultRouteSecureComputeNetwork[];
+    /**
+     * The route type. One of `directInternet` or `secureCompute`.
+     */
+    type: string;
+}
+
+export interface GetPerimeterDefaultRouteSecureComputeNetwork {
+    /**
+     * The ID of the Secure Compute network.
+     */
+    networkId: string;
+    /**
+     * The Vercel region of the network, such as `iad1`.
+     */
+    region: string;
+}
+
+export interface GetPerimeterPolicy {
+    /**
+     * IPv4 CIDR ranges workloads can reach.
+     */
+    allowedCidrs: string[];
+    /**
+     * Domains workloads can reach over TLS.
+     */
+    allowedDomains: string[];
+    /**
+     * Whether every outbound connection is blocked.
+     */
+    blockAll: boolean;
+    /**
+     * IPv4 CIDR ranges workloads cannot reach.
+     */
+    deniedCidrs: string[];
+    /**
+     * Domains workloads cannot reach.
+     */
+    deniedDomains: string[];
+}
+
+export interface GetPerimeterRoute {
+    /**
+     * IPv4 CIDR ranges matched.
+     */
+    cidrs: string[];
+    /**
+     * Domains matched against the TLS SNI or HTTP Host.
+     */
+    domains: string[];
+    /**
+     * The Secure Compute networks matching traffic routes through.
+     */
+    secureComputeNetworks: outputs.GetPerimeterRouteSecureComputeNetwork[];
+    /**
+     * Where matching traffic goes. One of `default`, `directInternet`, or `secureCompute`.
+     */
+    type: string;
+}
+
+export interface GetPerimeterRouteSecureComputeNetwork {
+    /**
+     * The ID of the Secure Compute network.
+     */
+    networkId: string;
+    /**
+     * The Vercel region of the network, such as `iad1`.
+     */
+    region: string;
+}
+
 export interface GetProjectEnvironment {
     /**
      * A comment explaining what the environment variable is for.
@@ -1243,7 +1333,7 @@ export interface GetProjectGitRepository {
      */
     repo: string;
     /**
-     * The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+     * The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
      */
     type: string;
 }
@@ -2024,6 +2114,96 @@ export interface OidcFederationPolicyResources {
     projectIds: string[];
 }
 
+export interface PerimeterAuthorizedWorkload {
+    /**
+     * Authorize every project in the team. Must be `true` when set. Exactly one of `projectId` or `allProjects` must be set.
+     */
+    allProjects?: boolean;
+    /**
+     * The ID of the project. Exactly one of `projectId` or `allProjects` must be set.
+     */
+    projectId?: string;
+    /**
+     * The workload types that can use the Perimeter. One or more of `build`, `ci`, `daemon`, `function`, `sandbox`, `vcr`.
+     */
+    workloadTypes: string[];
+}
+
+export interface PerimeterDefaultRoute {
+    /**
+     * A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+     */
+    secureComputeNetworks?: outputs.PerimeterDefaultRouteSecureComputeNetwork[];
+    /**
+     * The route type. One of `directInternet` or `secureCompute`. Required when the block is set.
+     */
+    type?: string;
+}
+
+export interface PerimeterDefaultRouteSecureComputeNetwork {
+    /**
+     * The ID of the Secure Compute network.
+     */
+    networkId: string;
+    /**
+     * The Vercel region of the network, such as `iad1`.
+     */
+    region: string;
+}
+
+export interface PerimeterPolicy {
+    /**
+     * IPv4 CIDR ranges workloads can reach. All other traffic is blocked.
+     */
+    allowedCidrs?: string[];
+    /**
+     * Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.
+     */
+    allowedDomains?: string[];
+    /**
+     * Block every outbound connection, including DNS. Cannot be combined with any list.
+     */
+    blockAll?: boolean;
+    /**
+     * IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.
+     */
+    deniedCidrs?: string[];
+    /**
+     * Domains workloads cannot reach.
+     */
+    deniedDomains?: string[];
+}
+
+export interface PerimeterRoute {
+    /**
+     * IPv4 CIDR ranges to match.
+     */
+    cidrs?: string[];
+    /**
+     * Domains to match against the TLS SNI or HTTP Host. Supports a leading wildcard such as `*.example.com`.
+     */
+    domains?: string[];
+    /**
+     * A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+     */
+    secureComputeNetworks?: outputs.PerimeterRouteSecureComputeNetwork[];
+    /**
+     * Where matching traffic goes. One of `default`, `directInternet`, or `secureCompute`.
+     */
+    type: string;
+}
+
+export interface PerimeterRouteSecureComputeNetwork {
+    /**
+     * The ID of the Secure Compute network.
+     */
+    networkId: string;
+    /**
+     * The Vercel region of the network, such as `iad1`.
+     */
+    region: string;
+}
+
 export interface ProjectDeploymentCheckSource {
     /**
      * The external check name. Required for a `git-provider` source.
@@ -2283,11 +2463,11 @@ export interface ProjectGitRepository {
      */
     productionBranch: string;
     /**
-     * The name of the git repository. For example: `vercel/next.js`.
+     * The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
      */
     repo: string;
     /**
-     * The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+     * The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
      */
     type: string;
 }

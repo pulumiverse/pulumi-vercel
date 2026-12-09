@@ -10533,6 +10533,828 @@ func (o OidcFederationPolicyResourcesPtrOutput) ProjectIds() pulumi.StringArrayO
 	}).(pulumi.StringArrayOutput)
 }
 
+type PerimeterAuthorizedWorkload struct {
+	// Authorize every project in the team. Must be `true` when set. Exactly one of `projectId` or `allProjects` must be set.
+	AllProjects *bool `pulumi:"allProjects"`
+	// The ID of the project. Exactly one of `projectId` or `allProjects` must be set.
+	ProjectId *string `pulumi:"projectId"`
+	// The workload types that can use the Perimeter. One or more of `build`, `ci`, `daemon`, `function`, `sandbox`, `vcr`.
+	WorkloadTypes []string `pulumi:"workloadTypes"`
+}
+
+// PerimeterAuthorizedWorkloadInput is an input type that accepts PerimeterAuthorizedWorkloadArgs and PerimeterAuthorizedWorkloadOutput values.
+// You can construct a concrete instance of `PerimeterAuthorizedWorkloadInput` via:
+//
+//	PerimeterAuthorizedWorkloadArgs{...}
+type PerimeterAuthorizedWorkloadInput interface {
+	pulumi.Input
+
+	ToPerimeterAuthorizedWorkloadOutput() PerimeterAuthorizedWorkloadOutput
+	ToPerimeterAuthorizedWorkloadOutputWithContext(context.Context) PerimeterAuthorizedWorkloadOutput
+}
+
+type PerimeterAuthorizedWorkloadArgs struct {
+	// Authorize every project in the team. Must be `true` when set. Exactly one of `projectId` or `allProjects` must be set.
+	AllProjects pulumi.BoolPtrInput `pulumi:"allProjects"`
+	// The ID of the project. Exactly one of `projectId` or `allProjects` must be set.
+	ProjectId pulumi.StringPtrInput `pulumi:"projectId"`
+	// The workload types that can use the Perimeter. One or more of `build`, `ci`, `daemon`, `function`, `sandbox`, `vcr`.
+	WorkloadTypes pulumi.StringArrayInput `pulumi:"workloadTypes"`
+}
+
+func (PerimeterAuthorizedWorkloadArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterAuthorizedWorkload)(nil)).Elem()
+}
+
+func (i PerimeterAuthorizedWorkloadArgs) ToPerimeterAuthorizedWorkloadOutput() PerimeterAuthorizedWorkloadOutput {
+	return i.ToPerimeterAuthorizedWorkloadOutputWithContext(context.Background())
+}
+
+func (i PerimeterAuthorizedWorkloadArgs) ToPerimeterAuthorizedWorkloadOutputWithContext(ctx context.Context) PerimeterAuthorizedWorkloadOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterAuthorizedWorkloadOutput)
+}
+
+// PerimeterAuthorizedWorkloadArrayInput is an input type that accepts PerimeterAuthorizedWorkloadArray and PerimeterAuthorizedWorkloadArrayOutput values.
+// You can construct a concrete instance of `PerimeterAuthorizedWorkloadArrayInput` via:
+//
+//	PerimeterAuthorizedWorkloadArray{ PerimeterAuthorizedWorkloadArgs{...} }
+type PerimeterAuthorizedWorkloadArrayInput interface {
+	pulumi.Input
+
+	ToPerimeterAuthorizedWorkloadArrayOutput() PerimeterAuthorizedWorkloadArrayOutput
+	ToPerimeterAuthorizedWorkloadArrayOutputWithContext(context.Context) PerimeterAuthorizedWorkloadArrayOutput
+}
+
+type PerimeterAuthorizedWorkloadArray []PerimeterAuthorizedWorkloadInput
+
+func (PerimeterAuthorizedWorkloadArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PerimeterAuthorizedWorkload)(nil)).Elem()
+}
+
+func (i PerimeterAuthorizedWorkloadArray) ToPerimeterAuthorizedWorkloadArrayOutput() PerimeterAuthorizedWorkloadArrayOutput {
+	return i.ToPerimeterAuthorizedWorkloadArrayOutputWithContext(context.Background())
+}
+
+func (i PerimeterAuthorizedWorkloadArray) ToPerimeterAuthorizedWorkloadArrayOutputWithContext(ctx context.Context) PerimeterAuthorizedWorkloadArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterAuthorizedWorkloadArrayOutput)
+}
+
+type PerimeterAuthorizedWorkloadOutput struct{ *pulumi.OutputState }
+
+func (PerimeterAuthorizedWorkloadOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterAuthorizedWorkload)(nil)).Elem()
+}
+
+func (o PerimeterAuthorizedWorkloadOutput) ToPerimeterAuthorizedWorkloadOutput() PerimeterAuthorizedWorkloadOutput {
+	return o
+}
+
+func (o PerimeterAuthorizedWorkloadOutput) ToPerimeterAuthorizedWorkloadOutputWithContext(ctx context.Context) PerimeterAuthorizedWorkloadOutput {
+	return o
+}
+
+// Authorize every project in the team. Must be `true` when set. Exactly one of `projectId` or `allProjects` must be set.
+func (o PerimeterAuthorizedWorkloadOutput) AllProjects() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PerimeterAuthorizedWorkload) *bool { return v.AllProjects }).(pulumi.BoolPtrOutput)
+}
+
+// The ID of the project. Exactly one of `projectId` or `allProjects` must be set.
+func (o PerimeterAuthorizedWorkloadOutput) ProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PerimeterAuthorizedWorkload) *string { return v.ProjectId }).(pulumi.StringPtrOutput)
+}
+
+// The workload types that can use the Perimeter. One or more of `build`, `ci`, `daemon`, `function`, `sandbox`, `vcr`.
+func (o PerimeterAuthorizedWorkloadOutput) WorkloadTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PerimeterAuthorizedWorkload) []string { return v.WorkloadTypes }).(pulumi.StringArrayOutput)
+}
+
+type PerimeterAuthorizedWorkloadArrayOutput struct{ *pulumi.OutputState }
+
+func (PerimeterAuthorizedWorkloadArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PerimeterAuthorizedWorkload)(nil)).Elem()
+}
+
+func (o PerimeterAuthorizedWorkloadArrayOutput) ToPerimeterAuthorizedWorkloadArrayOutput() PerimeterAuthorizedWorkloadArrayOutput {
+	return o
+}
+
+func (o PerimeterAuthorizedWorkloadArrayOutput) ToPerimeterAuthorizedWorkloadArrayOutputWithContext(ctx context.Context) PerimeterAuthorizedWorkloadArrayOutput {
+	return o
+}
+
+func (o PerimeterAuthorizedWorkloadArrayOutput) Index(i pulumi.IntInput) PerimeterAuthorizedWorkloadOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PerimeterAuthorizedWorkload {
+		return vs[0].([]PerimeterAuthorizedWorkload)[vs[1].(int)]
+	}).(PerimeterAuthorizedWorkloadOutput)
+}
+
+type PerimeterDefaultRoute struct {
+	// A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+	SecureComputeNetworks []PerimeterDefaultRouteSecureComputeNetwork `pulumi:"secureComputeNetworks"`
+	// The route type. One of `directInternet` or `secureCompute`. Required when the block is set.
+	Type *string `pulumi:"type"`
+}
+
+// PerimeterDefaultRouteInput is an input type that accepts PerimeterDefaultRouteArgs and PerimeterDefaultRouteOutput values.
+// You can construct a concrete instance of `PerimeterDefaultRouteInput` via:
+//
+//	PerimeterDefaultRouteArgs{...}
+type PerimeterDefaultRouteInput interface {
+	pulumi.Input
+
+	ToPerimeterDefaultRouteOutput() PerimeterDefaultRouteOutput
+	ToPerimeterDefaultRouteOutputWithContext(context.Context) PerimeterDefaultRouteOutput
+}
+
+type PerimeterDefaultRouteArgs struct {
+	// A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+	SecureComputeNetworks PerimeterDefaultRouteSecureComputeNetworkArrayInput `pulumi:"secureComputeNetworks"`
+	// The route type. One of `directInternet` or `secureCompute`. Required when the block is set.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (PerimeterDefaultRouteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterDefaultRoute)(nil)).Elem()
+}
+
+func (i PerimeterDefaultRouteArgs) ToPerimeterDefaultRouteOutput() PerimeterDefaultRouteOutput {
+	return i.ToPerimeterDefaultRouteOutputWithContext(context.Background())
+}
+
+func (i PerimeterDefaultRouteArgs) ToPerimeterDefaultRouteOutputWithContext(ctx context.Context) PerimeterDefaultRouteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterDefaultRouteOutput)
+}
+
+func (i PerimeterDefaultRouteArgs) ToPerimeterDefaultRoutePtrOutput() PerimeterDefaultRoutePtrOutput {
+	return i.ToPerimeterDefaultRoutePtrOutputWithContext(context.Background())
+}
+
+func (i PerimeterDefaultRouteArgs) ToPerimeterDefaultRoutePtrOutputWithContext(ctx context.Context) PerimeterDefaultRoutePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterDefaultRouteOutput).ToPerimeterDefaultRoutePtrOutputWithContext(ctx)
+}
+
+// PerimeterDefaultRoutePtrInput is an input type that accepts PerimeterDefaultRouteArgs, PerimeterDefaultRoutePtr and PerimeterDefaultRoutePtrOutput values.
+// You can construct a concrete instance of `PerimeterDefaultRoutePtrInput` via:
+//
+//	        PerimeterDefaultRouteArgs{...}
+//
+//	or:
+//
+//	        nil
+type PerimeterDefaultRoutePtrInput interface {
+	pulumi.Input
+
+	ToPerimeterDefaultRoutePtrOutput() PerimeterDefaultRoutePtrOutput
+	ToPerimeterDefaultRoutePtrOutputWithContext(context.Context) PerimeterDefaultRoutePtrOutput
+}
+
+type perimeterDefaultRoutePtrType PerimeterDefaultRouteArgs
+
+func PerimeterDefaultRoutePtr(v *PerimeterDefaultRouteArgs) PerimeterDefaultRoutePtrInput {
+	return (*perimeterDefaultRoutePtrType)(v)
+}
+
+func (*perimeterDefaultRoutePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PerimeterDefaultRoute)(nil)).Elem()
+}
+
+func (i *perimeterDefaultRoutePtrType) ToPerimeterDefaultRoutePtrOutput() PerimeterDefaultRoutePtrOutput {
+	return i.ToPerimeterDefaultRoutePtrOutputWithContext(context.Background())
+}
+
+func (i *perimeterDefaultRoutePtrType) ToPerimeterDefaultRoutePtrOutputWithContext(ctx context.Context) PerimeterDefaultRoutePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterDefaultRoutePtrOutput)
+}
+
+type PerimeterDefaultRouteOutput struct{ *pulumi.OutputState }
+
+func (PerimeterDefaultRouteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterDefaultRoute)(nil)).Elem()
+}
+
+func (o PerimeterDefaultRouteOutput) ToPerimeterDefaultRouteOutput() PerimeterDefaultRouteOutput {
+	return o
+}
+
+func (o PerimeterDefaultRouteOutput) ToPerimeterDefaultRouteOutputWithContext(ctx context.Context) PerimeterDefaultRouteOutput {
+	return o
+}
+
+func (o PerimeterDefaultRouteOutput) ToPerimeterDefaultRoutePtrOutput() PerimeterDefaultRoutePtrOutput {
+	return o.ToPerimeterDefaultRoutePtrOutputWithContext(context.Background())
+}
+
+func (o PerimeterDefaultRouteOutput) ToPerimeterDefaultRoutePtrOutputWithContext(ctx context.Context) PerimeterDefaultRoutePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PerimeterDefaultRoute) *PerimeterDefaultRoute {
+		return &v
+	}).(PerimeterDefaultRoutePtrOutput)
+}
+
+// A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+func (o PerimeterDefaultRouteOutput) SecureComputeNetworks() PerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return o.ApplyT(func(v PerimeterDefaultRoute) []PerimeterDefaultRouteSecureComputeNetwork {
+		return v.SecureComputeNetworks
+	}).(PerimeterDefaultRouteSecureComputeNetworkArrayOutput)
+}
+
+// The route type. One of `directInternet` or `secureCompute`. Required when the block is set.
+func (o PerimeterDefaultRouteOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PerimeterDefaultRoute) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type PerimeterDefaultRoutePtrOutput struct{ *pulumi.OutputState }
+
+func (PerimeterDefaultRoutePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PerimeterDefaultRoute)(nil)).Elem()
+}
+
+func (o PerimeterDefaultRoutePtrOutput) ToPerimeterDefaultRoutePtrOutput() PerimeterDefaultRoutePtrOutput {
+	return o
+}
+
+func (o PerimeterDefaultRoutePtrOutput) ToPerimeterDefaultRoutePtrOutputWithContext(ctx context.Context) PerimeterDefaultRoutePtrOutput {
+	return o
+}
+
+func (o PerimeterDefaultRoutePtrOutput) Elem() PerimeterDefaultRouteOutput {
+	return o.ApplyT(func(v *PerimeterDefaultRoute) PerimeterDefaultRoute {
+		if v != nil {
+			return *v
+		}
+		var ret PerimeterDefaultRoute
+		return ret
+	}).(PerimeterDefaultRouteOutput)
+}
+
+// A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+func (o PerimeterDefaultRoutePtrOutput) SecureComputeNetworks() PerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return o.ApplyT(func(v *PerimeterDefaultRoute) []PerimeterDefaultRouteSecureComputeNetwork {
+		if v == nil {
+			return nil
+		}
+		return v.SecureComputeNetworks
+	}).(PerimeterDefaultRouteSecureComputeNetworkArrayOutput)
+}
+
+// The route type. One of `directInternet` or `secureCompute`. Required when the block is set.
+func (o PerimeterDefaultRoutePtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PerimeterDefaultRoute) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type PerimeterDefaultRouteSecureComputeNetwork struct {
+	// The ID of the Secure Compute network.
+	NetworkId string `pulumi:"networkId"`
+	// The Vercel region of the network, such as `iad1`.
+	Region string `pulumi:"region"`
+}
+
+// PerimeterDefaultRouteSecureComputeNetworkInput is an input type that accepts PerimeterDefaultRouteSecureComputeNetworkArgs and PerimeterDefaultRouteSecureComputeNetworkOutput values.
+// You can construct a concrete instance of `PerimeterDefaultRouteSecureComputeNetworkInput` via:
+//
+//	PerimeterDefaultRouteSecureComputeNetworkArgs{...}
+type PerimeterDefaultRouteSecureComputeNetworkInput interface {
+	pulumi.Input
+
+	ToPerimeterDefaultRouteSecureComputeNetworkOutput() PerimeterDefaultRouteSecureComputeNetworkOutput
+	ToPerimeterDefaultRouteSecureComputeNetworkOutputWithContext(context.Context) PerimeterDefaultRouteSecureComputeNetworkOutput
+}
+
+type PerimeterDefaultRouteSecureComputeNetworkArgs struct {
+	// The ID of the Secure Compute network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+	// The Vercel region of the network, such as `iad1`.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (PerimeterDefaultRouteSecureComputeNetworkArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterDefaultRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (i PerimeterDefaultRouteSecureComputeNetworkArgs) ToPerimeterDefaultRouteSecureComputeNetworkOutput() PerimeterDefaultRouteSecureComputeNetworkOutput {
+	return i.ToPerimeterDefaultRouteSecureComputeNetworkOutputWithContext(context.Background())
+}
+
+func (i PerimeterDefaultRouteSecureComputeNetworkArgs) ToPerimeterDefaultRouteSecureComputeNetworkOutputWithContext(ctx context.Context) PerimeterDefaultRouteSecureComputeNetworkOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterDefaultRouteSecureComputeNetworkOutput)
+}
+
+// PerimeterDefaultRouteSecureComputeNetworkArrayInput is an input type that accepts PerimeterDefaultRouteSecureComputeNetworkArray and PerimeterDefaultRouteSecureComputeNetworkArrayOutput values.
+// You can construct a concrete instance of `PerimeterDefaultRouteSecureComputeNetworkArrayInput` via:
+//
+//	PerimeterDefaultRouteSecureComputeNetworkArray{ PerimeterDefaultRouteSecureComputeNetworkArgs{...} }
+type PerimeterDefaultRouteSecureComputeNetworkArrayInput interface {
+	pulumi.Input
+
+	ToPerimeterDefaultRouteSecureComputeNetworkArrayOutput() PerimeterDefaultRouteSecureComputeNetworkArrayOutput
+	ToPerimeterDefaultRouteSecureComputeNetworkArrayOutputWithContext(context.Context) PerimeterDefaultRouteSecureComputeNetworkArrayOutput
+}
+
+type PerimeterDefaultRouteSecureComputeNetworkArray []PerimeterDefaultRouteSecureComputeNetworkInput
+
+func (PerimeterDefaultRouteSecureComputeNetworkArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PerimeterDefaultRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (i PerimeterDefaultRouteSecureComputeNetworkArray) ToPerimeterDefaultRouteSecureComputeNetworkArrayOutput() PerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return i.ToPerimeterDefaultRouteSecureComputeNetworkArrayOutputWithContext(context.Background())
+}
+
+func (i PerimeterDefaultRouteSecureComputeNetworkArray) ToPerimeterDefaultRouteSecureComputeNetworkArrayOutputWithContext(ctx context.Context) PerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterDefaultRouteSecureComputeNetworkArrayOutput)
+}
+
+type PerimeterDefaultRouteSecureComputeNetworkOutput struct{ *pulumi.OutputState }
+
+func (PerimeterDefaultRouteSecureComputeNetworkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterDefaultRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (o PerimeterDefaultRouteSecureComputeNetworkOutput) ToPerimeterDefaultRouteSecureComputeNetworkOutput() PerimeterDefaultRouteSecureComputeNetworkOutput {
+	return o
+}
+
+func (o PerimeterDefaultRouteSecureComputeNetworkOutput) ToPerimeterDefaultRouteSecureComputeNetworkOutputWithContext(ctx context.Context) PerimeterDefaultRouteSecureComputeNetworkOutput {
+	return o
+}
+
+// The ID of the Secure Compute network.
+func (o PerimeterDefaultRouteSecureComputeNetworkOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v PerimeterDefaultRouteSecureComputeNetwork) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+// The Vercel region of the network, such as `iad1`.
+func (o PerimeterDefaultRouteSecureComputeNetworkOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v PerimeterDefaultRouteSecureComputeNetwork) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type PerimeterDefaultRouteSecureComputeNetworkArrayOutput struct{ *pulumi.OutputState }
+
+func (PerimeterDefaultRouteSecureComputeNetworkArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PerimeterDefaultRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (o PerimeterDefaultRouteSecureComputeNetworkArrayOutput) ToPerimeterDefaultRouteSecureComputeNetworkArrayOutput() PerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return o
+}
+
+func (o PerimeterDefaultRouteSecureComputeNetworkArrayOutput) ToPerimeterDefaultRouteSecureComputeNetworkArrayOutputWithContext(ctx context.Context) PerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return o
+}
+
+func (o PerimeterDefaultRouteSecureComputeNetworkArrayOutput) Index(i pulumi.IntInput) PerimeterDefaultRouteSecureComputeNetworkOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PerimeterDefaultRouteSecureComputeNetwork {
+		return vs[0].([]PerimeterDefaultRouteSecureComputeNetwork)[vs[1].(int)]
+	}).(PerimeterDefaultRouteSecureComputeNetworkOutput)
+}
+
+type PerimeterPolicy struct {
+	// IPv4 CIDR ranges workloads can reach. All other traffic is blocked.
+	AllowedCidrs []string `pulumi:"allowedCidrs"`
+	// Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.
+	AllowedDomains []string `pulumi:"allowedDomains"`
+	// Block every outbound connection, including DNS. Cannot be combined with any list.
+	BlockAll *bool `pulumi:"blockAll"`
+	// IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.
+	DeniedCidrs []string `pulumi:"deniedCidrs"`
+	// Domains workloads cannot reach.
+	DeniedDomains []string `pulumi:"deniedDomains"`
+}
+
+// PerimeterPolicyInput is an input type that accepts PerimeterPolicyArgs and PerimeterPolicyOutput values.
+// You can construct a concrete instance of `PerimeterPolicyInput` via:
+//
+//	PerimeterPolicyArgs{...}
+type PerimeterPolicyInput interface {
+	pulumi.Input
+
+	ToPerimeterPolicyOutput() PerimeterPolicyOutput
+	ToPerimeterPolicyOutputWithContext(context.Context) PerimeterPolicyOutput
+}
+
+type PerimeterPolicyArgs struct {
+	// IPv4 CIDR ranges workloads can reach. All other traffic is blocked.
+	AllowedCidrs pulumi.StringArrayInput `pulumi:"allowedCidrs"`
+	// Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.
+	AllowedDomains pulumi.StringArrayInput `pulumi:"allowedDomains"`
+	// Block every outbound connection, including DNS. Cannot be combined with any list.
+	BlockAll pulumi.BoolPtrInput `pulumi:"blockAll"`
+	// IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.
+	DeniedCidrs pulumi.StringArrayInput `pulumi:"deniedCidrs"`
+	// Domains workloads cannot reach.
+	DeniedDomains pulumi.StringArrayInput `pulumi:"deniedDomains"`
+}
+
+func (PerimeterPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterPolicy)(nil)).Elem()
+}
+
+func (i PerimeterPolicyArgs) ToPerimeterPolicyOutput() PerimeterPolicyOutput {
+	return i.ToPerimeterPolicyOutputWithContext(context.Background())
+}
+
+func (i PerimeterPolicyArgs) ToPerimeterPolicyOutputWithContext(ctx context.Context) PerimeterPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterPolicyOutput)
+}
+
+func (i PerimeterPolicyArgs) ToPerimeterPolicyPtrOutput() PerimeterPolicyPtrOutput {
+	return i.ToPerimeterPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i PerimeterPolicyArgs) ToPerimeterPolicyPtrOutputWithContext(ctx context.Context) PerimeterPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterPolicyOutput).ToPerimeterPolicyPtrOutputWithContext(ctx)
+}
+
+// PerimeterPolicyPtrInput is an input type that accepts PerimeterPolicyArgs, PerimeterPolicyPtr and PerimeterPolicyPtrOutput values.
+// You can construct a concrete instance of `PerimeterPolicyPtrInput` via:
+//
+//	        PerimeterPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type PerimeterPolicyPtrInput interface {
+	pulumi.Input
+
+	ToPerimeterPolicyPtrOutput() PerimeterPolicyPtrOutput
+	ToPerimeterPolicyPtrOutputWithContext(context.Context) PerimeterPolicyPtrOutput
+}
+
+type perimeterPolicyPtrType PerimeterPolicyArgs
+
+func PerimeterPolicyPtr(v *PerimeterPolicyArgs) PerimeterPolicyPtrInput {
+	return (*perimeterPolicyPtrType)(v)
+}
+
+func (*perimeterPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PerimeterPolicy)(nil)).Elem()
+}
+
+func (i *perimeterPolicyPtrType) ToPerimeterPolicyPtrOutput() PerimeterPolicyPtrOutput {
+	return i.ToPerimeterPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *perimeterPolicyPtrType) ToPerimeterPolicyPtrOutputWithContext(ctx context.Context) PerimeterPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterPolicyPtrOutput)
+}
+
+type PerimeterPolicyOutput struct{ *pulumi.OutputState }
+
+func (PerimeterPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterPolicy)(nil)).Elem()
+}
+
+func (o PerimeterPolicyOutput) ToPerimeterPolicyOutput() PerimeterPolicyOutput {
+	return o
+}
+
+func (o PerimeterPolicyOutput) ToPerimeterPolicyOutputWithContext(ctx context.Context) PerimeterPolicyOutput {
+	return o
+}
+
+func (o PerimeterPolicyOutput) ToPerimeterPolicyPtrOutput() PerimeterPolicyPtrOutput {
+	return o.ToPerimeterPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o PerimeterPolicyOutput) ToPerimeterPolicyPtrOutputWithContext(ctx context.Context) PerimeterPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PerimeterPolicy) *PerimeterPolicy {
+		return &v
+	}).(PerimeterPolicyPtrOutput)
+}
+
+// IPv4 CIDR ranges workloads can reach. All other traffic is blocked.
+func (o PerimeterPolicyOutput) AllowedCidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PerimeterPolicy) []string { return v.AllowedCidrs }).(pulumi.StringArrayOutput)
+}
+
+// Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.
+func (o PerimeterPolicyOutput) AllowedDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PerimeterPolicy) []string { return v.AllowedDomains }).(pulumi.StringArrayOutput)
+}
+
+// Block every outbound connection, including DNS. Cannot be combined with any list.
+func (o PerimeterPolicyOutput) BlockAll() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PerimeterPolicy) *bool { return v.BlockAll }).(pulumi.BoolPtrOutput)
+}
+
+// IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.
+func (o PerimeterPolicyOutput) DeniedCidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PerimeterPolicy) []string { return v.DeniedCidrs }).(pulumi.StringArrayOutput)
+}
+
+// Domains workloads cannot reach.
+func (o PerimeterPolicyOutput) DeniedDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PerimeterPolicy) []string { return v.DeniedDomains }).(pulumi.StringArrayOutput)
+}
+
+type PerimeterPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (PerimeterPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PerimeterPolicy)(nil)).Elem()
+}
+
+func (o PerimeterPolicyPtrOutput) ToPerimeterPolicyPtrOutput() PerimeterPolicyPtrOutput {
+	return o
+}
+
+func (o PerimeterPolicyPtrOutput) ToPerimeterPolicyPtrOutputWithContext(ctx context.Context) PerimeterPolicyPtrOutput {
+	return o
+}
+
+func (o PerimeterPolicyPtrOutput) Elem() PerimeterPolicyOutput {
+	return o.ApplyT(func(v *PerimeterPolicy) PerimeterPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret PerimeterPolicy
+		return ret
+	}).(PerimeterPolicyOutput)
+}
+
+// IPv4 CIDR ranges workloads can reach. All other traffic is blocked.
+func (o PerimeterPolicyPtrOutput) AllowedCidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PerimeterPolicy) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedCidrs
+	}).(pulumi.StringArrayOutput)
+}
+
+// Domains workloads can reach over TLS, matched against the SNI. Supports a leading wildcard such as `*.example.com`. All other traffic is blocked.
+func (o PerimeterPolicyPtrOutput) AllowedDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PerimeterPolicy) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedDomains
+	}).(pulumi.StringArrayOutput)
+}
+
+// Block every outbound connection, including DNS. Cannot be combined with any list.
+func (o PerimeterPolicyPtrOutput) BlockAll() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PerimeterPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BlockAll
+	}).(pulumi.BoolPtrOutput)
+}
+
+// IPv4 CIDR ranges workloads cannot reach, even when an allowed domain resolves into them.
+func (o PerimeterPolicyPtrOutput) DeniedCidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PerimeterPolicy) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DeniedCidrs
+	}).(pulumi.StringArrayOutput)
+}
+
+// Domains workloads cannot reach.
+func (o PerimeterPolicyPtrOutput) DeniedDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *PerimeterPolicy) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DeniedDomains
+	}).(pulumi.StringArrayOutput)
+}
+
+type PerimeterRoute struct {
+	// IPv4 CIDR ranges to match.
+	Cidrs []string `pulumi:"cidrs"`
+	// Domains to match against the TLS SNI or HTTP Host. Supports a leading wildcard such as `*.example.com`.
+	Domains []string `pulumi:"domains"`
+	// A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+	SecureComputeNetworks []PerimeterRouteSecureComputeNetwork `pulumi:"secureComputeNetworks"`
+	// Where matching traffic goes. One of `default`, `directInternet`, or `secureCompute`.
+	Type string `pulumi:"type"`
+}
+
+// PerimeterRouteInput is an input type that accepts PerimeterRouteArgs and PerimeterRouteOutput values.
+// You can construct a concrete instance of `PerimeterRouteInput` via:
+//
+//	PerimeterRouteArgs{...}
+type PerimeterRouteInput interface {
+	pulumi.Input
+
+	ToPerimeterRouteOutput() PerimeterRouteOutput
+	ToPerimeterRouteOutputWithContext(context.Context) PerimeterRouteOutput
+}
+
+type PerimeterRouteArgs struct {
+	// IPv4 CIDR ranges to match.
+	Cidrs pulumi.StringArrayInput `pulumi:"cidrs"`
+	// Domains to match against the TLS SNI or HTTP Host. Supports a leading wildcard such as `*.example.com`.
+	Domains pulumi.StringArrayInput `pulumi:"domains"`
+	// A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+	SecureComputeNetworks PerimeterRouteSecureComputeNetworkArrayInput `pulumi:"secureComputeNetworks"`
+	// Where matching traffic goes. One of `default`, `directInternet`, or `secureCompute`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (PerimeterRouteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterRoute)(nil)).Elem()
+}
+
+func (i PerimeterRouteArgs) ToPerimeterRouteOutput() PerimeterRouteOutput {
+	return i.ToPerimeterRouteOutputWithContext(context.Background())
+}
+
+func (i PerimeterRouteArgs) ToPerimeterRouteOutputWithContext(ctx context.Context) PerimeterRouteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterRouteOutput)
+}
+
+// PerimeterRouteArrayInput is an input type that accepts PerimeterRouteArray and PerimeterRouteArrayOutput values.
+// You can construct a concrete instance of `PerimeterRouteArrayInput` via:
+//
+//	PerimeterRouteArray{ PerimeterRouteArgs{...} }
+type PerimeterRouteArrayInput interface {
+	pulumi.Input
+
+	ToPerimeterRouteArrayOutput() PerimeterRouteArrayOutput
+	ToPerimeterRouteArrayOutputWithContext(context.Context) PerimeterRouteArrayOutput
+}
+
+type PerimeterRouteArray []PerimeterRouteInput
+
+func (PerimeterRouteArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PerimeterRoute)(nil)).Elem()
+}
+
+func (i PerimeterRouteArray) ToPerimeterRouteArrayOutput() PerimeterRouteArrayOutput {
+	return i.ToPerimeterRouteArrayOutputWithContext(context.Background())
+}
+
+func (i PerimeterRouteArray) ToPerimeterRouteArrayOutputWithContext(ctx context.Context) PerimeterRouteArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterRouteArrayOutput)
+}
+
+type PerimeterRouteOutput struct{ *pulumi.OutputState }
+
+func (PerimeterRouteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterRoute)(nil)).Elem()
+}
+
+func (o PerimeterRouteOutput) ToPerimeterRouteOutput() PerimeterRouteOutput {
+	return o
+}
+
+func (o PerimeterRouteOutput) ToPerimeterRouteOutputWithContext(ctx context.Context) PerimeterRouteOutput {
+	return o
+}
+
+// IPv4 CIDR ranges to match.
+func (o PerimeterRouteOutput) Cidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PerimeterRoute) []string { return v.Cidrs }).(pulumi.StringArrayOutput)
+}
+
+// Domains to match against the TLS SNI or HTTP Host. Supports a leading wildcard such as `*.example.com`.
+func (o PerimeterRouteOutput) Domains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PerimeterRoute) []string { return v.Domains }).(pulumi.StringArrayOutput)
+}
+
+// A Secure Compute network to route through, at most one per region. Required when `type` is `secureCompute`.
+func (o PerimeterRouteOutput) SecureComputeNetworks() PerimeterRouteSecureComputeNetworkArrayOutput {
+	return o.ApplyT(func(v PerimeterRoute) []PerimeterRouteSecureComputeNetwork { return v.SecureComputeNetworks }).(PerimeterRouteSecureComputeNetworkArrayOutput)
+}
+
+// Where matching traffic goes. One of `default`, `directInternet`, or `secureCompute`.
+func (o PerimeterRouteOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v PerimeterRoute) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type PerimeterRouteArrayOutput struct{ *pulumi.OutputState }
+
+func (PerimeterRouteArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PerimeterRoute)(nil)).Elem()
+}
+
+func (o PerimeterRouteArrayOutput) ToPerimeterRouteArrayOutput() PerimeterRouteArrayOutput {
+	return o
+}
+
+func (o PerimeterRouteArrayOutput) ToPerimeterRouteArrayOutputWithContext(ctx context.Context) PerimeterRouteArrayOutput {
+	return o
+}
+
+func (o PerimeterRouteArrayOutput) Index(i pulumi.IntInput) PerimeterRouteOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PerimeterRoute {
+		return vs[0].([]PerimeterRoute)[vs[1].(int)]
+	}).(PerimeterRouteOutput)
+}
+
+type PerimeterRouteSecureComputeNetwork struct {
+	// The ID of the Secure Compute network.
+	NetworkId string `pulumi:"networkId"`
+	// The Vercel region of the network, such as `iad1`.
+	Region string `pulumi:"region"`
+}
+
+// PerimeterRouteSecureComputeNetworkInput is an input type that accepts PerimeterRouteSecureComputeNetworkArgs and PerimeterRouteSecureComputeNetworkOutput values.
+// You can construct a concrete instance of `PerimeterRouteSecureComputeNetworkInput` via:
+//
+//	PerimeterRouteSecureComputeNetworkArgs{...}
+type PerimeterRouteSecureComputeNetworkInput interface {
+	pulumi.Input
+
+	ToPerimeterRouteSecureComputeNetworkOutput() PerimeterRouteSecureComputeNetworkOutput
+	ToPerimeterRouteSecureComputeNetworkOutputWithContext(context.Context) PerimeterRouteSecureComputeNetworkOutput
+}
+
+type PerimeterRouteSecureComputeNetworkArgs struct {
+	// The ID of the Secure Compute network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+	// The Vercel region of the network, such as `iad1`.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (PerimeterRouteSecureComputeNetworkArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (i PerimeterRouteSecureComputeNetworkArgs) ToPerimeterRouteSecureComputeNetworkOutput() PerimeterRouteSecureComputeNetworkOutput {
+	return i.ToPerimeterRouteSecureComputeNetworkOutputWithContext(context.Background())
+}
+
+func (i PerimeterRouteSecureComputeNetworkArgs) ToPerimeterRouteSecureComputeNetworkOutputWithContext(ctx context.Context) PerimeterRouteSecureComputeNetworkOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterRouteSecureComputeNetworkOutput)
+}
+
+// PerimeterRouteSecureComputeNetworkArrayInput is an input type that accepts PerimeterRouteSecureComputeNetworkArray and PerimeterRouteSecureComputeNetworkArrayOutput values.
+// You can construct a concrete instance of `PerimeterRouteSecureComputeNetworkArrayInput` via:
+//
+//	PerimeterRouteSecureComputeNetworkArray{ PerimeterRouteSecureComputeNetworkArgs{...} }
+type PerimeterRouteSecureComputeNetworkArrayInput interface {
+	pulumi.Input
+
+	ToPerimeterRouteSecureComputeNetworkArrayOutput() PerimeterRouteSecureComputeNetworkArrayOutput
+	ToPerimeterRouteSecureComputeNetworkArrayOutputWithContext(context.Context) PerimeterRouteSecureComputeNetworkArrayOutput
+}
+
+type PerimeterRouteSecureComputeNetworkArray []PerimeterRouteSecureComputeNetworkInput
+
+func (PerimeterRouteSecureComputeNetworkArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PerimeterRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (i PerimeterRouteSecureComputeNetworkArray) ToPerimeterRouteSecureComputeNetworkArrayOutput() PerimeterRouteSecureComputeNetworkArrayOutput {
+	return i.ToPerimeterRouteSecureComputeNetworkArrayOutputWithContext(context.Background())
+}
+
+func (i PerimeterRouteSecureComputeNetworkArray) ToPerimeterRouteSecureComputeNetworkArrayOutputWithContext(ctx context.Context) PerimeterRouteSecureComputeNetworkArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PerimeterRouteSecureComputeNetworkArrayOutput)
+}
+
+type PerimeterRouteSecureComputeNetworkOutput struct{ *pulumi.OutputState }
+
+func (PerimeterRouteSecureComputeNetworkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PerimeterRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (o PerimeterRouteSecureComputeNetworkOutput) ToPerimeterRouteSecureComputeNetworkOutput() PerimeterRouteSecureComputeNetworkOutput {
+	return o
+}
+
+func (o PerimeterRouteSecureComputeNetworkOutput) ToPerimeterRouteSecureComputeNetworkOutputWithContext(ctx context.Context) PerimeterRouteSecureComputeNetworkOutput {
+	return o
+}
+
+// The ID of the Secure Compute network.
+func (o PerimeterRouteSecureComputeNetworkOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v PerimeterRouteSecureComputeNetwork) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+// The Vercel region of the network, such as `iad1`.
+func (o PerimeterRouteSecureComputeNetworkOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v PerimeterRouteSecureComputeNetwork) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type PerimeterRouteSecureComputeNetworkArrayOutput struct{ *pulumi.OutputState }
+
+func (PerimeterRouteSecureComputeNetworkArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PerimeterRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (o PerimeterRouteSecureComputeNetworkArrayOutput) ToPerimeterRouteSecureComputeNetworkArrayOutput() PerimeterRouteSecureComputeNetworkArrayOutput {
+	return o
+}
+
+func (o PerimeterRouteSecureComputeNetworkArrayOutput) ToPerimeterRouteSecureComputeNetworkArrayOutputWithContext(ctx context.Context) PerimeterRouteSecureComputeNetworkArrayOutput {
+	return o
+}
+
+func (o PerimeterRouteSecureComputeNetworkArrayOutput) Index(i pulumi.IntInput) PerimeterRouteSecureComputeNetworkOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PerimeterRouteSecureComputeNetwork {
+		return vs[0].([]PerimeterRouteSecureComputeNetwork)[vs[1].(int)]
+	}).(PerimeterRouteSecureComputeNetworkOutput)
+}
+
 type ProjectDeploymentCheckSource struct {
 	// The external check name. Required for a `git-provider` source.
 	ExternalCheckName *string `pulumi:"externalCheckName"`
@@ -12609,9 +13431,9 @@ type ProjectGitRepository struct {
 	DeployHooks []ProjectGitRepositoryDeployHook `pulumi:"deployHooks"`
 	// By default, every commit pushed to the main branch will trigger a Production Deployment instead of the usual Preview Deployment. You can switch to a different branch here.
 	ProductionBranch *string `pulumi:"productionBranch"`
-	// The name of the git repository. For example: `vercel/next.js`.
+	// The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
 	Repo string `pulumi:"repo"`
-	// The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+	// The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
 	Type string `pulumi:"type"`
 }
 
@@ -12631,9 +13453,9 @@ type ProjectGitRepositoryArgs struct {
 	DeployHooks ProjectGitRepositoryDeployHookArrayInput `pulumi:"deployHooks"`
 	// By default, every commit pushed to the main branch will trigger a Production Deployment instead of the usual Preview Deployment. You can switch to a different branch here.
 	ProductionBranch pulumi.StringPtrInput `pulumi:"productionBranch"`
-	// The name of the git repository. For example: `vercel/next.js`.
+	// The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
 	Repo pulumi.StringInput `pulumi:"repo"`
-	// The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+	// The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -12724,12 +13546,12 @@ func (o ProjectGitRepositoryOutput) ProductionBranch() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProjectGitRepository) *string { return v.ProductionBranch }).(pulumi.StringPtrOutput)
 }
 
-// The name of the git repository. For example: `vercel/next.js`.
+// The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
 func (o ProjectGitRepositoryOutput) Repo() pulumi.StringOutput {
 	return o.ApplyT(func(v ProjectGitRepository) string { return v.Repo }).(pulumi.StringOutput)
 }
 
-// The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+// The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
 func (o ProjectGitRepositoryOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v ProjectGitRepository) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -12778,7 +13600,7 @@ func (o ProjectGitRepositoryPtrOutput) ProductionBranch() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// The name of the git repository. For example: `vercel/next.js`.
+// The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
 func (o ProjectGitRepositoryPtrOutput) Repo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProjectGitRepository) *string {
 		if v == nil {
@@ -12788,7 +13610,7 @@ func (o ProjectGitRepositoryPtrOutput) Repo() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+// The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
 func (o ProjectGitRepositoryPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProjectGitRepository) *string {
 		if v == nil {
@@ -18907,6 +19729,608 @@ func (o GetMicrofrontendGroupDefaultAppOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMicrofrontendGroupDefaultApp) string { return v.ProjectId }).(pulumi.StringOutput)
 }
 
+type GetPerimeterAuthorizedWorkload struct {
+	// Whether every project in the team is authorized.
+	AllProjects bool `pulumi:"allProjects"`
+	// The ID of the project. Null when `allProjects` is true.
+	ProjectId string `pulumi:"projectId"`
+	// The workload types that can use the Perimeter.
+	WorkloadTypes []string `pulumi:"workloadTypes"`
+}
+
+// GetPerimeterAuthorizedWorkloadInput is an input type that accepts GetPerimeterAuthorizedWorkloadArgs and GetPerimeterAuthorizedWorkloadOutput values.
+// You can construct a concrete instance of `GetPerimeterAuthorizedWorkloadInput` via:
+//
+//	GetPerimeterAuthorizedWorkloadArgs{...}
+type GetPerimeterAuthorizedWorkloadInput interface {
+	pulumi.Input
+
+	ToGetPerimeterAuthorizedWorkloadOutput() GetPerimeterAuthorizedWorkloadOutput
+	ToGetPerimeterAuthorizedWorkloadOutputWithContext(context.Context) GetPerimeterAuthorizedWorkloadOutput
+}
+
+type GetPerimeterAuthorizedWorkloadArgs struct {
+	// Whether every project in the team is authorized.
+	AllProjects pulumi.BoolInput `pulumi:"allProjects"`
+	// The ID of the project. Null when `allProjects` is true.
+	ProjectId pulumi.StringInput `pulumi:"projectId"`
+	// The workload types that can use the Perimeter.
+	WorkloadTypes pulumi.StringArrayInput `pulumi:"workloadTypes"`
+}
+
+func (GetPerimeterAuthorizedWorkloadArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterAuthorizedWorkload)(nil)).Elem()
+}
+
+func (i GetPerimeterAuthorizedWorkloadArgs) ToGetPerimeterAuthorizedWorkloadOutput() GetPerimeterAuthorizedWorkloadOutput {
+	return i.ToGetPerimeterAuthorizedWorkloadOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterAuthorizedWorkloadArgs) ToGetPerimeterAuthorizedWorkloadOutputWithContext(ctx context.Context) GetPerimeterAuthorizedWorkloadOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterAuthorizedWorkloadOutput)
+}
+
+// GetPerimeterAuthorizedWorkloadArrayInput is an input type that accepts GetPerimeterAuthorizedWorkloadArray and GetPerimeterAuthorizedWorkloadArrayOutput values.
+// You can construct a concrete instance of `GetPerimeterAuthorizedWorkloadArrayInput` via:
+//
+//	GetPerimeterAuthorizedWorkloadArray{ GetPerimeterAuthorizedWorkloadArgs{...} }
+type GetPerimeterAuthorizedWorkloadArrayInput interface {
+	pulumi.Input
+
+	ToGetPerimeterAuthorizedWorkloadArrayOutput() GetPerimeterAuthorizedWorkloadArrayOutput
+	ToGetPerimeterAuthorizedWorkloadArrayOutputWithContext(context.Context) GetPerimeterAuthorizedWorkloadArrayOutput
+}
+
+type GetPerimeterAuthorizedWorkloadArray []GetPerimeterAuthorizedWorkloadInput
+
+func (GetPerimeterAuthorizedWorkloadArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPerimeterAuthorizedWorkload)(nil)).Elem()
+}
+
+func (i GetPerimeterAuthorizedWorkloadArray) ToGetPerimeterAuthorizedWorkloadArrayOutput() GetPerimeterAuthorizedWorkloadArrayOutput {
+	return i.ToGetPerimeterAuthorizedWorkloadArrayOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterAuthorizedWorkloadArray) ToGetPerimeterAuthorizedWorkloadArrayOutputWithContext(ctx context.Context) GetPerimeterAuthorizedWorkloadArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterAuthorizedWorkloadArrayOutput)
+}
+
+type GetPerimeterAuthorizedWorkloadOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterAuthorizedWorkloadOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterAuthorizedWorkload)(nil)).Elem()
+}
+
+func (o GetPerimeterAuthorizedWorkloadOutput) ToGetPerimeterAuthorizedWorkloadOutput() GetPerimeterAuthorizedWorkloadOutput {
+	return o
+}
+
+func (o GetPerimeterAuthorizedWorkloadOutput) ToGetPerimeterAuthorizedWorkloadOutputWithContext(ctx context.Context) GetPerimeterAuthorizedWorkloadOutput {
+	return o
+}
+
+// Whether every project in the team is authorized.
+func (o GetPerimeterAuthorizedWorkloadOutput) AllProjects() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPerimeterAuthorizedWorkload) bool { return v.AllProjects }).(pulumi.BoolOutput)
+}
+
+// The ID of the project. Null when `allProjects` is true.
+func (o GetPerimeterAuthorizedWorkloadOutput) ProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPerimeterAuthorizedWorkload) string { return v.ProjectId }).(pulumi.StringOutput)
+}
+
+// The workload types that can use the Perimeter.
+func (o GetPerimeterAuthorizedWorkloadOutput) WorkloadTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPerimeterAuthorizedWorkload) []string { return v.WorkloadTypes }).(pulumi.StringArrayOutput)
+}
+
+type GetPerimeterAuthorizedWorkloadArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterAuthorizedWorkloadArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPerimeterAuthorizedWorkload)(nil)).Elem()
+}
+
+func (o GetPerimeterAuthorizedWorkloadArrayOutput) ToGetPerimeterAuthorizedWorkloadArrayOutput() GetPerimeterAuthorizedWorkloadArrayOutput {
+	return o
+}
+
+func (o GetPerimeterAuthorizedWorkloadArrayOutput) ToGetPerimeterAuthorizedWorkloadArrayOutputWithContext(ctx context.Context) GetPerimeterAuthorizedWorkloadArrayOutput {
+	return o
+}
+
+func (o GetPerimeterAuthorizedWorkloadArrayOutput) Index(i pulumi.IntInput) GetPerimeterAuthorizedWorkloadOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPerimeterAuthorizedWorkload {
+		return vs[0].([]GetPerimeterAuthorizedWorkload)[vs[1].(int)]
+	}).(GetPerimeterAuthorizedWorkloadOutput)
+}
+
+type GetPerimeterDefaultRoute struct {
+	// The Secure Compute networks traffic routes through.
+	SecureComputeNetworks []GetPerimeterDefaultRouteSecureComputeNetwork `pulumi:"secureComputeNetworks"`
+	// The route type. One of `directInternet` or `secureCompute`.
+	Type string `pulumi:"type"`
+}
+
+// GetPerimeterDefaultRouteInput is an input type that accepts GetPerimeterDefaultRouteArgs and GetPerimeterDefaultRouteOutput values.
+// You can construct a concrete instance of `GetPerimeterDefaultRouteInput` via:
+//
+//	GetPerimeterDefaultRouteArgs{...}
+type GetPerimeterDefaultRouteInput interface {
+	pulumi.Input
+
+	ToGetPerimeterDefaultRouteOutput() GetPerimeterDefaultRouteOutput
+	ToGetPerimeterDefaultRouteOutputWithContext(context.Context) GetPerimeterDefaultRouteOutput
+}
+
+type GetPerimeterDefaultRouteArgs struct {
+	// The Secure Compute networks traffic routes through.
+	SecureComputeNetworks GetPerimeterDefaultRouteSecureComputeNetworkArrayInput `pulumi:"secureComputeNetworks"`
+	// The route type. One of `directInternet` or `secureCompute`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetPerimeterDefaultRouteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterDefaultRoute)(nil)).Elem()
+}
+
+func (i GetPerimeterDefaultRouteArgs) ToGetPerimeterDefaultRouteOutput() GetPerimeterDefaultRouteOutput {
+	return i.ToGetPerimeterDefaultRouteOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterDefaultRouteArgs) ToGetPerimeterDefaultRouteOutputWithContext(ctx context.Context) GetPerimeterDefaultRouteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterDefaultRouteOutput)
+}
+
+type GetPerimeterDefaultRouteOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterDefaultRouteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterDefaultRoute)(nil)).Elem()
+}
+
+func (o GetPerimeterDefaultRouteOutput) ToGetPerimeterDefaultRouteOutput() GetPerimeterDefaultRouteOutput {
+	return o
+}
+
+func (o GetPerimeterDefaultRouteOutput) ToGetPerimeterDefaultRouteOutputWithContext(ctx context.Context) GetPerimeterDefaultRouteOutput {
+	return o
+}
+
+// The Secure Compute networks traffic routes through.
+func (o GetPerimeterDefaultRouteOutput) SecureComputeNetworks() GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return o.ApplyT(func(v GetPerimeterDefaultRoute) []GetPerimeterDefaultRouteSecureComputeNetwork {
+		return v.SecureComputeNetworks
+	}).(GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput)
+}
+
+// The route type. One of `directInternet` or `secureCompute`.
+func (o GetPerimeterDefaultRouteOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPerimeterDefaultRoute) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetPerimeterDefaultRouteSecureComputeNetwork struct {
+	// The ID of the Secure Compute network.
+	NetworkId string `pulumi:"networkId"`
+	// The Vercel region of the network, such as `iad1`.
+	Region string `pulumi:"region"`
+}
+
+// GetPerimeterDefaultRouteSecureComputeNetworkInput is an input type that accepts GetPerimeterDefaultRouteSecureComputeNetworkArgs and GetPerimeterDefaultRouteSecureComputeNetworkOutput values.
+// You can construct a concrete instance of `GetPerimeterDefaultRouteSecureComputeNetworkInput` via:
+//
+//	GetPerimeterDefaultRouteSecureComputeNetworkArgs{...}
+type GetPerimeterDefaultRouteSecureComputeNetworkInput interface {
+	pulumi.Input
+
+	ToGetPerimeterDefaultRouteSecureComputeNetworkOutput() GetPerimeterDefaultRouteSecureComputeNetworkOutput
+	ToGetPerimeterDefaultRouteSecureComputeNetworkOutputWithContext(context.Context) GetPerimeterDefaultRouteSecureComputeNetworkOutput
+}
+
+type GetPerimeterDefaultRouteSecureComputeNetworkArgs struct {
+	// The ID of the Secure Compute network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+	// The Vercel region of the network, such as `iad1`.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (GetPerimeterDefaultRouteSecureComputeNetworkArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterDefaultRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (i GetPerimeterDefaultRouteSecureComputeNetworkArgs) ToGetPerimeterDefaultRouteSecureComputeNetworkOutput() GetPerimeterDefaultRouteSecureComputeNetworkOutput {
+	return i.ToGetPerimeterDefaultRouteSecureComputeNetworkOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterDefaultRouteSecureComputeNetworkArgs) ToGetPerimeterDefaultRouteSecureComputeNetworkOutputWithContext(ctx context.Context) GetPerimeterDefaultRouteSecureComputeNetworkOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterDefaultRouteSecureComputeNetworkOutput)
+}
+
+// GetPerimeterDefaultRouteSecureComputeNetworkArrayInput is an input type that accepts GetPerimeterDefaultRouteSecureComputeNetworkArray and GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput values.
+// You can construct a concrete instance of `GetPerimeterDefaultRouteSecureComputeNetworkArrayInput` via:
+//
+//	GetPerimeterDefaultRouteSecureComputeNetworkArray{ GetPerimeterDefaultRouteSecureComputeNetworkArgs{...} }
+type GetPerimeterDefaultRouteSecureComputeNetworkArrayInput interface {
+	pulumi.Input
+
+	ToGetPerimeterDefaultRouteSecureComputeNetworkArrayOutput() GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput
+	ToGetPerimeterDefaultRouteSecureComputeNetworkArrayOutputWithContext(context.Context) GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput
+}
+
+type GetPerimeterDefaultRouteSecureComputeNetworkArray []GetPerimeterDefaultRouteSecureComputeNetworkInput
+
+func (GetPerimeterDefaultRouteSecureComputeNetworkArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPerimeterDefaultRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (i GetPerimeterDefaultRouteSecureComputeNetworkArray) ToGetPerimeterDefaultRouteSecureComputeNetworkArrayOutput() GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return i.ToGetPerimeterDefaultRouteSecureComputeNetworkArrayOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterDefaultRouteSecureComputeNetworkArray) ToGetPerimeterDefaultRouteSecureComputeNetworkArrayOutputWithContext(ctx context.Context) GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput)
+}
+
+type GetPerimeterDefaultRouteSecureComputeNetworkOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterDefaultRouteSecureComputeNetworkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterDefaultRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (o GetPerimeterDefaultRouteSecureComputeNetworkOutput) ToGetPerimeterDefaultRouteSecureComputeNetworkOutput() GetPerimeterDefaultRouteSecureComputeNetworkOutput {
+	return o
+}
+
+func (o GetPerimeterDefaultRouteSecureComputeNetworkOutput) ToGetPerimeterDefaultRouteSecureComputeNetworkOutputWithContext(ctx context.Context) GetPerimeterDefaultRouteSecureComputeNetworkOutput {
+	return o
+}
+
+// The ID of the Secure Compute network.
+func (o GetPerimeterDefaultRouteSecureComputeNetworkOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPerimeterDefaultRouteSecureComputeNetwork) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+// The Vercel region of the network, such as `iad1`.
+func (o GetPerimeterDefaultRouteSecureComputeNetworkOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPerimeterDefaultRouteSecureComputeNetwork) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPerimeterDefaultRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (o GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput) ToGetPerimeterDefaultRouteSecureComputeNetworkArrayOutput() GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return o
+}
+
+func (o GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput) ToGetPerimeterDefaultRouteSecureComputeNetworkArrayOutputWithContext(ctx context.Context) GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput {
+	return o
+}
+
+func (o GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput) Index(i pulumi.IntInput) GetPerimeterDefaultRouteSecureComputeNetworkOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPerimeterDefaultRouteSecureComputeNetwork {
+		return vs[0].([]GetPerimeterDefaultRouteSecureComputeNetwork)[vs[1].(int)]
+	}).(GetPerimeterDefaultRouteSecureComputeNetworkOutput)
+}
+
+type GetPerimeterPolicy struct {
+	// IPv4 CIDR ranges workloads can reach.
+	AllowedCidrs []string `pulumi:"allowedCidrs"`
+	// Domains workloads can reach over TLS.
+	AllowedDomains []string `pulumi:"allowedDomains"`
+	// Whether every outbound connection is blocked.
+	BlockAll bool `pulumi:"blockAll"`
+	// IPv4 CIDR ranges workloads cannot reach.
+	DeniedCidrs []string `pulumi:"deniedCidrs"`
+	// Domains workloads cannot reach.
+	DeniedDomains []string `pulumi:"deniedDomains"`
+}
+
+// GetPerimeterPolicyInput is an input type that accepts GetPerimeterPolicyArgs and GetPerimeterPolicyOutput values.
+// You can construct a concrete instance of `GetPerimeterPolicyInput` via:
+//
+//	GetPerimeterPolicyArgs{...}
+type GetPerimeterPolicyInput interface {
+	pulumi.Input
+
+	ToGetPerimeterPolicyOutput() GetPerimeterPolicyOutput
+	ToGetPerimeterPolicyOutputWithContext(context.Context) GetPerimeterPolicyOutput
+}
+
+type GetPerimeterPolicyArgs struct {
+	// IPv4 CIDR ranges workloads can reach.
+	AllowedCidrs pulumi.StringArrayInput `pulumi:"allowedCidrs"`
+	// Domains workloads can reach over TLS.
+	AllowedDomains pulumi.StringArrayInput `pulumi:"allowedDomains"`
+	// Whether every outbound connection is blocked.
+	BlockAll pulumi.BoolInput `pulumi:"blockAll"`
+	// IPv4 CIDR ranges workloads cannot reach.
+	DeniedCidrs pulumi.StringArrayInput `pulumi:"deniedCidrs"`
+	// Domains workloads cannot reach.
+	DeniedDomains pulumi.StringArrayInput `pulumi:"deniedDomains"`
+}
+
+func (GetPerimeterPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterPolicy)(nil)).Elem()
+}
+
+func (i GetPerimeterPolicyArgs) ToGetPerimeterPolicyOutput() GetPerimeterPolicyOutput {
+	return i.ToGetPerimeterPolicyOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterPolicyArgs) ToGetPerimeterPolicyOutputWithContext(ctx context.Context) GetPerimeterPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterPolicyOutput)
+}
+
+type GetPerimeterPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterPolicy)(nil)).Elem()
+}
+
+func (o GetPerimeterPolicyOutput) ToGetPerimeterPolicyOutput() GetPerimeterPolicyOutput {
+	return o
+}
+
+func (o GetPerimeterPolicyOutput) ToGetPerimeterPolicyOutputWithContext(ctx context.Context) GetPerimeterPolicyOutput {
+	return o
+}
+
+// IPv4 CIDR ranges workloads can reach.
+func (o GetPerimeterPolicyOutput) AllowedCidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPerimeterPolicy) []string { return v.AllowedCidrs }).(pulumi.StringArrayOutput)
+}
+
+// Domains workloads can reach over TLS.
+func (o GetPerimeterPolicyOutput) AllowedDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPerimeterPolicy) []string { return v.AllowedDomains }).(pulumi.StringArrayOutput)
+}
+
+// Whether every outbound connection is blocked.
+func (o GetPerimeterPolicyOutput) BlockAll() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPerimeterPolicy) bool { return v.BlockAll }).(pulumi.BoolOutput)
+}
+
+// IPv4 CIDR ranges workloads cannot reach.
+func (o GetPerimeterPolicyOutput) DeniedCidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPerimeterPolicy) []string { return v.DeniedCidrs }).(pulumi.StringArrayOutput)
+}
+
+// Domains workloads cannot reach.
+func (o GetPerimeterPolicyOutput) DeniedDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPerimeterPolicy) []string { return v.DeniedDomains }).(pulumi.StringArrayOutput)
+}
+
+type GetPerimeterRoute struct {
+	// IPv4 CIDR ranges matched.
+	Cidrs []string `pulumi:"cidrs"`
+	// Domains matched against the TLS SNI or HTTP Host.
+	Domains []string `pulumi:"domains"`
+	// The Secure Compute networks matching traffic routes through.
+	SecureComputeNetworks []GetPerimeterRouteSecureComputeNetwork `pulumi:"secureComputeNetworks"`
+	// Where matching traffic goes. One of `default`, `directInternet`, or `secureCompute`.
+	Type string `pulumi:"type"`
+}
+
+// GetPerimeterRouteInput is an input type that accepts GetPerimeterRouteArgs and GetPerimeterRouteOutput values.
+// You can construct a concrete instance of `GetPerimeterRouteInput` via:
+//
+//	GetPerimeterRouteArgs{...}
+type GetPerimeterRouteInput interface {
+	pulumi.Input
+
+	ToGetPerimeterRouteOutput() GetPerimeterRouteOutput
+	ToGetPerimeterRouteOutputWithContext(context.Context) GetPerimeterRouteOutput
+}
+
+type GetPerimeterRouteArgs struct {
+	// IPv4 CIDR ranges matched.
+	Cidrs pulumi.StringArrayInput `pulumi:"cidrs"`
+	// Domains matched against the TLS SNI or HTTP Host.
+	Domains pulumi.StringArrayInput `pulumi:"domains"`
+	// The Secure Compute networks matching traffic routes through.
+	SecureComputeNetworks GetPerimeterRouteSecureComputeNetworkArrayInput `pulumi:"secureComputeNetworks"`
+	// Where matching traffic goes. One of `default`, `directInternet`, or `secureCompute`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetPerimeterRouteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterRoute)(nil)).Elem()
+}
+
+func (i GetPerimeterRouteArgs) ToGetPerimeterRouteOutput() GetPerimeterRouteOutput {
+	return i.ToGetPerimeterRouteOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterRouteArgs) ToGetPerimeterRouteOutputWithContext(ctx context.Context) GetPerimeterRouteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterRouteOutput)
+}
+
+// GetPerimeterRouteArrayInput is an input type that accepts GetPerimeterRouteArray and GetPerimeterRouteArrayOutput values.
+// You can construct a concrete instance of `GetPerimeterRouteArrayInput` via:
+//
+//	GetPerimeterRouteArray{ GetPerimeterRouteArgs{...} }
+type GetPerimeterRouteArrayInput interface {
+	pulumi.Input
+
+	ToGetPerimeterRouteArrayOutput() GetPerimeterRouteArrayOutput
+	ToGetPerimeterRouteArrayOutputWithContext(context.Context) GetPerimeterRouteArrayOutput
+}
+
+type GetPerimeterRouteArray []GetPerimeterRouteInput
+
+func (GetPerimeterRouteArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPerimeterRoute)(nil)).Elem()
+}
+
+func (i GetPerimeterRouteArray) ToGetPerimeterRouteArrayOutput() GetPerimeterRouteArrayOutput {
+	return i.ToGetPerimeterRouteArrayOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterRouteArray) ToGetPerimeterRouteArrayOutputWithContext(ctx context.Context) GetPerimeterRouteArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterRouteArrayOutput)
+}
+
+type GetPerimeterRouteOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterRouteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterRoute)(nil)).Elem()
+}
+
+func (o GetPerimeterRouteOutput) ToGetPerimeterRouteOutput() GetPerimeterRouteOutput {
+	return o
+}
+
+func (o GetPerimeterRouteOutput) ToGetPerimeterRouteOutputWithContext(ctx context.Context) GetPerimeterRouteOutput {
+	return o
+}
+
+// IPv4 CIDR ranges matched.
+func (o GetPerimeterRouteOutput) Cidrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPerimeterRoute) []string { return v.Cidrs }).(pulumi.StringArrayOutput)
+}
+
+// Domains matched against the TLS SNI or HTTP Host.
+func (o GetPerimeterRouteOutput) Domains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPerimeterRoute) []string { return v.Domains }).(pulumi.StringArrayOutput)
+}
+
+// The Secure Compute networks matching traffic routes through.
+func (o GetPerimeterRouteOutput) SecureComputeNetworks() GetPerimeterRouteSecureComputeNetworkArrayOutput {
+	return o.ApplyT(func(v GetPerimeterRoute) []GetPerimeterRouteSecureComputeNetwork { return v.SecureComputeNetworks }).(GetPerimeterRouteSecureComputeNetworkArrayOutput)
+}
+
+// Where matching traffic goes. One of `default`, `directInternet`, or `secureCompute`.
+func (o GetPerimeterRouteOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPerimeterRoute) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetPerimeterRouteArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterRouteArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPerimeterRoute)(nil)).Elem()
+}
+
+func (o GetPerimeterRouteArrayOutput) ToGetPerimeterRouteArrayOutput() GetPerimeterRouteArrayOutput {
+	return o
+}
+
+func (o GetPerimeterRouteArrayOutput) ToGetPerimeterRouteArrayOutputWithContext(ctx context.Context) GetPerimeterRouteArrayOutput {
+	return o
+}
+
+func (o GetPerimeterRouteArrayOutput) Index(i pulumi.IntInput) GetPerimeterRouteOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPerimeterRoute {
+		return vs[0].([]GetPerimeterRoute)[vs[1].(int)]
+	}).(GetPerimeterRouteOutput)
+}
+
+type GetPerimeterRouteSecureComputeNetwork struct {
+	// The ID of the Secure Compute network.
+	NetworkId string `pulumi:"networkId"`
+	// The Vercel region of the network, such as `iad1`.
+	Region string `pulumi:"region"`
+}
+
+// GetPerimeterRouteSecureComputeNetworkInput is an input type that accepts GetPerimeterRouteSecureComputeNetworkArgs and GetPerimeterRouteSecureComputeNetworkOutput values.
+// You can construct a concrete instance of `GetPerimeterRouteSecureComputeNetworkInput` via:
+//
+//	GetPerimeterRouteSecureComputeNetworkArgs{...}
+type GetPerimeterRouteSecureComputeNetworkInput interface {
+	pulumi.Input
+
+	ToGetPerimeterRouteSecureComputeNetworkOutput() GetPerimeterRouteSecureComputeNetworkOutput
+	ToGetPerimeterRouteSecureComputeNetworkOutputWithContext(context.Context) GetPerimeterRouteSecureComputeNetworkOutput
+}
+
+type GetPerimeterRouteSecureComputeNetworkArgs struct {
+	// The ID of the Secure Compute network.
+	NetworkId pulumi.StringInput `pulumi:"networkId"`
+	// The Vercel region of the network, such as `iad1`.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (GetPerimeterRouteSecureComputeNetworkArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (i GetPerimeterRouteSecureComputeNetworkArgs) ToGetPerimeterRouteSecureComputeNetworkOutput() GetPerimeterRouteSecureComputeNetworkOutput {
+	return i.ToGetPerimeterRouteSecureComputeNetworkOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterRouteSecureComputeNetworkArgs) ToGetPerimeterRouteSecureComputeNetworkOutputWithContext(ctx context.Context) GetPerimeterRouteSecureComputeNetworkOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterRouteSecureComputeNetworkOutput)
+}
+
+// GetPerimeterRouteSecureComputeNetworkArrayInput is an input type that accepts GetPerimeterRouteSecureComputeNetworkArray and GetPerimeterRouteSecureComputeNetworkArrayOutput values.
+// You can construct a concrete instance of `GetPerimeterRouteSecureComputeNetworkArrayInput` via:
+//
+//	GetPerimeterRouteSecureComputeNetworkArray{ GetPerimeterRouteSecureComputeNetworkArgs{...} }
+type GetPerimeterRouteSecureComputeNetworkArrayInput interface {
+	pulumi.Input
+
+	ToGetPerimeterRouteSecureComputeNetworkArrayOutput() GetPerimeterRouteSecureComputeNetworkArrayOutput
+	ToGetPerimeterRouteSecureComputeNetworkArrayOutputWithContext(context.Context) GetPerimeterRouteSecureComputeNetworkArrayOutput
+}
+
+type GetPerimeterRouteSecureComputeNetworkArray []GetPerimeterRouteSecureComputeNetworkInput
+
+func (GetPerimeterRouteSecureComputeNetworkArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPerimeterRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (i GetPerimeterRouteSecureComputeNetworkArray) ToGetPerimeterRouteSecureComputeNetworkArrayOutput() GetPerimeterRouteSecureComputeNetworkArrayOutput {
+	return i.ToGetPerimeterRouteSecureComputeNetworkArrayOutputWithContext(context.Background())
+}
+
+func (i GetPerimeterRouteSecureComputeNetworkArray) ToGetPerimeterRouteSecureComputeNetworkArrayOutputWithContext(ctx context.Context) GetPerimeterRouteSecureComputeNetworkArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPerimeterRouteSecureComputeNetworkArrayOutput)
+}
+
+type GetPerimeterRouteSecureComputeNetworkOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterRouteSecureComputeNetworkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPerimeterRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (o GetPerimeterRouteSecureComputeNetworkOutput) ToGetPerimeterRouteSecureComputeNetworkOutput() GetPerimeterRouteSecureComputeNetworkOutput {
+	return o
+}
+
+func (o GetPerimeterRouteSecureComputeNetworkOutput) ToGetPerimeterRouteSecureComputeNetworkOutputWithContext(ctx context.Context) GetPerimeterRouteSecureComputeNetworkOutput {
+	return o
+}
+
+// The ID of the Secure Compute network.
+func (o GetPerimeterRouteSecureComputeNetworkOutput) NetworkId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPerimeterRouteSecureComputeNetwork) string { return v.NetworkId }).(pulumi.StringOutput)
+}
+
+// The Vercel region of the network, such as `iad1`.
+func (o GetPerimeterRouteSecureComputeNetworkOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPerimeterRouteSecureComputeNetwork) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type GetPerimeterRouteSecureComputeNetworkArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPerimeterRouteSecureComputeNetworkArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPerimeterRouteSecureComputeNetwork)(nil)).Elem()
+}
+
+func (o GetPerimeterRouteSecureComputeNetworkArrayOutput) ToGetPerimeterRouteSecureComputeNetworkArrayOutput() GetPerimeterRouteSecureComputeNetworkArrayOutput {
+	return o
+}
+
+func (o GetPerimeterRouteSecureComputeNetworkArrayOutput) ToGetPerimeterRouteSecureComputeNetworkArrayOutputWithContext(ctx context.Context) GetPerimeterRouteSecureComputeNetworkArrayOutput {
+	return o
+}
+
+func (o GetPerimeterRouteSecureComputeNetworkArrayOutput) Index(i pulumi.IntInput) GetPerimeterRouteSecureComputeNetworkOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPerimeterRouteSecureComputeNetwork {
+		return vs[0].([]GetPerimeterRouteSecureComputeNetwork)[vs[1].(int)]
+	}).(GetPerimeterRouteSecureComputeNetworkOutput)
+}
+
 type GetProjectEnvironment struct {
 	// A comment explaining what the environment variable is for.
 	Comment string `pulumi:"comment"`
@@ -19295,7 +20719,7 @@ type GetProjectGitRepository struct {
 	ProductionBranch string `pulumi:"productionBranch"`
 	// The name of the git repository. For example: `vercel/next.js`.
 	Repo string `pulumi:"repo"`
-	// The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+	// The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
 	Type string `pulumi:"type"`
 }
 
@@ -19317,7 +20741,7 @@ type GetProjectGitRepositoryArgs struct {
 	ProductionBranch pulumi.StringInput `pulumi:"productionBranch"`
 	// The name of the git repository. For example: `vercel/next.js`.
 	Repo pulumi.StringInput `pulumi:"repo"`
-	// The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+	// The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -19362,7 +20786,7 @@ func (o GetProjectGitRepositoryOutput) Repo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectGitRepository) string { return v.Repo }).(pulumi.StringOutput)
 }
 
-// The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+// The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
 func (o GetProjectGitRepositoryOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectGitRepository) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -23356,6 +24780,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OidcFederationPolicyClaimValueArrayInput)(nil)).Elem(), OidcFederationPolicyClaimValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OidcFederationPolicyResourcesInput)(nil)).Elem(), OidcFederationPolicyResourcesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OidcFederationPolicyResourcesPtrInput)(nil)).Elem(), OidcFederationPolicyResourcesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterAuthorizedWorkloadInput)(nil)).Elem(), PerimeterAuthorizedWorkloadArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterAuthorizedWorkloadArrayInput)(nil)).Elem(), PerimeterAuthorizedWorkloadArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterDefaultRouteInput)(nil)).Elem(), PerimeterDefaultRouteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterDefaultRoutePtrInput)(nil)).Elem(), PerimeterDefaultRouteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterDefaultRouteSecureComputeNetworkInput)(nil)).Elem(), PerimeterDefaultRouteSecureComputeNetworkArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterDefaultRouteSecureComputeNetworkArrayInput)(nil)).Elem(), PerimeterDefaultRouteSecureComputeNetworkArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterPolicyInput)(nil)).Elem(), PerimeterPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterPolicyPtrInput)(nil)).Elem(), PerimeterPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterRouteInput)(nil)).Elem(), PerimeterRouteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterRouteArrayInput)(nil)).Elem(), PerimeterRouteArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterRouteSecureComputeNetworkInput)(nil)).Elem(), PerimeterRouteSecureComputeNetworkArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PerimeterRouteSecureComputeNetworkArrayInput)(nil)).Elem(), PerimeterRouteSecureComputeNetworkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectDeploymentCheckSourceInput)(nil)).Elem(), ProjectDeploymentCheckSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectDeploymentCheckSourcePtrInput)(nil)).Elem(), ProjectDeploymentCheckSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectDeploymentCheckSourceSelectionInput)(nil)).Elem(), ProjectDeploymentCheckSourceSelectionArgs{})
@@ -23470,6 +24906,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLogDrainSamplingRuleInput)(nil)).Elem(), GetLogDrainSamplingRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLogDrainSamplingRuleArrayInput)(nil)).Elem(), GetLogDrainSamplingRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMicrofrontendGroupDefaultAppInput)(nil)).Elem(), GetMicrofrontendGroupDefaultAppArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterAuthorizedWorkloadInput)(nil)).Elem(), GetPerimeterAuthorizedWorkloadArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterAuthorizedWorkloadArrayInput)(nil)).Elem(), GetPerimeterAuthorizedWorkloadArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterDefaultRouteInput)(nil)).Elem(), GetPerimeterDefaultRouteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterDefaultRouteSecureComputeNetworkInput)(nil)).Elem(), GetPerimeterDefaultRouteSecureComputeNetworkArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterDefaultRouteSecureComputeNetworkArrayInput)(nil)).Elem(), GetPerimeterDefaultRouteSecureComputeNetworkArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterPolicyInput)(nil)).Elem(), GetPerimeterPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterRouteInput)(nil)).Elem(), GetPerimeterRouteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterRouteArrayInput)(nil)).Elem(), GetPerimeterRouteArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterRouteSecureComputeNetworkInput)(nil)).Elem(), GetPerimeterRouteSecureComputeNetworkArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPerimeterRouteSecureComputeNetworkArrayInput)(nil)).Elem(), GetPerimeterRouteSecureComputeNetworkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectEnvironmentInput)(nil)).Elem(), GetProjectEnvironmentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectEnvironmentArrayInput)(nil)).Elem(), GetProjectEnvironmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectGitCommentsInput)(nil)).Elem(), GetProjectGitCommentsArgs{})
@@ -23668,6 +25114,18 @@ func init() {
 	pulumi.RegisterOutputType(OidcFederationPolicyClaimValueArrayOutput{})
 	pulumi.RegisterOutputType(OidcFederationPolicyResourcesOutput{})
 	pulumi.RegisterOutputType(OidcFederationPolicyResourcesPtrOutput{})
+	pulumi.RegisterOutputType(PerimeterAuthorizedWorkloadOutput{})
+	pulumi.RegisterOutputType(PerimeterAuthorizedWorkloadArrayOutput{})
+	pulumi.RegisterOutputType(PerimeterDefaultRouteOutput{})
+	pulumi.RegisterOutputType(PerimeterDefaultRoutePtrOutput{})
+	pulumi.RegisterOutputType(PerimeterDefaultRouteSecureComputeNetworkOutput{})
+	pulumi.RegisterOutputType(PerimeterDefaultRouteSecureComputeNetworkArrayOutput{})
+	pulumi.RegisterOutputType(PerimeterPolicyOutput{})
+	pulumi.RegisterOutputType(PerimeterPolicyPtrOutput{})
+	pulumi.RegisterOutputType(PerimeterRouteOutput{})
+	pulumi.RegisterOutputType(PerimeterRouteArrayOutput{})
+	pulumi.RegisterOutputType(PerimeterRouteSecureComputeNetworkOutput{})
+	pulumi.RegisterOutputType(PerimeterRouteSecureComputeNetworkArrayOutput{})
 	pulumi.RegisterOutputType(ProjectDeploymentCheckSourceOutput{})
 	pulumi.RegisterOutputType(ProjectDeploymentCheckSourcePtrOutput{})
 	pulumi.RegisterOutputType(ProjectDeploymentCheckSourceSelectionOutput{})
@@ -23782,6 +25240,16 @@ func init() {
 	pulumi.RegisterOutputType(GetLogDrainSamplingRuleOutput{})
 	pulumi.RegisterOutputType(GetLogDrainSamplingRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetMicrofrontendGroupDefaultAppOutput{})
+	pulumi.RegisterOutputType(GetPerimeterAuthorizedWorkloadOutput{})
+	pulumi.RegisterOutputType(GetPerimeterAuthorizedWorkloadArrayOutput{})
+	pulumi.RegisterOutputType(GetPerimeterDefaultRouteOutput{})
+	pulumi.RegisterOutputType(GetPerimeterDefaultRouteSecureComputeNetworkOutput{})
+	pulumi.RegisterOutputType(GetPerimeterDefaultRouteSecureComputeNetworkArrayOutput{})
+	pulumi.RegisterOutputType(GetPerimeterPolicyOutput{})
+	pulumi.RegisterOutputType(GetPerimeterRouteOutput{})
+	pulumi.RegisterOutputType(GetPerimeterRouteArrayOutput{})
+	pulumi.RegisterOutputType(GetPerimeterRouteSecureComputeNetworkOutput{})
+	pulumi.RegisterOutputType(GetPerimeterRouteSecureComputeNetworkArrayOutput{})
 	pulumi.RegisterOutputType(GetProjectEnvironmentOutput{})
 	pulumi.RegisterOutputType(GetProjectEnvironmentArrayOutput{})
 	pulumi.RegisterOutputType(GetProjectGitCommentsOutput{})

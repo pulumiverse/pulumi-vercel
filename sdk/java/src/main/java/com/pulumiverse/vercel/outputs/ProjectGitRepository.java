@@ -25,12 +25,12 @@ public final class ProjectGitRepository {
      */
     private @Nullable String productionBranch;
     /**
-     * @return The name of the git repository. For example: `vercel/next.js`.
+     * @return The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
      * 
      */
     private String repo;
     /**
-     * @return The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+     * @return The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
      * 
      */
     private String type;
@@ -51,14 +51,14 @@ public final class ProjectGitRepository {
         return Optional.ofNullable(this.productionBranch);
     }
     /**
-     * @return The name of the git repository. For example: `vercel/next.js`.
+     * @return The name of the Git repository, for example `vercel/next.js`. For Cursor Origin, use `workspace/repository`.
      * 
      */
     public String repo() {
         return this.repo;
     }
     /**
-     * @return The git provider of the repository. Must be either `github`, `gitlab`, or `bitbucket`.
+     * @return The Git provider of the repository. One of `github`, `gitlab`, `bitbucket`, or `cursor-origin`.
      * 
      */
     public String type() {

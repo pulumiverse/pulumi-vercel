@@ -103,6 +103,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &KmsSigningKey{}
 	case "vercel:index/logDrain:LogDrain":
 		r = &LogDrain{}
+	case "vercel:index/marketplaceInstallation:MarketplaceInstallation":
+		r = &MarketplaceInstallation{}
+	case "vercel:index/marketplaceResourceConnection:MarketplaceResourceConnection":
+		r = &MarketplaceResourceConnection{}
 	case "vercel:index/microfrontendGroup:MicrofrontendGroup":
 		r = &MicrofrontendGroup{}
 	case "vercel:index/microfrontendGroupMembership:MicrofrontendGroupMembership":
@@ -123,6 +127,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &OidcFederationPolicy{}
 	case "vercel:index/organizationTeam:OrganizationTeam":
 		r = &OrganizationTeam{}
+	case "vercel:index/perimeter:Perimeter":
+		r = &Perimeter{}
 	case "vercel:index/project:Project":
 		r = &Project{}
 	case "vercel:index/projectCrons:ProjectCrons":
@@ -417,6 +423,16 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"vercel",
+		"index/marketplaceInstallation",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
+		"index/marketplaceResourceConnection",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
 		"index/microfrontendGroup",
 		&module{version},
 	)
@@ -463,6 +479,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"vercel",
 		"index/organizationTeam",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
+		"index/perimeter",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

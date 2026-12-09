@@ -304,7 +304,7 @@ class GetProjectResult:
     @pulumi.getter(name="gitRepository")
     def git_repository(self) -> 'outputs.GetProjectGitRepositoryResult':
         """
-        The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed. This requires the corresponding Vercel for [Github](https://vercel.com/docs/concepts/git/vercel-for-github), [Gitlab](https://vercel.com/docs/concepts/git/vercel-for-gitlab) or [Bitbucket](https://vercel.com/docs/concepts/git/vercel-for-bitbucket) plugins to be installed.
+        The Git repository connected to the project. Pushes to this repository can trigger deployments automatically.
         """
         return pulumi.get(self, "git_repository")
 

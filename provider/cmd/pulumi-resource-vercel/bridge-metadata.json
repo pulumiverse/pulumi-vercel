@@ -359,6 +359,19 @@
                     }
                 }
             },
+            "vercel_marketplace_installation": {
+                "current": "vercel:index/marketplaceInstallation:MarketplaceInstallation",
+                "majorVersion": 5
+            },
+            "vercel_marketplace_resource_connection": {
+                "current": "vercel:index/marketplaceResourceConnection:MarketplaceResourceConnection",
+                "majorVersion": 5,
+                "fields": {
+                    "environments": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "vercel_microfrontend_group": {
                 "current": "vercel:index/microfrontendGroup:MicrofrontendGroup",
                 "majorVersion": 5
@@ -454,6 +467,61 @@
             "vercel_organization_team": {
                 "current": "vercel:index/organizationTeam:OrganizationTeam",
                 "majorVersion": 5
+            },
+            "vercel_perimeter": {
+                "current": "vercel:index/perimeter:Perimeter",
+                "majorVersion": 5,
+                "fields": {
+                    "authorized_workload": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "workload_types": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "default_route": {
+                        "fields": {
+                            "secure_compute_network": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "policy": {
+                        "fields": {
+                            "allowed_cidrs": {
+                                "maxItemsOne": false
+                            },
+                            "allowed_domains": {
+                                "maxItemsOne": false
+                            },
+                            "denied_cidrs": {
+                                "maxItemsOne": false
+                            },
+                            "denied_domains": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "route": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "cidrs": {
+                                    "maxItemsOne": false
+                                },
+                                "domains": {
+                                    "maxItemsOne": false
+                                },
+                                "secure_compute_network": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
             },
             "vercel_project": {
                 "current": "vercel:index/project:Project",
@@ -1057,6 +1125,22 @@
                     }
                 }
             },
+            "vercel_marketplace_installation": {
+                "current": "vercel:index/getMarketplaceInstallation:getMarketplaceInstallation",
+                "majorVersion": 5
+            },
+            "vercel_marketplace_integration": {
+                "current": "vercel:index/getMarketplaceIntegration:getMarketplaceIntegration",
+                "majorVersion": 5
+            },
+            "vercel_marketplace_product": {
+                "current": "vercel:index/getMarketplaceProduct:getMarketplaceProduct",
+                "majorVersion": 5
+            },
+            "vercel_marketplace_resource": {
+                "current": "vercel:index/getMarketplaceResource:getMarketplaceResource",
+                "majorVersion": 5
+            },
             "vercel_microfrontend_group": {
                 "current": "vercel:index/getMicrofrontendGroup:getMicrofrontendGroup",
                 "majorVersion": 5
@@ -1074,6 +1158,61 @@
                     },
                     "egress_ip_addresses": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "vercel_perimeter": {
+                "current": "vercel:index/getPerimeter:getPerimeter",
+                "majorVersion": 5,
+                "fields": {
+                    "authorized_workload": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "workload_types": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "default_route": {
+                        "fields": {
+                            "secure_compute_network": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "policy": {
+                        "fields": {
+                            "allowed_cidrs": {
+                                "maxItemsOne": false
+                            },
+                            "allowed_domains": {
+                                "maxItemsOne": false
+                            },
+                            "denied_cidrs": {
+                                "maxItemsOne": false
+                            },
+                            "denied_domains": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "route": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "cidrs": {
+                                    "maxItemsOne": false
+                                },
+                                "domains": {
+                                    "maxItemsOne": false
+                                },
+                                "secure_compute_network": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
