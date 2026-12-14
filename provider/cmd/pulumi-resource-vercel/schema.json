@@ -63,6 +63,19 @@
                 "description": "The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).",
                 "secret": true
             },
+            "oidcPolicyId": {
+                "type": "string",
+                "description": "The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable."
+            },
+            "oidcToken": {
+                "type": "string",
+                "description": "An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an \u003cspan pulumi-lang-nodejs=\"`apiToken`\" pulumi-lang-dotnet=\"`ApiToken`\" pulumi-lang-go=\"`apiToken`\" pulumi-lang-python=\"`api_token`\" pulumi-lang-yaml=\"`apiToken`\" pulumi-lang-java=\"`apiToken`\"\u003e`api_token`\u003c/span\u003e. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires \u003cspan pulumi-lang-nodejs=\"`team`\" pulumi-lang-dotnet=\"`Team`\" pulumi-lang-go=\"`team`\" pulumi-lang-python=\"`team`\" pulumi-lang-yaml=\"`team`\" pulumi-lang-java=\"`team`\"\u003e`team`\u003c/span\u003e, and an OIDC federation policy for the Vercel CLI on that team that matches the token.",
+                "secret": true
+            },
+            "oidcTokenFilePath": {
+                "type": "string",
+                "description": "The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over \u003cspan pulumi-lang-nodejs=\"`oidcToken`\" pulumi-lang-dotnet=\"`OidcToken`\" pulumi-lang-go=\"`oidcToken`\" pulumi-lang-python=\"`oidc_token`\" pulumi-lang-yaml=\"`oidcToken`\" pulumi-lang-java=\"`oidcToken`\"\u003e`oidc_token`\u003c/span\u003e when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable."
+            },
             "team": {
                 "type": "string",
                 "description": "The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard."
@@ -5222,6 +5235,19 @@
                 "description": "The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).",
                 "secret": true
             },
+            "oidcPolicyId": {
+                "type": "string",
+                "description": "The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable."
+            },
+            "oidcToken": {
+                "type": "string",
+                "description": "An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an \u003cspan pulumi-lang-nodejs=\"`apiToken`\" pulumi-lang-dotnet=\"`ApiToken`\" pulumi-lang-go=\"`apiToken`\" pulumi-lang-python=\"`api_token`\" pulumi-lang-yaml=\"`apiToken`\" pulumi-lang-java=\"`apiToken`\"\u003e`api_token`\u003c/span\u003e. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires \u003cspan pulumi-lang-nodejs=\"`team`\" pulumi-lang-dotnet=\"`Team`\" pulumi-lang-go=\"`team`\" pulumi-lang-python=\"`team`\" pulumi-lang-yaml=\"`team`\" pulumi-lang-java=\"`team`\"\u003e`team`\u003c/span\u003e, and an OIDC federation policy for the Vercel CLI on that team that matches the token.",
+                "secret": true
+            },
+            "oidcTokenFilePath": {
+                "type": "string",
+                "description": "The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over \u003cspan pulumi-lang-nodejs=\"`oidcToken`\" pulumi-lang-dotnet=\"`OidcToken`\" pulumi-lang-go=\"`oidcToken`\" pulumi-lang-python=\"`oidc_token`\" pulumi-lang-yaml=\"`oidcToken`\" pulumi-lang-java=\"`oidcToken`\"\u003e`oidc_token`\u003c/span\u003e when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable."
+            },
             "team": {
                 "type": "string",
                 "description": "The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard."
@@ -5232,6 +5258,19 @@
                 "type": "string",
                 "description": "The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).",
                 "secret": true
+            },
+            "oidcPolicyId": {
+                "type": "string",
+                "description": "The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable."
+            },
+            "oidcToken": {
+                "type": "string",
+                "description": "An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an \u003cspan pulumi-lang-nodejs=\"`apiToken`\" pulumi-lang-dotnet=\"`ApiToken`\" pulumi-lang-go=\"`apiToken`\" pulumi-lang-python=\"`api_token`\" pulumi-lang-yaml=\"`apiToken`\" pulumi-lang-java=\"`apiToken`\"\u003e`api_token`\u003c/span\u003e. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires \u003cspan pulumi-lang-nodejs=\"`team`\" pulumi-lang-dotnet=\"`Team`\" pulumi-lang-go=\"`team`\" pulumi-lang-python=\"`team`\" pulumi-lang-yaml=\"`team`\" pulumi-lang-java=\"`team`\"\u003e`team`\u003c/span\u003e, and an OIDC federation policy for the Vercel CLI on that team that matches the token.",
+                "secret": true
+            },
+            "oidcTokenFilePath": {
+                "type": "string",
+                "description": "The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over \u003cspan pulumi-lang-nodejs=\"`oidcToken`\" pulumi-lang-dotnet=\"`OidcToken`\" pulumi-lang-go=\"`oidcToken`\" pulumi-lang-python=\"`oidc_token`\" pulumi-lang-yaml=\"`oidcToken`\" pulumi-lang-java=\"`oidcToken`\"\u003e`oidc_token`\u003c/span\u003e when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable."
             },
             "team": {
                 "type": "string",
