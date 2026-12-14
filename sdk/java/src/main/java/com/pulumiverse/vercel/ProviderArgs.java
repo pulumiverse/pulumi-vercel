@@ -31,6 +31,51 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable.
+     * 
+     */
+    @Import(name="oidcPolicyId")
+    private @Nullable Output<String> oidcPolicyId;
+
+    /**
+     * @return The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable.
+     * 
+     */
+    public Optional<Output<String>> oidcPolicyId() {
+        return Optional.ofNullable(this.oidcPolicyId);
+    }
+
+    /**
+     * An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * 
+     */
+    @Import(name="oidcToken")
+    private @Nullable Output<String> oidcToken;
+
+    /**
+     * @return An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * 
+     */
+    public Optional<Output<String>> oidcToken() {
+        return Optional.ofNullable(this.oidcToken);
+    }
+
+    /**
+     * The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over `oidcToken` when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable.
+     * 
+     */
+    @Import(name="oidcTokenFilePath")
+    private @Nullable Output<String> oidcTokenFilePath;
+
+    /**
+     * @return The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over `oidcToken` when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable.
+     * 
+     */
+    public Optional<Output<String>> oidcTokenFilePath() {
+        return Optional.ofNullable(this.oidcTokenFilePath);
+    }
+
+    /**
      * The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
      * 
      */
@@ -49,6 +94,9 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
 
     private ProviderArgs(ProviderArgs $) {
         this.apiToken = $.apiToken;
+        this.oidcPolicyId = $.oidcPolicyId;
+        this.oidcToken = $.oidcToken;
+        this.oidcTokenFilePath = $.oidcTokenFilePath;
         this.team = $.team;
     }
 
@@ -89,6 +137,69 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder apiToken(String apiToken) {
             return apiToken(Output.of(apiToken));
+        }
+
+        /**
+         * @param oidcPolicyId The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcPolicyId(@Nullable Output<String> oidcPolicyId) {
+            $.oidcPolicyId = oidcPolicyId;
+            return this;
+        }
+
+        /**
+         * @param oidcPolicyId The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcPolicyId(String oidcPolicyId) {
+            return oidcPolicyId(Output.of(oidcPolicyId));
+        }
+
+        /**
+         * @param oidcToken An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcToken(@Nullable Output<String> oidcToken) {
+            $.oidcToken = oidcToken;
+            return this;
+        }
+
+        /**
+         * @param oidcToken An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcToken(String oidcToken) {
+            return oidcToken(Output.of(oidcToken));
+        }
+
+        /**
+         * @param oidcTokenFilePath The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over `oidcToken` when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcTokenFilePath(@Nullable Output<String> oidcTokenFilePath) {
+            $.oidcTokenFilePath = oidcTokenFilePath;
+            return this;
+        }
+
+        /**
+         * @param oidcTokenFilePath The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over `oidcToken` when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oidcTokenFilePath(String oidcTokenFilePath) {
+            return oidcTokenFilePath(Output.of(oidcTokenFilePath));
         }
 
         /**

@@ -30,6 +30,18 @@ export class Provider extends pulumi.ProviderResource {
      */
     declare public readonly apiToken: pulumi.Output<string | undefined>;
     /**
+     * The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable.
+     */
+    declare public readonly oidcPolicyId: pulumi.Output<string | undefined>;
+    /**
+     * An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     */
+    declare public readonly oidcToken: pulumi.Output<string | undefined>;
+    /**
+     * The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over `oidcToken` when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable.
+     */
+    declare public readonly oidcTokenFilePath: pulumi.Output<string | undefined>;
+    /**
      * The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
      */
     declare public readonly team: pulumi.Output<string | undefined>;
@@ -46,10 +58,13 @@ export class Provider extends pulumi.ProviderResource {
         opts = opts || {};
         {
             resourceInputs["apiToken"] = args?.apiToken ? pulumi.secret(args.apiToken) : undefined;
+            resourceInputs["oidcPolicyId"] = args?.oidcPolicyId;
+            resourceInputs["oidcToken"] = args?.oidcToken ? pulumi.secret(args.oidcToken) : undefined;
+            resourceInputs["oidcTokenFilePath"] = args?.oidcTokenFilePath;
             resourceInputs["team"] = args?.team;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["apiToken"] };
+        const secretOpts = { additionalSecretOutputs: ["apiToken", "oidcToken"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Provider.__pulumiType, name, resourceInputs, opts);
     }
@@ -72,6 +87,18 @@ export interface ProviderArgs {
      * The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).
      */
     apiToken?: pulumi.Input<string>;
+    /**
+     * The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable.
+     */
+    oidcPolicyId?: pulumi.Input<string>;
+    /**
+     * An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     */
+    oidcToken?: pulumi.Input<string>;
+    /**
+     * The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over `oidcToken` when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable.
+     */
+    oidcTokenFilePath?: pulumi.Input<string>;
     /**
      * The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
      */

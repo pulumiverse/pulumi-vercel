@@ -38,6 +38,48 @@ public class Provider extends com.pulumi.resources.ProviderResource {
         return Codegen.optional(this.apiToken);
     }
     /**
+     * The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable.
+     * 
+     */
+    @Export(name="oidcPolicyId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> oidcPolicyId;
+
+    /**
+     * @return The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable.
+     * 
+     */
+    public Output<Optional<String>> oidcPolicyId() {
+        return Codegen.optional(this.oidcPolicyId);
+    }
+    /**
+     * An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * 
+     */
+    @Export(name="oidcToken", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> oidcToken;
+
+    /**
+     * @return An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * 
+     */
+    public Output<Optional<String>> oidcToken() {
+        return Codegen.optional(this.oidcToken);
+    }
+    /**
+     * The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over `oidcToken` when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable.
+     * 
+     */
+    @Export(name="oidcTokenFilePath", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> oidcTokenFilePath;
+
+    /**
+     * @return The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over `oidcToken` when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable.
+     * 
+     */
+    public Output<Optional<String>> oidcTokenFilePath() {
+        return Codegen.optional(this.oidcTokenFilePath);
+    }
+    /**
      * The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
      * 
      */
@@ -89,7 +131,8 @@ public class Provider extends com.pulumi.resources.ProviderResource {
             .version(Utilities.getVersion())
             .pluginDownloadURL("github://api.github.com/pulumiverse")
             .additionalSecretOutputs(List.of(
-                "apiToken"
+                "apiToken",
+                "oidcToken"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

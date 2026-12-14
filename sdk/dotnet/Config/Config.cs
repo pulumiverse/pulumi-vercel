@@ -42,6 +42,36 @@ namespace Pulumiverse.Vercel
             set => _apiToken.Set(value);
         }
 
+        private static readonly __Value<string?> _oidcPolicyId = new __Value<string?>(() => __config.Get("oidcPolicyId"));
+        /// <summary>
+        /// The ID of the OIDC federation policy to exchange the OIDC token with. Only needed when more than one policy of the team matches the token. This can also be specified with the `VERCEL_TERRAFORM_OIDC_POLICY_ID` shell environment variable.
+        /// </summary>
+        public static string? OidcPolicyId
+        {
+            get => _oidcPolicyId.Get();
+            set => _oidcPolicyId.Set(value);
+        }
+
+        private static readonly __Value<string?> _oidcToken = new __Value<string?>(() => __config.Get("oidcToken"));
+        /// <summary>
+        /// An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `ApiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `Team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+        /// </summary>
+        public static string? OidcToken
+        {
+            get => _oidcToken.Get();
+            set => _oidcToken.Set(value);
+        }
+
+        private static readonly __Value<string?> _oidcTokenFilePath = new __Value<string?>(() => __config.Get("oidcTokenFilePath"));
+        /// <summary>
+        /// The path to a file containing the OIDC token to exchange for a short-lived Vercel access token. The file is read again every time the access token is about to expire, so prefer it over `OidcToken` when the OIDC token is rotated during a run. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN_FILE_PATH` shell environment variable.
+        /// </summary>
+        public static string? OidcTokenFilePath
+        {
+            get => _oidcTokenFilePath.Get();
+            set => _oidcTokenFilePath.Set(value);
+        }
+
         private static readonly __Value<string?> _team = new __Value<string?>(() => __config.Get("team"));
         /// <summary>
         /// The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
