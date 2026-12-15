@@ -32,7 +32,7 @@ namespace Pulumiverse.Vercel
         public Output<string?> OidcPolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `ApiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `Team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+        /// An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `ApiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `Team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
         /// </summary>
         [Output("oidcToken")]
         public Output<string?> OidcToken { get; private set; } = null!;
@@ -115,7 +115,7 @@ namespace Pulumiverse.Vercel
         private Input<string>? _oidcToken;
 
         /// <summary>
-        /// An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `ApiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `Team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+        /// An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `ApiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `Team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
         /// </summary>
         public Input<string>? OidcToken
         {

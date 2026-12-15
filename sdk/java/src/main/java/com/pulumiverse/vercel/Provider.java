@@ -52,14 +52,14 @@ public class Provider extends com.pulumi.resources.ProviderResource {
         return Codegen.optional(this.oidcPolicyId);
     }
     /**
-     * An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
      * 
      */
     @Export(name="oidcToken", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> oidcToken;
 
     /**
-     * @return An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * @return An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
      * 
      */
     public Output<Optional<String>> oidcToken() {
