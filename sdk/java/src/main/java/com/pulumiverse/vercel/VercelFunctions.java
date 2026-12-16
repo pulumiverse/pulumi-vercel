@@ -35,8 +35,10 @@ import com.pulumiverse.vercel.inputs.GetCustomEnvironmentArgs;
 import com.pulumiverse.vercel.inputs.GetCustomEnvironmentPlainArgs;
 import com.pulumiverse.vercel.inputs.GetDeploymentArgs;
 import com.pulumiverse.vercel.inputs.GetDeploymentPlainArgs;
+import com.pulumiverse.vercel.inputs.GetDomainArgs;
 import com.pulumiverse.vercel.inputs.GetDomainConfigArgs;
 import com.pulumiverse.vercel.inputs.GetDomainConfigPlainArgs;
+import com.pulumiverse.vercel.inputs.GetDomainPlainArgs;
 import com.pulumiverse.vercel.inputs.GetDsyncGroupsArgs;
 import com.pulumiverse.vercel.inputs.GetDsyncGroupsPlainArgs;
 import com.pulumiverse.vercel.inputs.GetEdgeConfigArgs;
@@ -131,6 +133,7 @@ import com.pulumiverse.vercel.outputs.GetConnectApplicationResult;
 import com.pulumiverse.vercel.outputs.GetCustomEnvironmentResult;
 import com.pulumiverse.vercel.outputs.GetDeploymentResult;
 import com.pulumiverse.vercel.outputs.GetDomainConfigResult;
+import com.pulumiverse.vercel.outputs.GetDomainResult;
 import com.pulumiverse.vercel.outputs.GetDsyncGroupsResult;
 import com.pulumiverse.vercel.outputs.GetEdgeConfigItemResult;
 import com.pulumiverse.vercel.outputs.GetEdgeConfigResult;
@@ -2995,6 +2998,216 @@ public final class VercelFunctions {
      */
     public static CompletableFuture<GetDeploymentResult> getDeploymentPlain(GetDeploymentPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("vercel:index/getDeployment:getDeployment", TypeShape.of(GetDeploymentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up an apex domain on a Vercel account or team without managing it. For project-specific DNS recommendations and configuration status, use `vercel.getDomainConfig`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetDomainArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Look up a domain already on the team, for example in a separate DNS stack.
+     *         final var example = VercelFunctions.getDomain(GetDomainArgs.builder()
+     *             .name("example.com")
+     *             .build());
+     * 
+     *         ctx.export("currentNameservers", example.nameservers());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDomainResult> getDomain(GetDomainArgs args) {
+        return getDomain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up an apex domain on a Vercel account or team without managing it. For project-specific DNS recommendations and configuration status, use `vercel.getDomainConfig`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetDomainArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Look up a domain already on the team, for example in a separate DNS stack.
+     *         final var example = VercelFunctions.getDomain(GetDomainArgs.builder()
+     *             .name("example.com")
+     *             .build());
+     * 
+     *         ctx.export("currentNameservers", example.nameservers());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDomainResult> getDomainPlain(GetDomainPlainArgs args) {
+        return getDomainPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Looks up an apex domain on a Vercel account or team without managing it. For project-specific DNS recommendations and configuration status, use `vercel.getDomainConfig`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetDomainArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Look up a domain already on the team, for example in a separate DNS stack.
+     *         final var example = VercelFunctions.getDomain(GetDomainArgs.builder()
+     *             .name("example.com")
+     *             .build());
+     * 
+     *         ctx.export("currentNameservers", example.nameservers());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDomainResult> getDomain(GetDomainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getDomain:getDomain", TypeShape.of(GetDomainResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up an apex domain on a Vercel account or team without managing it. For project-specific DNS recommendations and configuration status, use `vercel.getDomainConfig`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetDomainArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Look up a domain already on the team, for example in a separate DNS stack.
+     *         final var example = VercelFunctions.getDomain(GetDomainArgs.builder()
+     *             .name("example.com")
+     *             .build());
+     * 
+     *         ctx.export("currentNameservers", example.nameservers());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetDomainResult> getDomain(GetDomainArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("vercel:index/getDomain:getDomain", TypeShape.of(GetDomainResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Looks up an apex domain on a Vercel account or team without managing it. For project-specific DNS recommendations and configuration status, use `vercel.getDomainConfig`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.vercel.VercelFunctions;
+     * import com.pulumi.vercel.inputs.GetDomainArgs;
+     * import java.util.List;
+     * import java.util.ArrayList;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Look up a domain already on the team, for example in a separate DNS stack.
+     *         final var example = VercelFunctions.getDomain(GetDomainArgs.builder()
+     *             .name("example.com")
+     *             .build());
+     * 
+     *         ctx.export("currentNameservers", example.nameservers());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetDomainResult> getDomainPlain(GetDomainPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("vercel:index/getDomain:getDomain", TypeShape.of(GetDomainResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Provides domain configuration information for a Vercel project.

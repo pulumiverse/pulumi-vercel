@@ -63,6 +63,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DeploymentProtectionException{}
 	case "vercel:index/dnsRecord:DnsRecord":
 		r = &DnsRecord{}
+	case "vercel:index/domain:Domain":
+		r = &Domain{}
 	case "vercel:index/edgeConfig:EdgeConfig":
 		r = &EdgeConfig{}
 	case "vercel:index/edgeConfigItem:EdgeConfigItem":
@@ -319,6 +321,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"vercel",
 		"index/dnsRecord",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"vercel",
+		"index/domain",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
