@@ -180,6 +180,21 @@
                 "current": "vercel:index/dnsRecord:DnsRecord",
                 "majorVersion": 5
             },
+            "vercel_domain": {
+                "current": "vercel:index/domain:Domain",
+                "majorVersion": 5,
+                "fields": {
+                    "custom_nameservers": {
+                        "maxItemsOne": false
+                    },
+                    "intended_nameservers": {
+                        "maxItemsOne": false
+                    },
+                    "nameservers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "vercel_edge_config": {
                 "current": "vercel:index/edgeConfig:EdgeConfig",
                 "majorVersion": 5
@@ -987,6 +1002,21 @@
                 "majorVersion": 5,
                 "fields": {
                     "domains": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "vercel_domain": {
+                "current": "vercel:index/getDomain:getDomain",
+                "majorVersion": 5,
+                "fields": {
+                    "custom_nameservers": {
+                        "maxItemsOne": false
+                    },
+                    "intended_nameservers": {
+                        "maxItemsOne": false
+                    },
+                    "nameservers": {
                         "maxItemsOne": false
                     }
                 }
