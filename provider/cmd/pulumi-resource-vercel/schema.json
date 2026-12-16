@@ -7472,6 +7472,132 @@
                 "type": "object"
             }
         },
+        "vercel:index/domain:Domain": {
+            "description": "Adds an apex domain you already own to a Vercel account or team. This does not buy, renew, transfer or cancel a registration. To route traffic to a project, use \u003cspan pulumi-lang-nodejs=\"`vercel.ProjectDomain`\" pulumi-lang-dotnet=\"`vercel.ProjectDomain`\" pulumi-lang-go=\"`ProjectDomain`\" pulumi-lang-python=\"`ProjectDomain`\" pulumi-lang-yaml=\"`vercel.ProjectDomain`\" pulumi-lang-java=\"`vercel.ProjectDomain`\"\u003e`vercel.ProjectDomain`\u003c/span\u003e.\n\nIf the domain is already on the team, import it or use the \u003cspan pulumi-lang-nodejs=\"`vercel.Domain`\" pulumi-lang-dotnet=\"`vercel.Domain`\" pulumi-lang-go=\"`Domain`\" pulumi-lang-python=\"`Domain`\" pulumi-lang-yaml=\"`vercel.Domain`\" pulumi-lang-java=\"`vercel.Domain`\"\u003e`vercel.Domain`\u003c/span\u003e data source.\n\n\u003e Deleting or replacing this resource removes the domain from the account and can disrupt DNS and aliases. Remove project domains first and move DNS away from Vercel before disabling a live zone. Vercel blocks removal of unexpired domains purchased through Vercel.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\n// Connect a domain registered elsewhere. Keep DNS at the current provider.\nconst example = new vercel.Domain(\"example\", {name: \"example.com\"});\n// To host DNS on Vercel, enable the zone and recreate your records before\n// switching nameservers at the registrar.\nconst hosted = new vercel.Domain(\"hosted\", {\n    name: \"example.org\",\n    zone: true,\n});\n// Create a TXT record at _verification.example.org once the zone is ready.\nconst verification = new vercel.DnsRecord(\"verification\", {\n    domain: hosted.name,\n    name: \"_verification\",\n    type: \"TXT\",\n    value: \"replace-with-your-verification-token\",\n});\nexport const nameserversForRegistrar = hosted.intendedNameservers;\n```\n```python\nimport pulumi\nimport pulumiverse_vercel as vercel\n\n# Connect a domain registered elsewhere. Keep DNS at the current provider.\nexample = vercel.Domain(\"example\", name=\"example.com\")\n# To host DNS on Vercel, enable the zone and recreate your records before\n# switching nameservers at the registrar.\nhosted = vercel.Domain(\"hosted\",\n    name=\"example.org\",\n    zone=True)\n# Create a TXT record at _verification.example.org once the zone is ready.\nverification = vercel.DnsRecord(\"verification\",\n    domain=hosted.name,\n    name=\"_verification\",\n    type=\"TXT\",\n    value=\"replace-with-your-verification-token\")\npulumi.export(\"nameserversForRegistrar\", hosted.intended_nameservers)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Connect a domain registered elsewhere. Keep DNS at the current provider.\n    var example = new Vercel.Domain(\"example\", new()\n    {\n        Name = \"example.com\",\n    });\n\n    // To host DNS on Vercel, enable the zone and recreate your records before\n    // switching nameservers at the registrar.\n    var hosted = new Vercel.Domain(\"hosted\", new()\n    {\n        Name = \"example.org\",\n        Zone = true,\n    });\n\n    // Create a TXT record at _verification.example.org once the zone is ready.\n    var verification = new Vercel.DnsRecord(\"verification\", new()\n    {\n        Domain = hosted.Name,\n        Name = \"_verification\",\n        Type = \"TXT\",\n        Value = \"replace-with-your-verification-token\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"nameserversForRegistrar\"] = hosted.IntendedNameservers,\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Connect a domain registered elsewhere. Keep DNS at the current provider.\n\t\t_, err := vercel.NewDomain(ctx, \"example\", \u0026vercel.DomainArgs{\n\t\t\tName: pulumi.String(\"example.com\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// To host DNS on Vercel, enable the zone and recreate your records before\n\t\t// switching nameservers at the registrar.\n\t\thosted, err := vercel.NewDomain(ctx, \"hosted\", \u0026vercel.DomainArgs{\n\t\t\tName: pulumi.String(\"example.org\"),\n\t\t\tZone: pulumi.Bool(true),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Create a TXT record at _verification.example.org once the zone is ready.\n\t\t_, err = vercel.NewDnsRecord(ctx, \"verification\", \u0026vercel.DnsRecordArgs{\n\t\t\tDomain: hosted.Name,\n\t\t\tName:   pulumi.String(\"_verification\"),\n\t\t\tType:   pulumi.String(\"TXT\"),\n\t\t\tValue:  pulumi.String(\"replace-with-your-verification-token\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"nameserversForRegistrar\", hosted.IntendedNameservers)\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumiverse.vercel.Domain;\nimport com.pulumiverse.vercel.DomainArgs;\nimport com.pulumiverse.vercel.DnsRecord;\nimport com.pulumiverse.vercel.DnsRecordArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Connect a domain registered elsewhere. Keep DNS at the current provider.\n        var example = new Domain(\"example\", DomainArgs.builder()\n            .name(\"example.com\")\n            .build());\n\n        // To host DNS on Vercel, enable the zone and recreate your records before\n        // switching nameservers at the registrar.\n        var hosted = new Domain(\"hosted\", DomainArgs.builder()\n            .name(\"example.org\")\n            .zone(true)\n            .build());\n\n        // Create a TXT record at _verification.example.org once the zone is ready.\n        var verification = new DnsRecord(\"verification\", DnsRecordArgs.builder()\n            .domain(hosted.name())\n            .name(\"_verification\")\n            .type(\"TXT\")\n            .value(\"replace-with-your-verification-token\")\n            .build());\n\n        ctx.export(\"nameserversForRegistrar\", hosted.intendedNameservers());\n    }\n}\n```\n```yaml\nresources:\n  # Connect a domain registered elsewhere. Keep DNS at the current provider.\n  example:\n    type: vercel:Domain\n    properties:\n      name: example.com\n  # To host DNS on Vercel, enable the zone and recreate your records before\n  # switching nameservers at the registrar.\n  hosted:\n    type: vercel:Domain\n    properties:\n      name: example.org\n      zone: true\n  # Create a TXT record at _verification.example.org once the zone is ready.\n  verification:\n    type: vercel:DnsRecord\n    properties:\n      domain: ${hosted.name}\n      name: _verification\n      type: TXT\n      value: replace-with-your-verification-token\noutputs:\n  nameserversForRegistrar: ${hosted.intendedNameservers}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nIf importing into a personal account, or with a team configured on\nthe provider, simply use the domain name.\n\n```sh\n$ pulumi import vercel:index/domain:Domain example example.com\n```\n\nAlternatively, you can import via the\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003eand domain name.\n-\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003ecan be found in the team \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\"\u003e`settings`\u003c/span\u003e tab in the Vercel UI.\n\n```sh\n$ pulumi import vercel:index/domain:Domain example team_xxxxxxxxxxxxxxxxxxxxxxxx/example.com\n```\n\n",
+            "properties": {
+                "boughtAt": {
+                    "type": "integer",
+                    "description": "Timestamp in milliseconds when the domain was purchased, if it was purchased through Vercel.\n"
+                },
+                "createdAt": {
+                    "type": "integer",
+                    "description": "Unix timestamp in milliseconds when the domain was added to Vercel.\n"
+                },
+                "customNameservers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.\n"
+                },
+                "expiresAt": {
+                    "type": "integer",
+                    "description": "Timestamp in milliseconds at which the domain is set to expire. Null if not bought with Vercel.\n"
+                },
+                "intendedNameservers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "A list of the intended nameservers for the domain to point to Vercel DNS.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The lowercase apex domain name, such as `example.com`. Use Punycode for internationalized names.\n"
+                },
+                "nameservers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "A list of the current nameservers of the domain.\n"
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The ID of the team the domain should exist under. Required when configuring a team resource if a default team has not been set in the provider.\n"
+                },
+                "zone": {
+                    "type": "boolean",
+                    "description": "Whether to enable a Vercel DNS zone. Omit to use the API default on creation and preserve the existing setting on import. When enabled, Terraform waits for Vercel to assign nameservers. You must still configure them at your registrar.\n"
+                }
+            },
+            "required": [
+                "boughtAt",
+                "createdAt",
+                "customNameservers",
+                "expiresAt",
+                "intendedNameservers",
+                "name",
+                "nameservers",
+                "teamId",
+                "zone"
+            ],
+            "inputProperties": {
+                "name": {
+                    "type": "string",
+                    "description": "The lowercase apex domain name, such as `example.com`. Use Punycode for internationalized names.\n"
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The ID of the team the domain should exist under. Required when configuring a team resource if a default team has not been set in the provider.\n"
+                },
+                "zone": {
+                    "type": "boolean",
+                    "description": "Whether to enable a Vercel DNS zone. Omit to use the API default on creation and preserve the existing setting on import. When enabled, Terraform waits for Vercel to assign nameservers. You must still configure them at your registrar.\n"
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Domain resources.\n",
+                "properties": {
+                    "boughtAt": {
+                        "type": "integer",
+                        "description": "Timestamp in milliseconds when the domain was purchased, if it was purchased through Vercel.\n"
+                    },
+                    "createdAt": {
+                        "type": "integer",
+                        "description": "Unix timestamp in milliseconds when the domain was added to Vercel.\n"
+                    },
+                    "customNameservers": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.\n"
+                    },
+                    "expiresAt": {
+                        "type": "integer",
+                        "description": "Timestamp in milliseconds at which the domain is set to expire. Null if not bought with Vercel.\n"
+                    },
+                    "intendedNameservers": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "A list of the intended nameservers for the domain to point to Vercel DNS.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The lowercase apex domain name, such as `example.com`. Use Punycode for internationalized names.\n"
+                    },
+                    "nameservers": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "A list of the current nameservers of the domain.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The ID of the team the domain should exist under. Required when configuring a team resource if a default team has not been set in the provider.\n"
+                    },
+                    "zone": {
+                        "type": "boolean",
+                        "description": "Whether to enable a Vercel DNS zone. Omit to use the API default on creation and preserve the existing setting on import. When enabled, Terraform waits for Vercel to assign nameservers. You must still configure them at your registrar.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "vercel:index/edgeConfig:EdgeConfig": {
             "description": "Provides an Edge Config resource.\n\nAn Edge Config is a global data store that enables experimentation with feature flags, A/B testing, critical redirects, and more.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\nconst example = new vercel.EdgeConfig(\"example\", {name: \"example\"});\nconst exampleProject = new vercel.Project(\"example\", {name: \"edge-config-example\"});\nconst exampleEdgeConfigToken = new vercel.EdgeConfigToken(\"example\", {\n    edgeConfigId: example.id,\n    label: \"example token\",\n});\nconst exampleProjectEnvironmentVariable = new vercel.ProjectEnvironmentVariable(\"example\", {\n    projectId: exampleProject.id,\n    targets: [\n        \"production\",\n        \"preview\",\n    ],\n    sensitive: true,\n    key: \"EDGE_CONFIG\",\n    value: exampleEdgeConfigToken.connectionString,\n});\n```\n```python\nimport pulumi\nimport pulumiverse_vercel as vercel\n\nexample = vercel.EdgeConfig(\"example\", name=\"example\")\nexample_project = vercel.Project(\"example\", name=\"edge-config-example\")\nexample_edge_config_token = vercel.EdgeConfigToken(\"example\",\n    edge_config_id=example.id,\n    label=\"example token\")\nexample_project_environment_variable = vercel.ProjectEnvironmentVariable(\"example\",\n    project_id=example_project.id,\n    targets=[\n        \"production\",\n        \"preview\",\n    ],\n    sensitive=True,\n    key=\"EDGE_CONFIG\",\n    value=example_edge_config_token.connection_string)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Vercel.EdgeConfig(\"example\", new()\n    {\n        Name = \"example\",\n    });\n\n    var exampleProject = new Vercel.Project(\"example\", new()\n    {\n        Name = \"edge-config-example\",\n    });\n\n    var exampleEdgeConfigToken = new Vercel.EdgeConfigToken(\"example\", new()\n    {\n        EdgeConfigId = example.Id,\n        Label = \"example token\",\n    });\n\n    var exampleProjectEnvironmentVariable = new Vercel.ProjectEnvironmentVariable(\"example\", new()\n    {\n        ProjectId = exampleProject.Id,\n        Targets = new[]\n        {\n            \"production\",\n            \"preview\",\n        },\n        Sensitive = true,\n        Key = \"EDGE_CONFIG\",\n        Value = exampleEdgeConfigToken.ConnectionString,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := vercel.NewEdgeConfig(ctx, \"example\", \u0026vercel.EdgeConfigArgs{\n\t\t\tName: pulumi.String(\"example\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\texampleProject, err := vercel.NewProject(ctx, \"example\", \u0026vercel.ProjectArgs{\n\t\t\tName: pulumi.String(\"edge-config-example\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\texampleEdgeConfigToken, err := vercel.NewEdgeConfigToken(ctx, \"example\", \u0026vercel.EdgeConfigTokenArgs{\n\t\t\tEdgeConfigId: example.ID(),\n\t\t\tLabel:        pulumi.String(\"example token\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = vercel.NewProjectEnvironmentVariable(ctx, \"example\", \u0026vercel.ProjectEnvironmentVariableArgs{\n\t\t\tProjectId: exampleProject.ID(),\n\t\t\tTargets: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"production\"),\n\t\t\t\tpulumi.String(\"preview\"),\n\t\t\t},\n\t\t\tSensitive: pulumi.Bool(true),\n\t\t\tKey:       pulumi.String(\"EDGE_CONFIG\"),\n\t\t\tValue:     exampleEdgeConfigToken.ConnectionString,\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumiverse.vercel.EdgeConfig;\nimport com.pulumiverse.vercel.EdgeConfigArgs;\nimport com.pulumiverse.vercel.Project;\nimport com.pulumiverse.vercel.ProjectArgs;\nimport com.pulumiverse.vercel.EdgeConfigToken;\nimport com.pulumiverse.vercel.EdgeConfigTokenArgs;\nimport com.pulumiverse.vercel.ProjectEnvironmentVariable;\nimport com.pulumiverse.vercel.ProjectEnvironmentVariableArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new EdgeConfig(\"example\", EdgeConfigArgs.builder()\n            .name(\"example\")\n            .build());\n\n        var exampleProject = new Project(\"exampleProject\", ProjectArgs.builder()\n            .name(\"edge-config-example\")\n            .build());\n\n        var exampleEdgeConfigToken = new EdgeConfigToken(\"exampleEdgeConfigToken\", EdgeConfigTokenArgs.builder()\n            .edgeConfigId(example.id())\n            .label(\"example token\")\n            .build());\n\n        var exampleProjectEnvironmentVariable = new ProjectEnvironmentVariable(\"exampleProjectEnvironmentVariable\", ProjectEnvironmentVariableArgs.builder()\n            .projectId(exampleProject.id())\n            .targets(            \n                \"production\",\n                \"preview\")\n            .sensitive(true)\n            .key(\"EDGE_CONFIG\")\n            .value(exampleEdgeConfigToken.connectionString())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: vercel:EdgeConfig\n    properties:\n      name: example\n  exampleProject:\n    type: vercel:Project\n    name: example\n    properties:\n      name: edge-config-example\n  exampleEdgeConfigToken:\n    type: vercel:EdgeConfigToken\n    name: example\n    properties:\n      edgeConfigId: ${example.id}\n      label: example token\n  exampleProjectEnvironmentVariable:\n    type: vercel:ProjectEnvironmentVariable\n    name: example\n    properties:\n      projectId: ${exampleProject.id}\n      targets:\n        - production\n        - preview\n      sensitive: true\n      key: EDGE_CONFIG\n      value: ${exampleEdgeConfigToken.connectionString}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nIf importing into a personal account, or with a team configured on\nthe provider, simply use the edge config id.\n-\u003cspan pulumi-lang-nodejs=\" edgeConfigId \" pulumi-lang-dotnet=\" EdgeConfigId \" pulumi-lang-go=\" edgeConfigId \" pulumi-lang-python=\" edge_config_id \" pulumi-lang-yaml=\" edgeConfigId \" pulumi-lang-java=\" edgeConfigId \"\u003e edge_config_id \u003c/span\u003ecan be found by navigating to the Edge Config in the Vercel UI. It should begin with `ecfg_`.\n\n```sh\n$ pulumi import vercel:index/edgeConfig:EdgeConfig example ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\nAlternatively, you can import via the\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003eand edge_config_id.\n-\u003cspan pulumi-lang-nodejs=\" teamId \" pulumi-lang-dotnet=\" TeamId \" pulumi-lang-go=\" teamId \" pulumi-lang-python=\" team_id \" pulumi-lang-yaml=\" teamId \" pulumi-lang-java=\" teamId \"\u003e team_id \u003c/span\u003ecan be found in the team \u003cspan pulumi-lang-nodejs=\"`settings`\" pulumi-lang-dotnet=\"`Settings`\" pulumi-lang-go=\"`settings`\" pulumi-lang-python=\"`settings`\" pulumi-lang-yaml=\"`settings`\" pulumi-lang-java=\"`settings`\"\u003e`settings`\u003c/span\u003e tab in the Vercel UI.\n-\u003cspan pulumi-lang-nodejs=\" edgeConfigId \" pulumi-lang-dotnet=\" EdgeConfigId \" pulumi-lang-go=\" edgeConfigId \" pulumi-lang-python=\" edge_config_id \" pulumi-lang-yaml=\" edgeConfigId \" pulumi-lang-java=\" edgeConfigId \"\u003e edge_config_id \u003c/span\u003ecan be found by navigating to the Edge Config in the Vercel UI. It should begin with `ecfg_`.\n\n```sh\n$ pulumi import vercel:index/edgeConfig:EdgeConfig example team_xxxxxxxxxxxxxxxxxxxxxxxx/ecfg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx\n```\n\n",
             "properties": {
@@ -15091,6 +15217,93 @@
                     "ref",
                     "teamId",
                     "url"
+                ],
+                "type": "object"
+            }
+        },
+        "vercel:index/getDomain:getDomain": {
+            "description": "Looks up an apex domain on a Vercel account or team without managing it. For project-specific DNS recommendations and configuration status, use \u003cspan pulumi-lang-nodejs=\"`vercel.getDomainConfig`\" pulumi-lang-dotnet=\"`vercel.getDomainConfig`\" pulumi-lang-go=\"`getDomainConfig`\" pulumi-lang-python=\"`get_domain_config`\" pulumi-lang-yaml=\"`vercel.getDomainConfig`\" pulumi-lang-java=\"`vercel.getDomainConfig`\"\u003e`vercel.getDomainConfig`\u003c/span\u003e.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as vercel from \"@pulumiverse/vercel\";\n\n// Look up a domain already on the team, for example in a separate DNS stack.\nconst example = vercel.getDomain({\n    name: \"example.com\",\n});\nexport const currentNameservers = example.then(example =\u003e example.nameservers);\n```\n```python\nimport pulumi\nimport pulumi_vercel as vercel\n\n# Look up a domain already on the team, for example in a separate DNS stack.\nexample = vercel.get_domain(name=\"example.com\")\npulumi.export(\"currentNameservers\", example.nameservers)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Vercel = Pulumiverse.Vercel;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Look up a domain already on the team, for example in a separate DNS stack.\n    var example = Vercel.GetDomain.Invoke(new()\n    {\n        Name = \"example.com\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"currentNameservers\"] = example.Apply(getDomainResult =\u003e getDomainResult.Nameservers),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumiverse/pulumi-vercel/sdk/v5/go/vercel\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Look up a domain already on the team, for example in a separate DNS stack.\n\t\texample, err := vercel.LookupDomain(ctx, \u0026vercel.LookupDomainArgs{\n\t\t\tName: \"example.com\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"currentNameservers\", example.Nameservers)\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.vercel.VercelFunctions;\nimport com.pulumi.vercel.inputs.GetDomainArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Look up a domain already on the team, for example in a separate DNS stack.\n        final var example = VercelFunctions.getDomain(GetDomainArgs.builder()\n            .name(\"example.com\")\n            .build());\n\n        ctx.export(\"currentNameservers\", example.nameservers());\n    }\n}\n```\n```yaml\nvariables:\n  # Look up a domain already on the team, for example in a separate DNS stack.\n  example:\n    fn::invoke:\n      function: vercel:getDomain\n      arguments:\n        name: example.com\noutputs:\n  currentNameservers: ${example.nameservers}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getDomain.\n",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "The lowercase apex domain name, such as `example.com`. Use Punycode for internationalized names.\n"
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The ID of the team the domain exists under. Required when configuring a team resource if a default team has not been set in the provider.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getDomain.\n",
+                "properties": {
+                    "boughtAt": {
+                        "description": "Timestamp in milliseconds when the domain was purchased, if it was purchased through Vercel.\n",
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "description": "Unix timestamp in milliseconds when the domain was added to Vercel.\n",
+                        "type": "integer"
+                    },
+                    "customNameservers": {
+                        "description": "A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "expiresAt": {
+                        "description": "Timestamp in milliseconds at which the domain is set to expire. Null if not bought with Vercel.\n",
+                        "type": "integer"
+                    },
+                    "id": {
+                        "description": "The unique identifier of the domain.\n",
+                        "type": "string"
+                    },
+                    "intendedNameservers": {
+                        "description": "A list of the intended nameservers for the domain to point to Vercel DNS.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "name": {
+                        "description": "The lowercase apex domain name, such as `example.com`. Use Punycode for internationalized names.\n",
+                        "type": "string"
+                    },
+                    "nameservers": {
+                        "description": "A list of the current nameservers of the domain.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "teamId": {
+                        "description": "The ID of the team the domain exists under. Required when configuring a team resource if a default team has not been set in the provider.\n",
+                        "type": "string"
+                    },
+                    "zone": {
+                        "description": "Whether a DNS zone has been created for the domain on Vercel.\n",
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "boughtAt",
+                    "createdAt",
+                    "customNameservers",
+                    "expiresAt",
+                    "id",
+                    "intendedNameservers",
+                    "name",
+                    "nameservers",
+                    "teamId",
+                    "zone"
                 ],
                 "type": "object"
             }

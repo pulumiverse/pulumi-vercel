@@ -27,6 +27,7 @@ from .custom_monitor import *
 from .deployment import *
 from .deployment_protection_exception import *
 from .dns_record import *
+from .domain import *
 from .edge_config import *
 from .edge_config_item import *
 from .edge_config_schema import *
@@ -51,6 +52,7 @@ from .get_bulk_redirects import *
 from .get_connect_application import *
 from .get_custom_environment import *
 from .get_deployment import *
+from .get_domain import *
 from .get_domain_config import *
 from .get_dsync_groups import *
 from .get_edge_config import *
@@ -322,6 +324,14 @@ _utilities.register(
   "fqn": "pulumiverse_vercel",
   "classes": {
    "vercel:index/dnsRecord:DnsRecord": "DnsRecord"
+  }
+ },
+ {
+  "pkg": "vercel",
+  "mod": "index/domain",
+  "fqn": "pulumiverse_vercel",
+  "classes": {
+   "vercel:index/domain:Domain": "Domain"
   }
  },
  {

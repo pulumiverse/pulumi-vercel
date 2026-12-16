@@ -110,6 +110,11 @@ export type DnsRecord = import("./dnsRecord").DnsRecord;
 export const DnsRecord: typeof import("./dnsRecord").DnsRecord = null as any;
 utilities.lazyLoad(exports, ["DnsRecord"], () => require("./dnsRecord"));
 
+export { DomainArgs, DomainState } from "./domain";
+export type Domain = import("./domain").Domain;
+export const Domain: typeof import("./domain").Domain = null as any;
+utilities.lazyLoad(exports, ["Domain"], () => require("./domain"));
+
 export { EdgeConfigArgs, EdgeConfigState } from "./edgeConfig";
 export type EdgeConfig = import("./edgeConfig").EdgeConfig;
 export const EdgeConfig: typeof import("./edgeConfig").EdgeConfig = null as any;
@@ -229,6 +234,11 @@ export { GetDeploymentArgs, GetDeploymentResult, GetDeploymentOutputArgs } from 
 export const getDeployment: typeof import("./getDeployment").getDeployment = null as any;
 export const getDeploymentOutput: typeof import("./getDeployment").getDeploymentOutput = null as any;
 utilities.lazyLoad(exports, ["getDeployment","getDeploymentOutput"], () => require("./getDeployment"));
+
+export { GetDomainArgs, GetDomainResult, GetDomainOutputArgs } from "./getDomain";
+export const getDomain: typeof import("./getDomain").getDomain = null as any;
+export const getDomainOutput: typeof import("./getDomain").getDomainOutput = null as any;
+utilities.lazyLoad(exports, ["getDomain","getDomainOutput"], () => require("./getDomain"));
 
 export { GetDomainConfigArgs, GetDomainConfigResult, GetDomainConfigOutputArgs } from "./getDomainConfig";
 export const getDomainConfig: typeof import("./getDomainConfig").getDomainConfig = null as any;
@@ -744,6 +754,8 @@ const _module = {
                 return new DeploymentProtectionException(name, <any>undefined, { urn })
             case "vercel:index/dnsRecord:DnsRecord":
                 return new DnsRecord(name, <any>undefined, { urn })
+            case "vercel:index/domain:Domain":
+                return new Domain(name, <any>undefined, { urn })
             case "vercel:index/edgeConfig:EdgeConfig":
                 return new EdgeConfig(name, <any>undefined, { urn })
             case "vercel:index/edgeConfigItem:EdgeConfigItem":
@@ -892,6 +904,7 @@ pulumi.runtime.registerResourceModule("vercel", "index/customMonitor", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/deployment", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/deploymentProtectionException", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/dnsRecord", _module)
+pulumi.runtime.registerResourceModule("vercel", "index/domain", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/edgeConfig", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/edgeConfigItem", _module)
 pulumi.runtime.registerResourceModule("vercel", "index/edgeConfigSchema", _module)
