@@ -19,6 +19,8 @@ namespace Pulumiverse.Vercel
         /// 
         /// Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel's log drains.
         /// 
+        /// &gt; **Note:** If the Vercel API hides drain secrets in its responses, `Headers` values and the `Endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -47,6 +49,8 @@ namespace Pulumiverse.Vercel
         /// 
         /// Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel's log drains.
         /// 
+        /// &gt; **Note:** If the Vercel API hides drain secrets in its responses, `Headers` values and the `Endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -74,6 +78,8 @@ namespace Pulumiverse.Vercel
         /// Log Drains collect all of your logs using a service specializing in storing app logs.
         /// 
         /// Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel's log drains.
+        /// 
+        /// &gt; **Note:** If the Vercel API hides drain secrets in its responses, `Headers` values and the `Endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
         /// 
         /// ## Example Usage
         /// 

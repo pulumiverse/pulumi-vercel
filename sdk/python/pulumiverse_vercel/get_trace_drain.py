@@ -142,6 +142,8 @@ def get_trace_drain(id: Optional[_builtins.str] = None,
 
     Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
 
+    > **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `<redacted>`).
+
     ## Example Usage
 
     ```python
@@ -177,6 +179,8 @@ def get_trace_drain_output(id: Optional[pulumi.Input[_builtins.str]] = None,
     Provides information about an existing Trace Drain.
 
     Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
+
+    > **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `<redacted>`).
 
     ## Example Usage
 

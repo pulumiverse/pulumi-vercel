@@ -17,6 +17,8 @@ namespace Pulumiverse.Vercel
         /// 
         /// Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
         /// 
+        /// &gt; **Note:** If the Vercel API hides drain secrets in its responses, `Headers` values and the `Endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -43,6 +45,8 @@ namespace Pulumiverse.Vercel
         /// 
         /// Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
         /// 
+        /// &gt; **Note:** If the Vercel API hides drain secrets in its responses, `Headers` values and the `Endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -68,6 +72,8 @@ namespace Pulumiverse.Vercel
         /// Provides information about an existing Trace Drain.
         /// 
         /// Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
+        /// 
+        /// &gt; **Note:** If the Vercel API hides drain secrets in its responses, `Headers` values and the `Endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
         /// 
         /// ## Example Usage
         /// 

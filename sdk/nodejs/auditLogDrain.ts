@@ -48,6 +48,11 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import vercel:index/auditLogDrain:AuditLogDrain example team_xxxxxxxxxxxxxxxxxxxxxxxx/drn_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
  * ```
+ *
+ * Note: if the Vercel API hides drain secrets in its responses, imported header
+ * values, the signing secret and the endpoint's credentials, path and query are
+ * stored as masked values (for example "<redacted>"), so the next plan replaces
+ * the drain to apply the values from your configuration.
  */
 export class AuditLogDrain extends pulumi.CustomResource {
     /**

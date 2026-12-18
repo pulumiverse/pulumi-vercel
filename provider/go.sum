@@ -570,8 +570,8 @@ github.com/uber/jaeger-lib v2.4.1+incompatible h1:td4jdvLcExb4cBISKIpHuGoVXh+dVK
 github.com/uber/jaeger-lib v2.4.1+incompatible/go.mod h1:ComeNDZlWwrWnDv8aPp0Ba6+uUTzImX/AauajbLI56U=
 github.com/ulikunitz/xz v0.5.15 h1:9DNdB5s+SgV3bQ2ApL10xRc35ck0DuIX/isZvIk+ubY=
 github.com/ulikunitz/xz v0.5.15/go.mod h1:nbz6k7qbPmH4IRqmfOplQw/tblSgqTqBwxkY0oWt/14=
-github.com/vercel/terraform-provider-vercel/v5 v5.33.1 h1:Bn7oImqn5FUD0U0ALaclkB9aJE/gExyMmJ7aHTi2mt4=
-github.com/vercel/terraform-provider-vercel/v5 v5.33.1/go.mod h1:tcNOdM2xhXL87E+KPv7V2T90ca7eEAEtsWKvP8jJCPw=
+github.com/vercel/terraform-provider-vercel/v5 v5.33.2 h1:W5uUzciBsf5buTe0xGmD/elkxOJUq+t44kBzhvK3ry8=
+github.com/vercel/terraform-provider-vercel/v5 v5.33.2/go.mod h1:tcNOdM2xhXL87E+KPv7V2T90ca7eEAEtsWKvP8jJCPw=
 github.com/vmihailenco/msgpack v3.3.3+incompatible/go.mod h1:fy3FlTQTDXWkZ7Bh6AcGMlsjHatGryHQYUTf1ShIgkk=
 github.com/vmihailenco/msgpack v4.0.4+incompatible h1:dSLoQfGFAo3F6OoNhwUmLwVgaUXK79GlxNBwueZn0xI=
 github.com/vmihailenco/msgpack v4.0.4+incompatible/go.mod h1:fy3FlTQTDXWkZ7Bh6AcGMlsjHatGryHQYUTf1ShIgkk=

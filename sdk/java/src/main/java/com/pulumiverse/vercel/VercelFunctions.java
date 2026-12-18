@@ -7356,6 +7356,8 @@ public final class VercelFunctions {
      * 
      * Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel&#39;s log drains.
      * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -7399,6 +7401,8 @@ public final class VercelFunctions {
      * Log Drains collect all of your logs using a service specializing in storing app logs.
      * 
      * Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel&#39;s log drains.
+     * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
      * 
      * ## Example Usage
      * 
@@ -7444,6 +7448,8 @@ public final class VercelFunctions {
      * 
      * Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel&#39;s log drains.
      * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -7488,6 +7494,8 @@ public final class VercelFunctions {
      * 
      * Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel&#39;s log drains.
      * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -7531,6 +7539,8 @@ public final class VercelFunctions {
      * Log Drains collect all of your logs using a service specializing in storing app logs.
      * 
      * Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel&#39;s log drains.
+     * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
      * 
      * ## Example Usage
      * 
@@ -12689,6 +12699,8 @@ public final class VercelFunctions {
      * 
      * Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
      * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -12730,6 +12742,8 @@ public final class VercelFunctions {
      * Provides information about an existing Trace Drain.
      * 
      * Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
+     * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
      * 
      * ## Example Usage
      * 
@@ -12773,6 +12787,8 @@ public final class VercelFunctions {
      * 
      * Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
      * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -12815,6 +12831,8 @@ public final class VercelFunctions {
      * 
      * Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
      * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -12856,6 +12874,8 @@ public final class VercelFunctions {
      * Provides information about an existing Trace Drain.
      * 
      * Trace Drains forward OpenTelemetry trace data from your deployments to an OTLP/HTTP compatible endpoint.
+     * 
+     * &gt; **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `&lt;redacted&gt;`).
      * 
      * ## Example Usage
      * 
