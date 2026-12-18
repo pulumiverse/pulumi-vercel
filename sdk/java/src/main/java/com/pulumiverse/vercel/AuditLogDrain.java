@@ -80,6 +80,11 @@ import javax.annotation.Nullable;
  * $ pulumi import vercel:index/auditLogDrain:AuditLogDrain example team_xxxxxxxxxxxxxxxxxxxxxxxx/drn_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
  * ```
  * 
+ * Note: if the Vercel API hides drain secrets in its responses, imported header
+ * values, the signing secret and the endpoint&#39;s credentials, path and query are
+ * stored as masked values (for example &#34;&lt;redacted&gt;&#34;), so the next plan replaces
+ * the drain to apply the values from your configuration.
+ * 
  */
 @ResourceType(type="vercel:index/auditLogDrain:AuditLogDrain")
 public class AuditLogDrain extends com.pulumi.resources.CustomResource {

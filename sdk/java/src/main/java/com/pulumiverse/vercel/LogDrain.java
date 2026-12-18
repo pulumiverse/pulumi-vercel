@@ -60,6 +60,11 @@ import javax.annotation.Nullable;
  * $ pulumi import vercel:index/logDrain:LogDrain example write-only:team_xxxxxxxxxxxxxxxxxxxxxxxx/ld_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
  * ```
  * 
+ * Note: if the Vercel API hides drain secrets in its responses, imported header
+ * values, the signing secret and the endpoint&#39;s credentials, path and query are
+ * stored as masked values (for example &#34;&lt;redacted&gt;&#34;), so the next plan replaces
+ * the drain to apply the values from your configuration.
+ * 
  */
 @ResourceType(type="vercel:index/logDrain:LogDrain")
 public class LogDrain extends com.pulumi.resources.CustomResource {

@@ -181,6 +181,8 @@ def get_log_drain(endpoint: Optional[_builtins.str] = None,
 
     Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel's log drains.
 
+    > **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `<redacted>`).
+
     ## Example Usage
 
     ```python
@@ -224,6 +226,8 @@ def get_log_drain_output(endpoint: Optional[pulumi.Input[_builtins.str]] = None,
     Log Drains collect all of your logs using a service specializing in storing app logs.
 
     Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel's log drains.
+
+    > **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `<redacted>`).
 
     ## Example Usage
 

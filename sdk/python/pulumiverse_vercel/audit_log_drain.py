@@ -217,6 +217,11 @@ class AuditLogDrain(pulumi.CustomResource):
         $ pulumi import vercel:index/auditLogDrain:AuditLogDrain example team_xxxxxxxxxxxxxxxxxxxxxxxx/drn_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         ```
 
+        Note: if the Vercel API hides drain secrets in its responses, imported header
+        values, the signing secret and the endpoint's credentials, path and query are
+        stored as masked values (for example "<redacted>"), so the next plan replaces
+        the drain to apply the values from your configuration.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -272,6 +277,11 @@ class AuditLogDrain(pulumi.CustomResource):
         ```sh
         $ pulumi import vercel:index/auditLogDrain:AuditLogDrain example team_xxxxxxxxxxxxxxxxxxxxxxxx/drn_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         ```
+
+        Note: if the Vercel API hides drain secrets in its responses, imported header
+        values, the signing secret and the endpoint's credentials, path and query are
+        stored as masked values (for example "<redacted>"), so the next plan replaces
+        the drain to apply the values from your configuration.
 
 
         :param str resource_name: The name of the resource.

@@ -13,6 +13,8 @@ import * as utilities from "./utilities";
  *
  * Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel's log drains.
  *
+ * > **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `<redacted>`).
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -106,6 +108,8 @@ export interface GetLogDrainResult {
  * Log Drains collect all of your logs using a service specializing in storing app logs.
  *
  * Teams on Pro and Enterprise plans can subscribe to log drains that are generic and configurable from the Vercel dashboard without creating an integration. This allows you to use a HTTP service to receive logs through Vercel's log drains.
+ *
+ * > **Note:** If the Vercel API hides drain secrets in its responses, `headers` values and the `endpoint` credentials, path and query are returned masked (for example `<redacted>`).
  *
  * ## Example Usage
  *
