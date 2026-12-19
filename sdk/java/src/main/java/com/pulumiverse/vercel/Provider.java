@@ -24,14 +24,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="pulumi:providers:vercel")
 public class Provider extends com.pulumi.resources.ProviderResource {
     /**
-     * The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).
+     * The Vercel API token used to authenticate the provider. You can also set it with the `VERCEL_API_TOKEN` environment variable. For CI/CD, we recommend OIDC.
      * 
      */
     @Export(name="apiToken", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> apiToken;
 
     /**
-     * @return The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).
+     * @return The Vercel API token used to authenticate the provider. You can also set it with the `VERCEL_API_TOKEN` environment variable. For CI/CD, we recommend OIDC.
      * 
      */
     public Output<Optional<String>> apiToken() {
@@ -52,14 +52,14 @@ public class Provider extends com.pulumi.resources.ProviderResource {
         return Codegen.optional(this.oidcPolicyId);
     }
     /**
-     * An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * The identity token issued to your job. For CI/CD, use the `VERCEL_TERRAFORM_OIDC_TOKEN` environment variable or the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token on HCP Terraform. Requires `team` and a matching Vercel CLI OIDC policy on that team.
      * 
      */
     @Export(name="oidcToken", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> oidcToken;
 
     /**
-     * @return An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * @return The identity token issued to your job. For CI/CD, use the `VERCEL_TERRAFORM_OIDC_TOKEN` environment variable or the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token on HCP Terraform. Requires `team` and a matching Vercel CLI OIDC policy on that team.
      * 
      */
     public Output<Optional<String>> oidcToken() {
@@ -80,14 +80,14 @@ public class Provider extends com.pulumi.resources.ProviderResource {
         return Codegen.optional(this.oidcTokenFilePath);
     }
     /**
-     * The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
+     * The default team slug or ID for resources and data sources. Required for OIDC. Find both values in your team&#39;s settings in the Vercel dashboard.
      * 
      */
     @Export(name="team", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> team;
 
     /**
-     * @return The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
+     * @return The default team slug or ID for resources and data sources. Required for OIDC. Find both values in your team&#39;s settings in the Vercel dashboard.
      * 
      */
     public Output<Optional<String>> team() {

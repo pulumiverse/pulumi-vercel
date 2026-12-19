@@ -16,7 +16,7 @@ from .. import _utilities
 
 apiToken: Optional[str]
 """
-The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).
+The Vercel API token used to authenticate the provider. You can also set it with the `VERCEL_API_TOKEN` environment variable. For CI/CD, we recommend OIDC.
 """
 
 oidcPolicyId: Optional[str]
@@ -26,7 +26,7 @@ The ID of the OIDC federation policy to exchange the OIDC token with. Only neede
 
 oidcToken: Optional[str]
 """
-An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `api_token`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+The identity token issued to your job. For CI/CD, use the `VERCEL_TERRAFORM_OIDC_TOKEN` environment variable or the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token on HCP Terraform. Requires `team` and a matching Vercel CLI OIDC policy on that team.
 """
 
 oidcTokenFilePath: Optional[str]
@@ -36,6 +36,6 @@ The path to a file containing the OIDC token to exchange for a short-lived Verce
 
 team: Optional[str]
 """
-The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
+The default team slug or ID for resources and data sources. Required for OIDC. Find both values in your team's settings in the Vercel dashboard.
 """
 
