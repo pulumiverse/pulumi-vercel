@@ -16,14 +16,14 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     public static final ProviderArgs Empty = new ProviderArgs();
 
     /**
-     * The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).
+     * The Vercel API token used to authenticate the provider. You can also set it with the `VERCEL_API_TOKEN` environment variable. For CI/CD, we recommend OIDC.
      * 
      */
     @Import(name="apiToken")
     private @Nullable Output<String> apiToken;
 
     /**
-     * @return The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).
+     * @return The Vercel API token used to authenticate the provider. You can also set it with the `VERCEL_API_TOKEN` environment variable. For CI/CD, we recommend OIDC.
      * 
      */
     public Optional<Output<String>> apiToken() {
@@ -46,14 +46,14 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * The identity token issued to your job. For CI/CD, use the `VERCEL_TERRAFORM_OIDC_TOKEN` environment variable or the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token on HCP Terraform. Requires `team` and a matching Vercel CLI OIDC policy on that team.
      * 
      */
     @Import(name="oidcToken")
     private @Nullable Output<String> oidcToken;
 
     /**
-     * @return An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+     * @return The identity token issued to your job. For CI/CD, use the `VERCEL_TERRAFORM_OIDC_TOKEN` environment variable or the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token on HCP Terraform. Requires `team` and a matching Vercel CLI OIDC policy on that team.
      * 
      */
     public Optional<Output<String>> oidcToken() {
@@ -76,14 +76,14 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
+     * The default team slug or ID for resources and data sources. Required for OIDC. Find both values in your team&#39;s settings in the Vercel dashboard.
      * 
      */
     @Import(name="team")
     private @Nullable Output<String> team;
 
     /**
-     * @return The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
+     * @return The default team slug or ID for resources and data sources. Required for OIDC. Find both values in your team&#39;s settings in the Vercel dashboard.
      * 
      */
     public Optional<Output<String>> team() {
@@ -119,7 +119,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param apiToken The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).
+         * @param apiToken The Vercel API token used to authenticate the provider. You can also set it with the `VERCEL_API_TOKEN` environment variable. For CI/CD, we recommend OIDC.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param apiToken The Vercel API Token to use. This can also be specified with the `VERCEL_API_TOKEN` shell environment variable. Tokens can be created from your [Vercel settings](https://vercel.com/account/tokens).
+         * @param apiToken The Vercel API token used to authenticate the provider. You can also set it with the `VERCEL_API_TOKEN` environment variable. For CI/CD, we recommend OIDC.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param oidcToken An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+         * @param oidcToken The identity token issued to your job. For CI/CD, use the `VERCEL_TERRAFORM_OIDC_TOKEN` environment variable or the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token on HCP Terraform. Requires `team` and a matching Vercel CLI OIDC policy on that team.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param oidcToken An OIDC token issued by an external identity provider, such as your CI/CD provider, to exchange for a short-lived Vercel access token instead of using an `apiToken`. This can also be specified with the `VERCEL_TERRAFORM_OIDC_TOKEN` shell environment variable, or on HCP Terraform with the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token. Requires `team`, and an OIDC federation policy for the Vercel CLI on that team that matches the token.
+         * @param oidcToken The identity token issued to your job. For CI/CD, use the `VERCEL_TERRAFORM_OIDC_TOKEN` environment variable or the `TFC_WORKLOAD_IDENTITY_TOKEN_VERCEL` workload identity token on HCP Terraform. Requires `team` and a matching Vercel CLI OIDC policy on that team.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param team The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
+         * @param team The default team slug or ID for resources and data sources. Required for OIDC. Find both values in your team&#39;s settings in the Vercel dashboard.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param team The default Vercel Team to use when creating resources or reading data sources. This can be provided as either a team slug, or team ID. The slug and ID are both available from the Team Settings page in the Vercel dashboard.
+         * @param team The default team slug or ID for resources and data sources. Required for OIDC. Find both values in your team&#39;s settings in the Vercel dashboard.
          * 
          * @return builder
          * 
