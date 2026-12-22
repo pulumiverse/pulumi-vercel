@@ -11780,19 +11780,19 @@
             "properties": {
                 "expirationCanceled": {
                     "type": "string",
-                    "description": "The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                    "description": "The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.\n"
                 },
                 "expirationErrored": {
                     "type": "string",
-                    "description": "The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                    "description": "The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.\n"
                 },
                 "expirationPreview": {
                     "type": "string",
-                    "description": "The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                    "description": "The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.\n"
                 },
                 "expirationProduction": {
                     "type": "string",
-                    "description": "The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                    "description": "The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.\n"
                 },
                 "projectId": {
                     "type": "string",
@@ -11814,19 +11814,19 @@
             "inputProperties": {
                 "expirationCanceled": {
                     "type": "string",
-                    "description": "The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                    "description": "The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.\n"
                 },
                 "expirationErrored": {
                     "type": "string",
-                    "description": "The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                    "description": "The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.\n"
                 },
                 "expirationPreview": {
                     "type": "string",
-                    "description": "The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                    "description": "The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.\n"
                 },
                 "expirationProduction": {
                     "type": "string",
-                    "description": "The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                    "description": "The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.\n"
                 },
                 "projectId": {
                     "type": "string",
@@ -11845,19 +11845,19 @@
                 "properties": {
                     "expirationCanceled": {
                         "type": "string",
-                        "description": "The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                        "description": "The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.\n"
                     },
                     "expirationErrored": {
                         "type": "string",
-                        "description": "The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                        "description": "The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.\n"
                     },
                     "expirationPreview": {
                         "type": "string",
-                        "description": "The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                        "description": "The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.\n"
                     },
                     "expirationProduction": {
                         "type": "string",
-                        "description": "The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.\n"
+                        "description": "The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.\n"
                     },
                     "projectId": {
                         "type": "string",

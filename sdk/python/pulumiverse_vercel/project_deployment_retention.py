@@ -29,10 +29,10 @@ class ProjectDeploymentRetentionArgs:
         The set of arguments for constructing a ProjectDeploymentRetention resource.
 
         :param pulumi.Input[_builtins.str] project_id: The ID of the Project for the retention policy
-        :param pulumi.Input[_builtins.str] expiration_canceled: The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_errored: The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_preview: The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_production: The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_canceled: The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_errored: The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_preview: The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
+        :param pulumi.Input[_builtins.str] expiration_production: The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
         :param pulumi.Input[_builtins.str] team_id: The ID of the Vercel team.
         """
         pulumi.set(__self__, "project_id", project_id)
@@ -63,7 +63,7 @@ class ProjectDeploymentRetentionArgs:
     @pulumi.getter(name="expirationCanceled")
     def expiration_canceled(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
         """
         return pulumi.get(self, "expiration_canceled")
 
@@ -75,7 +75,7 @@ class ProjectDeploymentRetentionArgs:
     @pulumi.getter(name="expirationErrored")
     def expiration_errored(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
         """
         return pulumi.get(self, "expiration_errored")
 
@@ -87,7 +87,7 @@ class ProjectDeploymentRetentionArgs:
     @pulumi.getter(name="expirationPreview")
     def expiration_preview(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
         """
         return pulumi.get(self, "expiration_preview")
 
@@ -99,7 +99,7 @@ class ProjectDeploymentRetentionArgs:
     @pulumi.getter(name="expirationProduction")
     def expiration_production(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
         """
         return pulumi.get(self, "expiration_production")
 
@@ -132,10 +132,10 @@ class _ProjectDeploymentRetentionState:
         """
         Input properties used for looking up and filtering ProjectDeploymentRetention resources.
 
-        :param pulumi.Input[_builtins.str] expiration_canceled: The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_errored: The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_preview: The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_production: The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_canceled: The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_errored: The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_preview: The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
+        :param pulumi.Input[_builtins.str] expiration_production: The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Project for the retention policy
         :param pulumi.Input[_builtins.str] team_id: The ID of the Vercel team.
         """
@@ -156,7 +156,7 @@ class _ProjectDeploymentRetentionState:
     @pulumi.getter(name="expirationCanceled")
     def expiration_canceled(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
         """
         return pulumi.get(self, "expiration_canceled")
 
@@ -168,7 +168,7 @@ class _ProjectDeploymentRetentionState:
     @pulumi.getter(name="expirationErrored")
     def expiration_errored(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
         """
         return pulumi.get(self, "expiration_errored")
 
@@ -180,7 +180,7 @@ class _ProjectDeploymentRetentionState:
     @pulumi.getter(name="expirationPreview")
     def expiration_preview(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
         """
         return pulumi.get(self, "expiration_preview")
 
@@ -192,7 +192,7 @@ class _ProjectDeploymentRetentionState:
     @pulumi.getter(name="expirationProduction")
     def expiration_production(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
         """
         return pulumi.get(self, "expiration_production")
 
@@ -285,10 +285,10 @@ class ProjectDeploymentRetention(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] expiration_canceled: The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_errored: The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_preview: The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_production: The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_canceled: The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_errored: The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_preview: The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
+        :param pulumi.Input[_builtins.str] expiration_production: The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Project for the retention policy
         :param pulumi.Input[_builtins.str] team_id: The ID of the Vercel team.
         """
@@ -404,10 +404,10 @@ class ProjectDeploymentRetention(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] expiration_canceled: The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_errored: The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_preview: The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
-        :param pulumi.Input[_builtins.str] expiration_production: The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_canceled: The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_errored: The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
+        :param pulumi.Input[_builtins.str] expiration_preview: The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
+        :param pulumi.Input[_builtins.str] expiration_production: The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Project for the retention policy
         :param pulumi.Input[_builtins.str] team_id: The ID of the Vercel team.
         """
@@ -427,7 +427,7 @@ class ProjectDeploymentRetention(pulumi.CustomResource):
     @pulumi.getter(name="expirationCanceled")
     def expiration_canceled(self) -> pulumi.Output[_builtins.str]:
         """
-        The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
         """
         return pulumi.get(self, "expiration_canceled")
 
@@ -435,7 +435,7 @@ class ProjectDeploymentRetention(pulumi.CustomResource):
     @pulumi.getter(name="expirationErrored")
     def expiration_errored(self) -> pulumi.Output[_builtins.str]:
         """
-        The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
         """
         return pulumi.get(self, "expiration_errored")
 
@@ -443,7 +443,7 @@ class ProjectDeploymentRetention(pulumi.CustomResource):
     @pulumi.getter(name="expirationPreview")
     def expiration_preview(self) -> pulumi.Output[_builtins.str]:
         """
-        The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
         """
         return pulumi.get(self, "expiration_preview")
 
@@ -451,7 +451,7 @@ class ProjectDeploymentRetention(pulumi.CustomResource):
     @pulumi.getter(name="expirationProduction")
     def expiration_production(self) -> pulumi.Output[_builtins.str]:
         """
-        The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+        The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
         """
         return pulumi.get(self, "expiration_production")
 
