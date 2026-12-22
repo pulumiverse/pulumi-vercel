@@ -16,14 +16,14 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
     public static final ProjectDeploymentRetentionState Empty = new ProjectDeploymentRetentionState();
 
     /**
-     * The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
      * 
      */
     @Import(name="expirationCanceled")
     private @Nullable Output<String> expirationCanceled;
 
     /**
-     * @return The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * @return The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
      * 
      */
     public Optional<Output<String>> expirationCanceled() {
@@ -31,14 +31,14 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
     }
 
     /**
-     * The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
      * 
      */
     @Import(name="expirationErrored")
     private @Nullable Output<String> expirationErrored;
 
     /**
-     * @return The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * @return The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
      * 
      */
     public Optional<Output<String>> expirationErrored() {
@@ -46,14 +46,14 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
     }
 
     /**
-     * The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;.
      * 
      */
     @Import(name="expirationPreview")
     private @Nullable Output<String> expirationPreview;
 
     /**
-     * @return The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * @return The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;.
      * 
      */
     public Optional<Output<String>> expirationPreview() {
@@ -61,14 +61,14 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
     }
 
     /**
-     * The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;, &#39;unlimited&#39;.
      * 
      */
     @Import(name="expirationProduction")
     private @Nullable Output<String> expirationProduction;
 
     /**
-     * @return The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * @return The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;, &#39;unlimited&#39;.
      * 
      */
     public Optional<Output<String>> expirationProduction() {
@@ -135,7 +135,7 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
         }
 
         /**
-         * @param expirationCanceled The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+         * @param expirationCanceled The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
         }
 
         /**
-         * @param expirationCanceled The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+         * @param expirationCanceled The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
         }
 
         /**
-         * @param expirationErrored The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+         * @param expirationErrored The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
         }
 
         /**
-         * @param expirationErrored The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+         * @param expirationErrored The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
         }
 
         /**
-         * @param expirationPreview The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+         * @param expirationPreview The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
         }
 
         /**
-         * @param expirationPreview The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+         * @param expirationPreview The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
         }
 
         /**
-         * @param expirationProduction The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+         * @param expirationProduction The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;, &#39;unlimited&#39;.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class ProjectDeploymentRetentionState extends com.pulumi.resources.
         }
 
         /**
-         * @param expirationProduction The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+         * @param expirationProduction The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;, &#39;unlimited&#39;.
          * 
          * @return builder
          * 

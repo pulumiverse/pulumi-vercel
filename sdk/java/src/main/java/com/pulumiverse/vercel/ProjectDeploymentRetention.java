@@ -89,56 +89,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="vercel:index/projectDeploymentRetention:ProjectDeploymentRetention")
 public class ProjectDeploymentRetention extends com.pulumi.resources.CustomResource {
     /**
-     * The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
      * 
      */
     @Export(name="expirationCanceled", refs={String.class}, tree="[0]")
     private Output<String> expirationCanceled;
 
     /**
-     * @return The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * @return The retention period for canceled deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
      * 
      */
     public Output<String> expirationCanceled() {
         return this.expirationCanceled;
     }
     /**
-     * The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
      * 
      */
     @Export(name="expirationErrored", refs={String.class}, tree="[0]")
     private Output<String> expirationErrored;
 
     /**
-     * @return The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * @return The retention period for errored deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
      * 
      */
     public Output<String> expirationErrored() {
         return this.expirationErrored;
     }
     /**
-     * The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;.
      * 
      */
     @Export(name="expirationPreview", refs={String.class}, tree="[0]")
     private Output<String> expirationPreview;
 
     /**
-     * @return The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * @return The retention period for preview deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;.
      * 
      */
     public Output<String> expirationPreview() {
         return this.expirationPreview;
     }
     /**
-     * The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;, &#39;unlimited&#39;.
      * 
      */
     @Export(name="expirationProduction", refs={String.class}, tree="[0]")
     private Output<String> expirationProduction;
 
     /**
-     * @return The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;.
+     * @return The retention period for production deployments. Should be one of &#39;1d&#39;, &#39;1w&#39;, &#39;2w&#39;, &#39;1m&#39;, &#39;2m&#39;, &#39;3m&#39;, &#39;6m&#39;, &#39;1y&#39;, &#39;2y&#39;, &#39;3y&#39;, &#39;unlimited&#39;.
      * 
      */
     public Output<String> expirationProduction() {

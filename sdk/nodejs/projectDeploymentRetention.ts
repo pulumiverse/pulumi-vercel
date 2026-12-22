@@ -79,19 +79,19 @@ export class ProjectDeploymentRetention extends pulumi.CustomResource {
     }
 
     /**
-     * The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
      */
     declare public readonly expirationCanceled: pulumi.Output<string>;
     /**
-     * The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
      */
     declare public readonly expirationErrored: pulumi.Output<string>;
     /**
-     * The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
      */
     declare public readonly expirationPreview: pulumi.Output<string>;
     /**
-     * The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
      */
     declare public readonly expirationProduction: pulumi.Output<string>;
     /**
@@ -144,19 +144,19 @@ export class ProjectDeploymentRetention extends pulumi.CustomResource {
  */
 export interface ProjectDeploymentRetentionState {
     /**
-     * The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
      */
     expirationCanceled?: pulumi.Input<string>;
     /**
-     * The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
      */
     expirationErrored?: pulumi.Input<string>;
     /**
-     * The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
      */
     expirationPreview?: pulumi.Input<string>;
     /**
-     * The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
      */
     expirationProduction?: pulumi.Input<string>;
     /**
@@ -174,19 +174,19 @@ export interface ProjectDeploymentRetentionState {
  */
 export interface ProjectDeploymentRetentionArgs {
     /**
-     * The retention period for canceled deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for canceled deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
      */
     expirationCanceled?: pulumi.Input<string>;
     /**
-     * The retention period for errored deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for errored deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y'.
      */
     expirationErrored?: pulumi.Input<string>;
     /**
-     * The retention period for preview deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for preview deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y'.
      */
     expirationPreview?: pulumi.Input<string>;
     /**
-     * The retention period for production deployments. Should be one of '1d', '1w', '1m', '2m', '3m', '6m', '1y'.
+     * The retention period for production deployments. Should be one of '1d', '1w', '2w', '1m', '2m', '3m', '6m', '1y', '2y', '3y', 'unlimited'.
      */
     expirationProduction?: pulumi.Input<string>;
     /**
