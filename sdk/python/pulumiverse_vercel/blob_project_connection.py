@@ -21,6 +21,7 @@ class BlobProjectConnectionArgs:
     def __init__(__self__, *,
                  blob_store_id: pulumi.Input[_builtins.str],
                  project_id: pulumi.Input[_builtins.str],
+                 auth_mode: Optional[pulumi.Input[_builtins.str]] = None,
                  env_var_prefix: Optional[pulumi.Input[_builtins.str]] = None,
                  environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  team_id: Optional[pulumi.Input[_builtins.str]] = None):
@@ -29,12 +30,15 @@ class BlobProjectConnectionArgs:
 
         :param pulumi.Input[_builtins.str] blob_store_id: The ID of the Blob store to connect.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Vercel project to connect to the Blob store.
+        :param pulumi.Input[_builtins.str] auth_mode: How the project authenticates to the Blob store. Must be one of `read_write_token` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `read_write_token` by default. When omitted, existing connections keep their current mode. Changing to `read_write_token` from `oidc`, `both`, or an unknown mode replaces the connection.
         :param pulumi.Input[_builtins.str] env_var_prefix: The prefix used for the generated Blob environment variable names.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: The environments in which the generated Blob environment variables should be created.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
         """
         pulumi.set(__self__, "blob_store_id", blob_store_id)
         pulumi.set(__self__, "project_id", project_id)
+        if auth_mode is not None:
+            pulumi.set(__self__, "auth_mode", auth_mode)
         if env_var_prefix is not None:
             pulumi.set(__self__, "env_var_prefix", env_var_prefix)
         if environments is not None:
@@ -65,6 +69,18 @@ class BlobProjectConnectionArgs:
     @project_id.setter
     def project_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "project_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authMode")
+    def auth_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        How the project authenticates to the Blob store. Must be one of `read_write_token` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `read_write_token` by default. When omitted, existing connections keep their current mode. Changing to `read_write_token` from `oidc`, `both`, or an unknown mode replaces the connection.
+        """
+        return pulumi.get(self, "auth_mode")
+
+    @auth_mode.setter
+    def auth_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "auth_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="envVarPrefix")
@@ -106,22 +122,30 @@ class BlobProjectConnectionArgs:
 @pulumi.input_type
 class _BlobProjectConnectionState:
     def __init__(__self__, *,
+                 auth_mode: Optional[pulumi.Input[_builtins.str]] = None,
                  blob_store_id: Optional[pulumi.Input[_builtins.str]] = None,
                  env_var_prefix: Optional[pulumi.Input[_builtins.str]] = None,
                  environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  project_id: Optional[pulumi.Input[_builtins.str]] = None,
                  read_write_token_env_var_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 store_id_env_var_name: Optional[pulumi.Input[_builtins.str]] = None,
+                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 webhook_public_key_env_var_name: Optional[pulumi.Input[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering BlobProjectConnection resources.
 
+        :param pulumi.Input[_builtins.str] auth_mode: How the project authenticates to the Blob store. Must be one of `read_write_token` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `read_write_token` by default. When omitted, existing connections keep their current mode. Changing to `read_write_token` from `oidc`, `both`, or an unknown mode replaces the connection.
         :param pulumi.Input[_builtins.str] blob_store_id: The ID of the Blob store to connect.
         :param pulumi.Input[_builtins.str] env_var_prefix: The prefix used for the generated Blob environment variable names.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: The environments in which the generated Blob environment variables should be created.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Vercel project to connect to the Blob store.
-        :param pulumi.Input[_builtins.str] read_write_token_env_var_name: The generated environment variable name that contains the Blob read/write token.
+        :param pulumi.Input[_builtins.str] read_write_token_env_var_name: The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
+        :param pulumi.Input[_builtins.str] store_id_env_var_name: The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
+        :param pulumi.Input[_builtins.str] webhook_public_key_env_var_name: The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
         """
+        if auth_mode is not None:
+            pulumi.set(__self__, "auth_mode", auth_mode)
         if blob_store_id is not None:
             pulumi.set(__self__, "blob_store_id", blob_store_id)
         if env_var_prefix is not None:
@@ -132,8 +156,24 @@ class _BlobProjectConnectionState:
             pulumi.set(__self__, "project_id", project_id)
         if read_write_token_env_var_name is not None:
             pulumi.set(__self__, "read_write_token_env_var_name", read_write_token_env_var_name)
+        if store_id_env_var_name is not None:
+            pulumi.set(__self__, "store_id_env_var_name", store_id_env_var_name)
         if team_id is not None:
             pulumi.set(__self__, "team_id", team_id)
+        if webhook_public_key_env_var_name is not None:
+            pulumi.set(__self__, "webhook_public_key_env_var_name", webhook_public_key_env_var_name)
+
+    @_builtins.property
+    @pulumi.getter(name="authMode")
+    def auth_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        How the project authenticates to the Blob store. Must be one of `read_write_token` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `read_write_token` by default. When omitted, existing connections keep their current mode. Changing to `read_write_token` from `oidc`, `both`, or an unknown mode replaces the connection.
+        """
+        return pulumi.get(self, "auth_mode")
+
+    @auth_mode.setter
+    def auth_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "auth_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="blobStoreId")
@@ -187,13 +227,25 @@ class _BlobProjectConnectionState:
     @pulumi.getter(name="readWriteTokenEnvVarName")
     def read_write_token_env_var_name(self) -> Optional[pulumi.Input[_builtins.str]]:
         """
-        The generated environment variable name that contains the Blob read/write token.
+        The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
         """
         return pulumi.get(self, "read_write_token_env_var_name")
 
     @read_write_token_env_var_name.setter
     def read_write_token_env_var_name(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "read_write_token_env_var_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storeIdEnvVarName")
+    def store_id_env_var_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
+        """
+        return pulumi.get(self, "store_id_env_var_name")
+
+    @store_id_env_var_name.setter
+    def store_id_env_var_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "store_id_env_var_name", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
@@ -207,6 +259,18 @@ class _BlobProjectConnectionState:
     def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="webhookPublicKeyEnvVarName")
+    def webhook_public_key_env_var_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
+        """
+        return pulumi.get(self, "webhook_public_key_env_var_name")
+
+    @webhook_public_key_env_var_name.setter
+    def webhook_public_key_env_var_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "webhook_public_key_env_var_name", value)
+
 
 @pulumi.type_token("vercel:index/blobProjectConnection:BlobProjectConnection")
 class BlobProjectConnection(pulumi.CustomResource):
@@ -214,6 +278,7 @@ class BlobProjectConnection(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auth_mode: Optional[pulumi.Input[_builtins.str]] = None,
                  blob_store_id: Optional[pulumi.Input[_builtins.str]] = None,
                  env_var_prefix: Optional[pulumi.Input[_builtins.str]] = None,
                  environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -223,7 +288,9 @@ class BlobProjectConnection(pulumi.CustomResource):
         """
         Provides a project connection for a Vercel Blob store.
 
-        This resource links an existing Blob store to a project and manages the generated `BLOB_READ_WRITE_TOKEN` environment variable prefix and target environments.
+        This resource links an existing Blob store to a project and manages the credentials, prefix, and target environments of the generated environment variables.
+
+        We recommend OpenID Connect (OIDC) for projects that run on Vercel. Vercel issues and rotates short-lived OIDC tokens, so the project doesn't need the long-lived `BLOB_READ_WRITE_TOKEN`. To move an existing connection without downtime, set `auth_mode` to `both` and redeploy the project. Once nothing uses the read-write token, set it to `oidc`.
 
         ## Example Usage
 
@@ -239,7 +306,8 @@ class BlobProjectConnection(pulumi.CustomResource):
             environments=[
                 "preview",
                 "production",
-            ])
+            ],
+            auth_mode="oidc")
         ```
 
         ## Import
@@ -262,6 +330,7 @@ class BlobProjectConnection(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] auth_mode: How the project authenticates to the Blob store. Must be one of `read_write_token` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `read_write_token` by default. When omitted, existing connections keep their current mode. Changing to `read_write_token` from `oidc`, `both`, or an unknown mode replaces the connection.
         :param pulumi.Input[_builtins.str] blob_store_id: The ID of the Blob store to connect.
         :param pulumi.Input[_builtins.str] env_var_prefix: The prefix used for the generated Blob environment variable names.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: The environments in which the generated Blob environment variables should be created.
@@ -277,7 +346,9 @@ class BlobProjectConnection(pulumi.CustomResource):
         """
         Provides a project connection for a Vercel Blob store.
 
-        This resource links an existing Blob store to a project and manages the generated `BLOB_READ_WRITE_TOKEN` environment variable prefix and target environments.
+        This resource links an existing Blob store to a project and manages the credentials, prefix, and target environments of the generated environment variables.
+
+        We recommend OpenID Connect (OIDC) for projects that run on Vercel. Vercel issues and rotates short-lived OIDC tokens, so the project doesn't need the long-lived `BLOB_READ_WRITE_TOKEN`. To move an existing connection without downtime, set `auth_mode` to `both` and redeploy the project. Once nothing uses the read-write token, set it to `oidc`.
 
         ## Example Usage
 
@@ -293,7 +364,8 @@ class BlobProjectConnection(pulumi.CustomResource):
             environments=[
                 "preview",
                 "production",
-            ])
+            ],
+            auth_mode="oidc")
         ```
 
         ## Import
@@ -329,6 +401,7 @@ class BlobProjectConnection(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auth_mode: Optional[pulumi.Input[_builtins.str]] = None,
                  blob_store_id: Optional[pulumi.Input[_builtins.str]] = None,
                  env_var_prefix: Optional[pulumi.Input[_builtins.str]] = None,
                  environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -343,6 +416,7 @@ class BlobProjectConnection(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = BlobProjectConnectionArgs.__new__(BlobProjectConnectionArgs)
 
+            __props__.__dict__["auth_mode"] = auth_mode
             if blob_store_id is None and not opts.urn:
                 raise TypeError("Missing required property 'blob_store_id'")
             __props__.__dict__["blob_store_id"] = blob_store_id
@@ -353,6 +427,8 @@ class BlobProjectConnection(pulumi.CustomResource):
             __props__.__dict__["project_id"] = project_id
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["read_write_token_env_var_name"] = None
+            __props__.__dict__["store_id_env_var_name"] = None
+            __props__.__dict__["webhook_public_key_env_var_name"] = None
         super(BlobProjectConnection, __self__).__init__(
             'vercel:index/blobProjectConnection:BlobProjectConnection',
             resource_name,
@@ -363,12 +439,15 @@ class BlobProjectConnection(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            auth_mode: Optional[pulumi.Input[_builtins.str]] = None,
             blob_store_id: Optional[pulumi.Input[_builtins.str]] = None,
             env_var_prefix: Optional[pulumi.Input[_builtins.str]] = None,
             environments: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
             project_id: Optional[pulumi.Input[_builtins.str]] = None,
             read_write_token_env_var_name: Optional[pulumi.Input[_builtins.str]] = None,
-            team_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'BlobProjectConnection':
+            store_id_env_var_name: Optional[pulumi.Input[_builtins.str]] = None,
+            team_id: Optional[pulumi.Input[_builtins.str]] = None,
+            webhook_public_key_env_var_name: Optional[pulumi.Input[_builtins.str]] = None) -> 'BlobProjectConnection':
         """
         Get an existing BlobProjectConnection resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -376,24 +455,38 @@ class BlobProjectConnection(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] auth_mode: How the project authenticates to the Blob store. Must be one of `read_write_token` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `read_write_token` by default. When omitted, existing connections keep their current mode. Changing to `read_write_token` from `oidc`, `both`, or an unknown mode replaces the connection.
         :param pulumi.Input[_builtins.str] blob_store_id: The ID of the Blob store to connect.
         :param pulumi.Input[_builtins.str] env_var_prefix: The prefix used for the generated Blob environment variable names.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] environments: The environments in which the generated Blob environment variables should be created.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Vercel project to connect to the Blob store.
-        :param pulumi.Input[_builtins.str] read_write_token_env_var_name: The generated environment variable name that contains the Blob read/write token.
+        :param pulumi.Input[_builtins.str] read_write_token_env_var_name: The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
+        :param pulumi.Input[_builtins.str] store_id_env_var_name: The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
         :param pulumi.Input[_builtins.str] team_id: The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
+        :param pulumi.Input[_builtins.str] webhook_public_key_env_var_name: The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _BlobProjectConnectionState.__new__(_BlobProjectConnectionState)
 
+        __props__.__dict__["auth_mode"] = auth_mode
         __props__.__dict__["blob_store_id"] = blob_store_id
         __props__.__dict__["env_var_prefix"] = env_var_prefix
         __props__.__dict__["environments"] = environments
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["read_write_token_env_var_name"] = read_write_token_env_var_name
+        __props__.__dict__["store_id_env_var_name"] = store_id_env_var_name
         __props__.__dict__["team_id"] = team_id
+        __props__.__dict__["webhook_public_key_env_var_name"] = webhook_public_key_env_var_name
         return BlobProjectConnection(resource_name, opts=opts, __props__=__props__)
+
+    @_builtins.property
+    @pulumi.getter(name="authMode")
+    def auth_mode(self) -> pulumi.Output[_builtins.str]:
+        """
+        How the project authenticates to the Blob store. Must be one of `read_write_token` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `read_write_token` by default. When omitted, existing connections keep their current mode. Changing to `read_write_token` from `oidc`, `both`, or an unknown mode replaces the connection.
+        """
+        return pulumi.get(self, "auth_mode")
 
     @_builtins.property
     @pulumi.getter(name="blobStoreId")
@@ -431,9 +524,17 @@ class BlobProjectConnection(pulumi.CustomResource):
     @pulumi.getter(name="readWriteTokenEnvVarName")
     def read_write_token_env_var_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The generated environment variable name that contains the Blob read/write token.
+        The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
         """
         return pulumi.get(self, "read_write_token_env_var_name")
+
+    @_builtins.property
+    @pulumi.getter(name="storeIdEnvVarName")
+    def store_id_env_var_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
+        """
+        return pulumi.get(self, "store_id_env_var_name")
 
     @_builtins.property
     @pulumi.getter(name="teamId")
@@ -442,4 +543,12 @@ class BlobProjectConnection(pulumi.CustomResource):
         The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
         """
         return pulumi.get(self, "team_id")
+
+    @_builtins.property
+    @pulumi.getter(name="webhookPublicKeyEnvVarName")
+    def webhook_public_key_env_var_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
+        """
+        return pulumi.get(self, "webhook_public_key_env_var_name")
 

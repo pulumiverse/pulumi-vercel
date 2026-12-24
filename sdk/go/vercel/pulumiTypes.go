@@ -17985,7 +17985,7 @@ type GetBlobProjectConnectionsConnection struct {
 	ProjectId string `pulumi:"projectId"`
 	// The name of the connected Vercel project.
 	ProjectName string `pulumi:"projectName"`
-	// The generated environment variable name that contains the Blob read/write token.
+	// The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
 	ReadWriteTokenEnvVarName string `pulumi:"readWriteTokenEnvVarName"`
 }
 
@@ -18017,7 +18017,7 @@ type GetBlobProjectConnectionsConnectionArgs struct {
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// The name of the connected Vercel project.
 	ProjectName pulumi.StringInput `pulumi:"projectName"`
-	// The generated environment variable name that contains the Blob read/write token.
+	// The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
 	ReadWriteTokenEnvVarName pulumi.StringInput `pulumi:"readWriteTokenEnvVarName"`
 }
 
@@ -18112,7 +18112,7 @@ func (o GetBlobProjectConnectionsConnectionOutput) ProjectName() pulumi.StringOu
 	return o.ApplyT(func(v GetBlobProjectConnectionsConnection) string { return v.ProjectName }).(pulumi.StringOutput)
 }
 
-// The generated environment variable name that contains the Blob read/write token.
+// The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
 func (o GetBlobProjectConnectionsConnectionOutput) ReadWriteTokenEnvVarName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBlobProjectConnectionsConnection) string { return v.ReadWriteTokenEnvVarName }).(pulumi.StringOutput)
 }

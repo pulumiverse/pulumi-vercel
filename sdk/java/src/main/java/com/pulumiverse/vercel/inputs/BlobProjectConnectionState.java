@@ -17,6 +17,21 @@ public final class BlobProjectConnectionState extends com.pulumi.resources.Resou
     public static final BlobProjectConnectionState Empty = new BlobProjectConnectionState();
 
     /**
+     * How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+     * 
+     */
+    @Import(name="authMode")
+    private @Nullable Output<String> authMode;
+
+    /**
+     * @return How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+     * 
+     */
+    public Optional<Output<String>> authMode() {
+        return Optional.ofNullable(this.authMode);
+    }
+
+    /**
      * The ID of the Blob store to connect.
      * 
      */
@@ -77,18 +92,33 @@ public final class BlobProjectConnectionState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The generated environment variable name that contains the Blob read/write token.
+     * The generated environment variable name that contains the Blob read/write token. Null when the connection doesn&#39;t include the token or its environment variables can&#39;t be read.
      * 
      */
     @Import(name="readWriteTokenEnvVarName")
     private @Nullable Output<String> readWriteTokenEnvVarName;
 
     /**
-     * @return The generated environment variable name that contains the Blob read/write token.
+     * @return The generated environment variable name that contains the Blob read/write token. Null when the connection doesn&#39;t include the token or its environment variables can&#39;t be read.
      * 
      */
     public Optional<Output<String>> readWriteTokenEnvVarName() {
         return Optional.ofNullable(this.readWriteTokenEnvVarName);
+    }
+
+    /**
+     * The generated environment variable name that contains the Blob store ID. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+     * 
+     */
+    @Import(name="storeIdEnvVarName")
+    private @Nullable Output<String> storeIdEnvVarName;
+
+    /**
+     * @return The generated environment variable name that contains the Blob store ID. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+     * 
+     */
+    public Optional<Output<String>> storeIdEnvVarName() {
+        return Optional.ofNullable(this.storeIdEnvVarName);
     }
 
     /**
@@ -106,15 +136,33 @@ public final class BlobProjectConnectionState extends com.pulumi.resources.Resou
         return Optional.ofNullable(this.teamId);
     }
 
+    /**
+     * The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+     * 
+     */
+    @Import(name="webhookPublicKeyEnvVarName")
+    private @Nullable Output<String> webhookPublicKeyEnvVarName;
+
+    /**
+     * @return The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+     * 
+     */
+    public Optional<Output<String>> webhookPublicKeyEnvVarName() {
+        return Optional.ofNullable(this.webhookPublicKeyEnvVarName);
+    }
+
     private BlobProjectConnectionState() {}
 
     private BlobProjectConnectionState(BlobProjectConnectionState $) {
+        this.authMode = $.authMode;
         this.blobStoreId = $.blobStoreId;
         this.envVarPrefix = $.envVarPrefix;
         this.environments = $.environments;
         this.projectId = $.projectId;
         this.readWriteTokenEnvVarName = $.readWriteTokenEnvVarName;
+        this.storeIdEnvVarName = $.storeIdEnvVarName;
         this.teamId = $.teamId;
+        this.webhookPublicKeyEnvVarName = $.webhookPublicKeyEnvVarName;
     }
 
     public static Builder builder() {
@@ -133,6 +181,27 @@ public final class BlobProjectConnectionState extends com.pulumi.resources.Resou
 
         public Builder(BlobProjectConnectionState defaults) {
             $ = new BlobProjectConnectionState(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param authMode How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authMode(@Nullable Output<String> authMode) {
+            $.authMode = authMode;
+            return this;
+        }
+
+        /**
+         * @param authMode How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authMode(String authMode) {
+            return authMode(Output.of(authMode));
         }
 
         /**
@@ -230,7 +299,7 @@ public final class BlobProjectConnectionState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param readWriteTokenEnvVarName The generated environment variable name that contains the Blob read/write token.
+         * @param readWriteTokenEnvVarName The generated environment variable name that contains the Blob read/write token. Null when the connection doesn&#39;t include the token or its environment variables can&#39;t be read.
          * 
          * @return builder
          * 
@@ -241,13 +310,34 @@ public final class BlobProjectConnectionState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param readWriteTokenEnvVarName The generated environment variable name that contains the Blob read/write token.
+         * @param readWriteTokenEnvVarName The generated environment variable name that contains the Blob read/write token. Null when the connection doesn&#39;t include the token or its environment variables can&#39;t be read.
          * 
          * @return builder
          * 
          */
         public Builder readWriteTokenEnvVarName(String readWriteTokenEnvVarName) {
             return readWriteTokenEnvVarName(Output.of(readWriteTokenEnvVarName));
+        }
+
+        /**
+         * @param storeIdEnvVarName The generated environment variable name that contains the Blob store ID. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storeIdEnvVarName(@Nullable Output<String> storeIdEnvVarName) {
+            $.storeIdEnvVarName = storeIdEnvVarName;
+            return this;
+        }
+
+        /**
+         * @param storeIdEnvVarName The generated environment variable name that contains the Blob store ID. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storeIdEnvVarName(String storeIdEnvVarName) {
+            return storeIdEnvVarName(Output.of(storeIdEnvVarName));
         }
 
         /**
@@ -269,6 +359,27 @@ public final class BlobProjectConnectionState extends com.pulumi.resources.Resou
          */
         public Builder teamId(String teamId) {
             return teamId(Output.of(teamId));
+        }
+
+        /**
+         * @param webhookPublicKeyEnvVarName The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder webhookPublicKeyEnvVarName(@Nullable Output<String> webhookPublicKeyEnvVarName) {
+            $.webhookPublicKeyEnvVarName = webhookPublicKeyEnvVarName;
+            return this;
+        }
+
+        /**
+         * @param webhookPublicKeyEnvVarName The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder webhookPublicKeyEnvVarName(String webhookPublicKeyEnvVarName) {
+            return webhookPublicKeyEnvVarName(Output.of(webhookPublicKeyEnvVarName));
         }
 
         public BlobProjectConnectionState build() {

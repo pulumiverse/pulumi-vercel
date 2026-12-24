@@ -17,7 +17,9 @@ import javax.annotation.Nullable;
 /**
  * Provides a project connection for a Vercel Blob store.
  * 
- * This resource links an existing Blob store to a project and manages the generated `BLOB_READ_WRITE_TOKEN` environment variable prefix and target environments.
+ * This resource links an existing Blob store to a project and manages the credentials, prefix, and target environments of the generated environment variables.
+ * 
+ * We recommend OpenID Connect (OIDC) for projects that run on Vercel. Vercel issues and rotates short-lived OIDC tokens, so the project doesn&#39;t need the long-lived `BLOB_READ_WRITE_TOKEN`. To move an existing connection without downtime, set `authMode` to `both` and redeploy the project. Once nothing uses the read-write token, set it to `oidc`.
  * 
  * ## Example Usage
  * 
@@ -61,6 +63,7 @@ import javax.annotation.Nullable;
  *             .environments(            
  *                 "preview",
  *                 "production")
+ *             .authMode("oidc")
  *             .build());
  * 
  *     }
@@ -88,6 +91,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="vercel:index/blobProjectConnection:BlobProjectConnection")
 public class BlobProjectConnection extends com.pulumi.resources.CustomResource {
+    /**
+     * How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+     * 
+     */
+    @Export(name="authMode", refs={String.class}, tree="[0]")
+    private Output<String> authMode;
+
+    /**
+     * @return How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+     * 
+     */
+    public Output<String> authMode() {
+        return this.authMode;
+    }
     /**
      * The ID of the Blob store to connect.
      * 
@@ -145,18 +162,32 @@ public class BlobProjectConnection extends com.pulumi.resources.CustomResource {
         return this.projectId;
     }
     /**
-     * The generated environment variable name that contains the Blob read/write token.
+     * The generated environment variable name that contains the Blob read/write token. Null when the connection doesn&#39;t include the token or its environment variables can&#39;t be read.
      * 
      */
     @Export(name="readWriteTokenEnvVarName", refs={String.class}, tree="[0]")
     private Output<String> readWriteTokenEnvVarName;
 
     /**
-     * @return The generated environment variable name that contains the Blob read/write token.
+     * @return The generated environment variable name that contains the Blob read/write token. Null when the connection doesn&#39;t include the token or its environment variables can&#39;t be read.
      * 
      */
     public Output<String> readWriteTokenEnvVarName() {
         return this.readWriteTokenEnvVarName;
+    }
+    /**
+     * The generated environment variable name that contains the Blob store ID. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+     * 
+     */
+    @Export(name="storeIdEnvVarName", refs={String.class}, tree="[0]")
+    private Output<String> storeIdEnvVarName;
+
+    /**
+     * @return The generated environment variable name that contains the Blob store ID. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+     * 
+     */
+    public Output<String> storeIdEnvVarName() {
+        return this.storeIdEnvVarName;
     }
     /**
      * The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
@@ -171,6 +202,20 @@ public class BlobProjectConnection extends com.pulumi.resources.CustomResource {
      */
     public Output<String> teamId() {
         return this.teamId;
+    }
+    /**
+     * The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+     * 
+     */
+    @Export(name="webhookPublicKeyEnvVarName", refs={String.class}, tree="[0]")
+    private Output<String> webhookPublicKeyEnvVarName;
+
+    /**
+     * @return The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn&#39;t use OIDC or its environment variables can&#39;t be read.
+     * 
+     */
+    public Output<String> webhookPublicKeyEnvVarName() {
+        return this.webhookPublicKeyEnvVarName;
     }
 
     /**
