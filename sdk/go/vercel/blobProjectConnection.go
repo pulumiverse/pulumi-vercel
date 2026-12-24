@@ -14,7 +14,9 @@ import (
 
 // Provides a project connection for a Vercel Blob store.
 //
-// This resource links an existing Blob store to a project and manages the generated `BLOB_READ_WRITE_TOKEN` environment variable prefix and target environments.
+// This resource links an existing Blob store to a project and manages the credentials, prefix, and target environments of the generated environment variables.
+//
+// We recommend OpenID Connect (OIDC) for projects that run on Vercel. Vercel issues and rotates short-lived OIDC tokens, so the project doesn't need the long-lived `BLOB_READ_WRITE_TOKEN`. To move an existing connection without downtime, set `authMode` to `both` and redeploy the project. Once nothing uses the read-write token, set it to `oidc`.
 //
 // ## Example Usage
 //
@@ -49,6 +51,7 @@ import (
 //					pulumi.String("preview"),
 //					pulumi.String("production"),
 //				},
+//				AuthMode: pulumi.String("oidc"),
 //			})
 //			if err != nil {
 //				return err
@@ -78,6 +81,8 @@ import (
 type BlobProjectConnection struct {
 	pulumi.CustomResourceState
 
+	// How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+	AuthMode pulumi.StringOutput `pulumi:"authMode"`
 	// The ID of the Blob store to connect.
 	BlobStoreId pulumi.StringOutput `pulumi:"blobStoreId"`
 	// The prefix used for the generated Blob environment variable names.
@@ -86,10 +91,14 @@ type BlobProjectConnection struct {
 	Environments pulumi.StringArrayOutput `pulumi:"environments"`
 	// The ID of the Vercel project to connect to the Blob store.
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
-	// The generated environment variable name that contains the Blob read/write token.
+	// The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
 	ReadWriteTokenEnvVarName pulumi.StringOutput `pulumi:"readWriteTokenEnvVarName"`
+	// The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
+	StoreIdEnvVarName pulumi.StringOutput `pulumi:"storeIdEnvVarName"`
 	// The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
 	TeamId pulumi.StringOutput `pulumi:"teamId"`
+	// The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
+	WebhookPublicKeyEnvVarName pulumi.StringOutput `pulumi:"webhookPublicKeyEnvVarName"`
 }
 
 // NewBlobProjectConnection registers a new resource with the given unique name, arguments, and options.
@@ -128,6 +137,8 @@ func GetBlobProjectConnection(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BlobProjectConnection resources.
 type blobProjectConnectionState struct {
+	// How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+	AuthMode *string `pulumi:"authMode"`
 	// The ID of the Blob store to connect.
 	BlobStoreId *string `pulumi:"blobStoreId"`
 	// The prefix used for the generated Blob environment variable names.
@@ -136,13 +147,19 @@ type blobProjectConnectionState struct {
 	Environments []string `pulumi:"environments"`
 	// The ID of the Vercel project to connect to the Blob store.
 	ProjectId *string `pulumi:"projectId"`
-	// The generated environment variable name that contains the Blob read/write token.
+	// The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
 	ReadWriteTokenEnvVarName *string `pulumi:"readWriteTokenEnvVarName"`
+	// The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
+	StoreIdEnvVarName *string `pulumi:"storeIdEnvVarName"`
 	// The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
 	TeamId *string `pulumi:"teamId"`
+	// The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
+	WebhookPublicKeyEnvVarName *string `pulumi:"webhookPublicKeyEnvVarName"`
 }
 
 type BlobProjectConnectionState struct {
+	// How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+	AuthMode pulumi.StringPtrInput
 	// The ID of the Blob store to connect.
 	BlobStoreId pulumi.StringPtrInput
 	// The prefix used for the generated Blob environment variable names.
@@ -151,10 +168,14 @@ type BlobProjectConnectionState struct {
 	Environments pulumi.StringArrayInput
 	// The ID of the Vercel project to connect to the Blob store.
 	ProjectId pulumi.StringPtrInput
-	// The generated environment variable name that contains the Blob read/write token.
+	// The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
 	ReadWriteTokenEnvVarName pulumi.StringPtrInput
+	// The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
+	StoreIdEnvVarName pulumi.StringPtrInput
 	// The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
 	TeamId pulumi.StringPtrInput
+	// The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
+	WebhookPublicKeyEnvVarName pulumi.StringPtrInput
 }
 
 func (BlobProjectConnectionState) ElementType() reflect.Type {
@@ -162,6 +183,8 @@ func (BlobProjectConnectionState) ElementType() reflect.Type {
 }
 
 type blobProjectConnectionArgs struct {
+	// How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+	AuthMode *string `pulumi:"authMode"`
 	// The ID of the Blob store to connect.
 	BlobStoreId string `pulumi:"blobStoreId"`
 	// The prefix used for the generated Blob environment variable names.
@@ -176,6 +199,8 @@ type blobProjectConnectionArgs struct {
 
 // The set of arguments for constructing a BlobProjectConnection resource.
 type BlobProjectConnectionArgs struct {
+	// How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+	AuthMode pulumi.StringPtrInput
 	// The ID of the Blob store to connect.
 	BlobStoreId pulumi.StringInput
 	// The prefix used for the generated Blob environment variable names.
@@ -275,6 +300,11 @@ func (o BlobProjectConnectionOutput) ToBlobProjectConnectionOutputWithContext(ct
 	return o
 }
 
+// How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+func (o BlobProjectConnectionOutput) AuthMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *BlobProjectConnection) pulumi.StringOutput { return v.AuthMode }).(pulumi.StringOutput)
+}
+
 // The ID of the Blob store to connect.
 func (o BlobProjectConnectionOutput) BlobStoreId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BlobProjectConnection) pulumi.StringOutput { return v.BlobStoreId }).(pulumi.StringOutput)
@@ -295,14 +325,24 @@ func (o BlobProjectConnectionOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BlobProjectConnection) pulumi.StringOutput { return v.ProjectId }).(pulumi.StringOutput)
 }
 
-// The generated environment variable name that contains the Blob read/write token.
+// The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
 func (o BlobProjectConnectionOutput) ReadWriteTokenEnvVarName() pulumi.StringOutput {
 	return o.ApplyT(func(v *BlobProjectConnection) pulumi.StringOutput { return v.ReadWriteTokenEnvVarName }).(pulumi.StringOutput)
+}
+
+// The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
+func (o BlobProjectConnectionOutput) StoreIdEnvVarName() pulumi.StringOutput {
+	return o.ApplyT(func(v *BlobProjectConnection) pulumi.StringOutput { return v.StoreIdEnvVarName }).(pulumi.StringOutput)
 }
 
 // The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
 func (o BlobProjectConnectionOutput) TeamId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BlobProjectConnection) pulumi.StringOutput { return v.TeamId }).(pulumi.StringOutput)
+}
+
+// The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
+func (o BlobProjectConnectionOutput) WebhookPublicKeyEnvVarName() pulumi.StringOutput {
+	return o.ApplyT(func(v *BlobProjectConnection) pulumi.StringOutput { return v.WebhookPublicKeyEnvVarName }).(pulumi.StringOutput)
 }
 
 type BlobProjectConnectionArrayOutput struct{ *pulumi.OutputState }

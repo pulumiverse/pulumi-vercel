@@ -13,7 +13,9 @@ namespace Pulumiverse.Vercel
     /// <summary>
     /// Provides a project connection for a Vercel Blob store.
     /// 
-    /// This resource links an existing Blob store to a project and manages the generated `BLOB_READ_WRITE_TOKEN` environment variable prefix and target environments.
+    /// This resource links an existing Blob store to a project and manages the credentials, prefix, and target environments of the generated environment variables.
+    /// 
+    /// We recommend OpenID Connect (OIDC) for projects that run on Vercel. Vercel issues and rotates short-lived OIDC tokens, so the project doesn't need the long-lived `BLOB_READ_WRITE_TOKEN`. To move an existing connection without downtime, set `AuthMode` to `Both` and redeploy the project. Once nothing uses the read-write token, set it to `Oidc`.
     /// 
     /// ## Example Usage
     /// 
@@ -44,6 +46,7 @@ namespace Pulumiverse.Vercel
     ///             "preview",
     ///             "production",
     ///         },
+    ///         AuthMode = "oidc",
     ///     });
     /// 
     /// });
@@ -70,6 +73,12 @@ namespace Pulumiverse.Vercel
     public partial class BlobProjectConnection : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// How the project authenticates to the Blob store. Must be one of `ReadWriteToken` (a long-lived read-write token), `Oidc` (short-lived OIDC tokens), or `Both`. New connections use `ReadWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `ReadWriteToken` from `Oidc`, `Both`, or an unknown mode replaces the connection.
+        /// </summary>
+        [Output("authMode")]
+        public Output<string> AuthMode { get; private set; } = null!;
+
+        /// <summary>
         /// The ID of the Blob store to connect.
         /// </summary>
         [Output("blobStoreId")]
@@ -94,16 +103,28 @@ namespace Pulumiverse.Vercel
         public Output<string> ProjectId { get; private set; } = null!;
 
         /// <summary>
-        /// The generated environment variable name that contains the Blob read/write token.
+        /// The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
         /// </summary>
         [Output("readWriteTokenEnvVarName")]
         public Output<string> ReadWriteTokenEnvVarName { get; private set; } = null!;
+
+        /// <summary>
+        /// The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
+        /// </summary>
+        [Output("storeIdEnvVarName")]
+        public Output<string> StoreIdEnvVarName { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
         /// </summary>
         [Output("teamId")]
         public Output<string> TeamId { get; private set; } = null!;
+
+        /// <summary>
+        /// The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
+        /// </summary>
+        [Output("webhookPublicKeyEnvVarName")]
+        public Output<string> WebhookPublicKeyEnvVarName { get; private set; } = null!;
 
 
         /// <summary>
@@ -153,6 +174,12 @@ namespace Pulumiverse.Vercel
     public sealed class BlobProjectConnectionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// How the project authenticates to the Blob store. Must be one of `ReadWriteToken` (a long-lived read-write token), `Oidc` (short-lived OIDC tokens), or `Both`. New connections use `ReadWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `ReadWriteToken` from `Oidc`, `Both`, or an unknown mode replaces the connection.
+        /// </summary>
+        [Input("authMode")]
+        public Input<string>? AuthMode { get; set; }
+
+        /// <summary>
         /// The ID of the Blob store to connect.
         /// </summary>
         [Input("blobStoreId", required: true)]
@@ -197,6 +224,12 @@ namespace Pulumiverse.Vercel
     public sealed class BlobProjectConnectionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// How the project authenticates to the Blob store. Must be one of `ReadWriteToken` (a long-lived read-write token), `Oidc` (short-lived OIDC tokens), or `Both`. New connections use `ReadWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `ReadWriteToken` from `Oidc`, `Both`, or an unknown mode replaces the connection.
+        /// </summary>
+        [Input("authMode")]
+        public Input<string>? AuthMode { get; set; }
+
+        /// <summary>
         /// The ID of the Blob store to connect.
         /// </summary>
         [Input("blobStoreId")]
@@ -227,16 +260,28 @@ namespace Pulumiverse.Vercel
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// The generated environment variable name that contains the Blob read/write token.
+        /// The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
         /// </summary>
         [Input("readWriteTokenEnvVarName")]
         public Input<string>? ReadWriteTokenEnvVarName { get; set; }
+
+        /// <summary>
+        /// The generated environment variable name that contains the Blob store ID. Null when the connection doesn't use OIDC or its environment variables can't be read.
+        /// </summary>
+        [Input("storeIdEnvVarName")]
+        public Input<string>? StoreIdEnvVarName { get; set; }
 
         /// <summary>
         /// The ID of the team that owns the Blob store and project. Required when configuring a team resource if a default team has not been set in the provider.
         /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
+
+        /// <summary>
+        /// The generated environment variable name that contains the public key for verifying Blob webhooks. Null when the connection doesn't use OIDC or its environment variables can't be read.
+        /// </summary>
+        [Input("webhookPublicKeyEnvVarName")]
+        public Input<string>? WebhookPublicKeyEnvVarName { get; set; }
 
         public BlobProjectConnectionState()
         {

@@ -18,6 +18,21 @@ public final class BlobProjectConnectionArgs extends com.pulumi.resources.Resour
     public static final BlobProjectConnectionArgs Empty = new BlobProjectConnectionArgs();
 
     /**
+     * How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+     * 
+     */
+    @Import(name="authMode")
+    private @Nullable Output<String> authMode;
+
+    /**
+     * @return How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+     * 
+     */
+    public Optional<Output<String>> authMode() {
+        return Optional.ofNullable(this.authMode);
+    }
+
+    /**
      * The ID of the Blob store to connect.
      * 
      */
@@ -95,6 +110,7 @@ public final class BlobProjectConnectionArgs extends com.pulumi.resources.Resour
     private BlobProjectConnectionArgs() {}
 
     private BlobProjectConnectionArgs(BlobProjectConnectionArgs $) {
+        this.authMode = $.authMode;
         this.blobStoreId = $.blobStoreId;
         this.envVarPrefix = $.envVarPrefix;
         this.environments = $.environments;
@@ -118,6 +134,27 @@ public final class BlobProjectConnectionArgs extends com.pulumi.resources.Resour
 
         public Builder(BlobProjectConnectionArgs defaults) {
             $ = new BlobProjectConnectionArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param authMode How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authMode(@Nullable Output<String> authMode) {
+            $.authMode = authMode;
+            return this;
+        }
+
+        /**
+         * @param authMode How the project authenticates to the Blob store. Must be one of `readWriteToken` (a long-lived read-write token), `oidc` (short-lived OIDC tokens), or `both`. New connections use `readWriteToken` by default. When omitted, existing connections keep their current mode. Changing to `readWriteToken` from `oidc`, `both`, or an unknown mode replaces the connection.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authMode(String authMode) {
+            return authMode(Output.of(authMode));
         }
 
         /**

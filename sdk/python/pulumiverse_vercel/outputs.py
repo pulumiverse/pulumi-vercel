@@ -6454,7 +6454,7 @@ class GetBlobProjectConnectionsConnectionResult(dict):
         :param _builtins.str project_framework: The framework configured for the connected Vercel project, if any.
         :param _builtins.str project_id: The ID of the connected Vercel project.
         :param _builtins.str project_name: The name of the connected Vercel project.
-        :param _builtins.str read_write_token_env_var_name: The generated environment variable name that contains the Blob read/write token.
+        :param _builtins.str read_write_token_env_var_name: The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
         """
         pulumi.set(__self__, "env_var_prefix", env_var_prefix)
         pulumi.set(__self__, "environments", environments)
@@ -6534,7 +6534,7 @@ class GetBlobProjectConnectionsConnectionResult(dict):
     @pulumi.getter(name="readWriteTokenEnvVarName")
     def read_write_token_env_var_name(self) -> _builtins.str:
         """
-        The generated environment variable name that contains the Blob read/write token.
+        The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
         """
         return pulumi.get(self, "read_write_token_env_var_name")
 

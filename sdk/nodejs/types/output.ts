@@ -838,7 +838,7 @@ export interface GetBlobProjectConnectionsConnection {
      */
     projectName: string;
     /**
-     * The generated environment variable name that contains the Blob read/write token.
+     * The generated environment variable name that contains the Blob read/write token. Null when the connection doesn't include the token or its environment variables can't be read.
      */
     readWriteTokenEnvVarName: string;
 }

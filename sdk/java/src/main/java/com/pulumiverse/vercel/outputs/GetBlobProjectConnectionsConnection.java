@@ -52,7 +52,7 @@ public final class GetBlobProjectConnectionsConnection {
      */
     private String projectName;
     /**
-     * @return The generated environment variable name that contains the Blob read/write token.
+     * @return The generated environment variable name that contains the Blob read/write token. Null when the connection doesn&#39;t include the token or its environment variables can&#39;t be read.
      * 
      */
     private String readWriteTokenEnvVarName;
@@ -115,7 +115,7 @@ public final class GetBlobProjectConnectionsConnection {
         return this.projectName;
     }
     /**
-     * @return The generated environment variable name that contains the Blob read/write token.
+     * @return The generated environment variable name that contains the Blob read/write token. Null when the connection doesn&#39;t include the token or its environment variables can&#39;t be read.
      * 
      */
     public String readWriteTokenEnvVarName() {
